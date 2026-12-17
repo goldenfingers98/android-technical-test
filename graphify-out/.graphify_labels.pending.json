@@ -1,5 +1,5 @@
 {
-  "0": "AlbumDao",
+  "0": "AlbumListViewModel.kt",
   "2": "MainActivity.kt",
   "4": "Application",
   "5": "ComponentScan",
@@ -20,7 +20,7 @@
   "26": "AlbumsPresenterModule",
   "27": "Module",
   "28": "Composable",
-  "29": "AlbumResponseDto",
+  "29": ".createViewModel",
   "30": "Test",
   "31": "AlbumTest.kt",
   "32": "AlbumLocalDataSourceImplTest.kt",
@@ -44,11 +44,13 @@
   "50": "Module",
   "51": "http-client/build.gradle.kts",
   "52": "Flow",
-  "53": "AlbumRepositoryAdapter.kt",
+  "53": "AlbumListEventHandler",
   "54": "ComponentScan",
   "55": "Configuration",
   "56": "Module",
   "57": "HttpClient",
   "58": "PagingData",
-  "59": "AlbumAnalyticsEvent"
+  "59": "AlbumAnalyticsEvent",
+  "60": "FakeAlbumRepository",
+  "61": "FakeAnalyticsPort"
 }
