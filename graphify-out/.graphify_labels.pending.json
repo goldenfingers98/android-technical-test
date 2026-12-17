@@ -1,0 +1,11 @@
+{
+  "12": "albums/build.gradle.kts",
+  "13": "core/build.gradle.kts",
+  "14": "model/build.gradle.kts",
+  "15": "data/build.gradle.kts",
+  "16": "local/build.gradle.kts",
+  "17": "network/build.gradle.kts",
+  "18": "presenter/build.gradle.kts",
+  "19": "ui/build.gradle.kts",
+  "20": "ui-kit/build.gradle.kts"
+}

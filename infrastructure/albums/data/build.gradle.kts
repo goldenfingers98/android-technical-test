@@ -27,7 +27,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     ksp(libs.room.compiler)
     implementation(platform(libs.koin.bom))
-    implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(kotlin("test"))
