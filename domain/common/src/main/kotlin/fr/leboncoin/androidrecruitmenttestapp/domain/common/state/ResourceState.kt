@@ -1,4 +1,4 @@
-package fr.leboncoin.androidrecruitmenttestapp.domain.albums.core
+package fr.leboncoin.androidrecruitmenttestapp.domain.common.state
 
 sealed interface ResourceState<out T> {
     data object Loading : ResourceState<Nothing>

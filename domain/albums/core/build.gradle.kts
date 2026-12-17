@@ -7,6 +7,7 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     api(project(":domain:albums:model"))
+    api(project(":domain:common"))
     api(libs.androidx.paging.common)
     implementation(libs.kotlinx.coroutines.core)
     implementation(platform(libs.koin.bom))

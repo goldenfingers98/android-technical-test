@@ -1,6 +1,7 @@
 package fr.leboncoin.androidrecruitmenttestapp.domain.albums.core
 
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Album
+import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
