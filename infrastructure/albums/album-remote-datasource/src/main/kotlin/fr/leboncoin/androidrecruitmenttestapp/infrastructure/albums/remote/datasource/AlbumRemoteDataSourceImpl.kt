@@ -20,7 +20,7 @@ class AlbumRemoteDataSourceImpl(
 
     override fun fetchAlbums(): Flow<PagingData<Album>> = flow {
         val albums: List<AlbumResponseDto> = httpClient
-            .get("https://leboncoin.github.io/android-technical-test/technical-test.json")
+            .get("android-technical-test/technical-test.json")
             .body()
         emit(PagingData.from(mapper.mapList(albums)))
     }

@@ -26,6 +26,8 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.androidx.paging.testing)
     testImplementation(kotlin("test"))
+    testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
 }
