@@ -1,1 +1,11 @@
-{"0": "Theme.kt", "1": "ExampleInstrumentedTest.kt", "2": "MainActivity.kt", "3": "Type.kt", "4": "Greeting", "5": ".onCreate", "6": "ExampleUnitTest.kt", "7": "gradlew", "8": "app/build.gradle.kts", "9": "Color.kt", "10": "build.gradle.kts", "11": "settings.gradle.kts"}
+{
+  "0": "Theme.kt",
+  "1": "ExampleInstrumentedTest.kt",
+  "3": "Type.kt",
+  "6": "ExampleUnitTest.kt",
+  "7": "gradlew",
+  "8": "app/build.gradle.kts",
+  "9": "Color.kt",
+  "10": "build.gradle.kts",
+  "11": "settings.gradle.kts"
+}

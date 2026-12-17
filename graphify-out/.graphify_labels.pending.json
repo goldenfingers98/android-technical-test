@@ -1,4 +1,7 @@
 {
+  "2": "MainActivity.kt",
+  "4": "Application",
+  "5": "ComponentScan",
   "12": "albums/build.gradle.kts",
   "13": "core/build.gradle.kts",
   "14": "model/build.gradle.kts",
@@ -7,5 +10,19 @@
   "17": "network/build.gradle.kts",
   "18": "presenter/build.gradle.kts",
   "19": "ui/build.gradle.kts",
-  "20": "ui-kit/build.gradle.kts"
+  "20": "ui-kit/build.gradle.kts",
+  "21": "AlbumsUseCaseModule",
+  "22": "AlbumsDomainModule",
+  "23": "AlbumsDataModule",
+  "24": "AlbumsLocalModule",
+  "25": "AlbumsNetworkModule",
+  "26": "AlbumsPresenterModule",
+  "27": "Module",
+  "28": "Composable",
+  "29": "Album",
+  "30": "AlbumLookupResultTest.kt",
+  "31": "AlbumTest.kt",
+  "32": "ResourceState",
+  "33": "CatalogRefreshResult",
+  "34": "Test"
 }
