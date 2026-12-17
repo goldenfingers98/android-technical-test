@@ -7,6 +7,6 @@
 .externalNativeBuild
 .cxx
 local.properties
-graphify-out/cache/
+graphify-out/cache/*
 graphify-out/cost.json
 graphify-out/*.sig
