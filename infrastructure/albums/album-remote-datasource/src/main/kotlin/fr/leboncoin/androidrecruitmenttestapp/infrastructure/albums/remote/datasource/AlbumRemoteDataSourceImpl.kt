@@ -18,10 +18,14 @@ class AlbumRemoteDataSourceImpl(
     private val mapper: AlbumRemoteMapper
 ) : AlbumRemoteDataSource {
 
-    override fun fetchAlbums(): Flow<PagingData<Album>> = flow {
+    override suspend fun fetchCatalog(): List<Album> {
         val albums: List<AlbumResponseDto> = httpClient
             .get("android-technical-test/technical-test.json")
             .body()
-        emit(PagingData.from(mapper.mapList(albums)))
+        return mapper.mapList(albums)
+    }
+
+    override fun fetchAlbums(): Flow<PagingData<Album>> = flow {
+        emit(PagingData.from(fetchCatalog()))
     }
 }

@@ -1,4 +1,5 @@
 {
+  "0": "AlbumDao",
   "2": "MainActivity.kt",
   "4": "Application",
   "5": "ComponentScan",
@@ -21,12 +22,12 @@
   "28": "Composable",
   "29": "AlbumResponseDto",
   "30": "Test",
-  "31": "Album",
-  "32": "Test",
+  "31": "AlbumTest.kt",
+  "32": "AlbumLocalDataSourceImplTest.kt",
   "33": "AlbumsDomainModule.kt",
   "34": "Test",
   "35": "AlbumsDataModule.kt",
-  "36": "AlbumsLocalModule.kt",
+  "36": "AlbumsDatabase",
   "37": "AlbumRemoteModule.kt",
   "38": "HttpClientModule.kt",
   "39": "Configuration",
@@ -42,5 +43,9 @@
   "49": "Configuration",
   "50": "Module",
   "51": "http-client/build.gradle.kts",
-  "52": "PagingData"
+  "52": "PagingData",
+  "53": "AlbumRepositoryPort.kt",
+  "54": "ComponentScan",
+  "55": "Configuration",
+  "56": "Module"
 }

@@ -1,23 +1,23 @@
 # Graph Report - migrated  (2026-12-17)
 
 ## Corpus Check
-- 43 files · ~14,535 words
+- 52 files · ~15,822 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 39 file(s) not represented in the graph (top: .xml 19, .pro 9, (none) 4)
-- WARNING: 39 of 95 files seen (41%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 39 of 104 files seen (38%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 213 nodes · 274 edges · 53 communities (4 shown, 49 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.85)
+- 307 nodes · 486 edges · 57 communities (4 shown, 53 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `394375be`
+- Built from commit: `09b49766`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Theme.kt
+- AlbumDao
 - ExampleInstrumentedTest.kt
 - MainActivity.kt
 - ExampleUnitTest.kt
@@ -27,75 +27,77 @@
 - AlbumsUseCaseModule
 - AlbumsPresenterModule
 - AlbumResponseDto
-- Album
+- AlbumTest.kt
+- AlbumLocalDataSourceImplTest.kt
 - AlbumsDomainModule.kt
 - AlbumsDataModule.kt
-- AlbumsLocalModule.kt
+- AlbumsDatabase
 - AlbumRemoteModule.kt
 - HttpClientModule.kt
+- AlbumRepositoryPort.kt
 
 ## God Nodes (most connected - your core abstractions)
-1. `Album` - 15 edges
-2. `AlbumResponseDto` - 13 edges
-3. `AlbumRemoteMapper` - 11 edges
-4. `AlbumRemoteDataSourceImpl` - 9 edges
-5. `AlbumRemoteMapperTest` - 8 edges
-6. `AlbumDataSource` - 6 edges
-7. `AlbumRemoteDataSourceImplTest` - 5 edges
-8. `AlbumRepositoryPort` - 5 edges
-9. `Greeting()` - 5 edges
-10. `GreetingPreview()` - 5 edges
+1. `Album` - 29 edges
+2. `AlbumDao` - 17 edges
+3. `AlbumLocalDataSourceImpl` - 15 edges
+4. `AlbumsDatabase` - 15 edges
+5. `AlbumEntity` - 15 edges
+6. `AlbumResponseDto` - 13 edges
+7. `AlbumLocalDataSourceImplTest` - 12 edges
+8. `AlbumRemoteMapper` - 11 edges
+9. `AlbumLocalDataSource` - 10 edges
+10. `CatalogMetadataDao` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `AlbumRemoteMapperTest` --calls--> `AlbumRemoteMapper`  [INFERRED]
   infrastructure/albums/album-remote-datasource/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/mapper/AlbumRemoteMapperTest.kt → infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/mapper/AlbumRemoteMapper.kt
-- `GreetingPreview()` --calls--> `AndroidRecruitmentTestAppTheme()`  [INFERRED]
-  app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/MainActivity.kt → app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/theme/Theme.kt
-- `AlbumRemoteDataSourceImpl` --implements--> `AlbumRemoteDataSource`  [EXTRACTED]
-  infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/datasource/AlbumRemoteDataSourceImpl.kt → infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/datasource/remote/AlbumRemoteDataSource.kt
 - `AlbumLocalDataSource` --implements--> `AlbumDataSource`  [EXTRACTED]
   infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/datasource/local/AlbumLocalDataSource.kt → infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/datasource/AlbumDataSource.kt
-- `AlbumRemoteDataSourceImpl` --references--> `AlbumRemoteMapper`  [EXTRACTED]
-  infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/datasource/AlbumRemoteDataSourceImpl.kt → infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/mapper/AlbumRemoteMapper.kt
+- `AlbumLocalDataSourceImpl` --references--> `AlbumDao`  [EXTRACTED]
+  infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/datasource/AlbumLocalDataSourceImpl.kt → infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/db/dao/AlbumDao.kt
+- `AlbumLocalDataSourceImpl` --references--> `CatalogMetadataDao`  [EXTRACTED]
+  infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/datasource/AlbumLocalDataSourceImpl.kt → infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/db/dao/CatalogMetadataDao.kt
+- `AlbumLocalDataSourceImplTest` --references--> `AlbumLocalDataSourceImpl`  [EXTRACTED]
+  infrastructure/albums/album-local-datasource/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/datasource/AlbumLocalDataSourceImplTest.kt → infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/datasource/AlbumLocalDataSourceImpl.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (53 total, 49 thin omitted)
+## Communities (57 total, 53 thin omitted)
 
 ### Community 2 - "MainActivity.kt"
-Cohesion: 0.14
-Nodes (4): AppModule, Greeting(), GreetingPreview(), MainActivity
+Cohesion: 0.08
+Nodes (5): AppModule, Greeting(), GreetingPreview(), MainActivity, AndroidRecruitmentTestAppTheme()
 
 ### Community 15 - "Album"
-Cohesion: 0.22
-Nodes (3): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumRemoteDataSourceImplTest
+Cohesion: 0.10
+Nodes (5): Album, AlbumLocalDataSource, AlbumLocalDataSourceImpl, AlbumEntity, AlbumLocalMapper
 
-### Community 17 - "AlbumDataSource"
-Cohesion: 0.33
-Nodes (3): AlbumDataSource, AlbumLocalDataSource, AlbumRemoteDataSource
+### Community 16 - "AlbumRemoteDataSourceImplTest.kt"
+Cohesion: 0.09
+Nodes (4): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumRemoteDataSourceImplTest, provideHttpClient()
 
-### Community 31 - "Album"
-Cohesion: 0.11
-Nodes (4): AlbumRepositoryPort, ResourceStateTest, Album, AlbumTest
+### Community 36 - "AlbumsDatabase"
+Cohesion: 0.12
+Nodes (4): AlbumsLocalModule, AlbumsDatabase, CatalogMetadataDao, CatalogMetadataEntity
 
 ## Knowledge Gaps
-- **49 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Album` connect `Album` to `AlbumDataSource`, `Album`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Album` (e.g. with `.albumDefaultsToNotFavoriteAndCanRepresentFavorite()` and `.albumIdentityUsesAlbumIdRatherThanGroupingId()`) actually correct?**
-  _`Album` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Album` connect `Album` to `AlbumLocalDataSourceImplTest.kt`, `AlbumRemoteDataSourceImplTest.kt`, `AlbumDataSource`, `AlbumRepositoryPort.kt`, `AlbumResponseDto`, `AlbumTest.kt`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `Album` (e.g. with `.albumDefaultsToNotFavoriteAndCanRepresentFavorite()` and `.albumIdentityUsesAlbumIdRatherThanGroupingId()`) actually correct?**
+  _`Album` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `MainActivity.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `AlbumRemoteMapper` connect `Album` to `AlbumRemoteDataSourceImplTest.kt`, `AlbumResponseDto`, `Album`?**
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
+- **Why does `AlbumsDatabase` connect `AlbumsDatabase` to `AlbumLocalDataSourceImplTest.kt`, `Album`?**
   _High betweenness centrality (0.053) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `AlbumRemoteDataSourceImpl` (e.g. with `.`fetchAlbums fails when DTO contains blank required field`()` and `.`fetchAlbums propagates HTTP error when response is not successful`()`) actually correct?**
-  _`AlbumRemoteDataSourceImpl` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Should `Album` be split into smaller, more focused modules?**
+  _Cohesion score 0.10476190476190476 - nodes in this community are weakly interconnected._
+- **Why does `AlbumEntity` connect `Album` to `AlbumDao`, `AlbumsDatabase`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `AlbumRemoteDataSourceImplTest.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.10822510822510822 - nodes in this community are weakly interconnected._
-- **Why does `AlbumResponseDto` connect `AlbumResponseDto` to `Album`, `Album`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+  _Cohesion score 0.08858858858858859 - nodes in this community are weakly interconnected._

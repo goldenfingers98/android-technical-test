@@ -23,6 +23,7 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 dependencies {
     implementation(project(":domain:albums:core"))
     implementation(project(":domain:albums:model"))
+    implementation(project(":domain:common"))
     api(libs.androidx.paging.common)
     implementation(libs.kotlinx.coroutines.core)
     ksp(libs.room.compiler)
@@ -30,4 +31,8 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(kotlin("test"))
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.androidx.paging.testing)
 }
