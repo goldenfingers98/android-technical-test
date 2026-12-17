@@ -1,0 +1,17 @@
+<resources>
+    <string name="albums_filter_all">Tous</string>
+    <string name="albums_filter_favorites">Favoris</string>
+    <string name="albums_empty">Aucun album disponible</string>
+    <string name="albums_empty_favorites">Aucun album favori pour le moment</string>
+    <string name="albums_retry">Réessayer</string>
+    <string name="albums_stale_banner">Catalogue en cache affiché. Échec de l\'actualisation.</string>
+    <string name="albums_error_refresh">Impossible d\'actualiser le catalogue</string>
+    <string name="albums_error_favorite">Impossible de mettre à jour le favori</string>
+    <string name="albums_detail_not_found">Album introuvable</string>
+    <string name="albums_detail_error_load">Impossible de charger les détails de l\'album</string>
+    <string name="albums_grouping_id">Album #%1$d</string>
+    <string name="albums_item_id">ID Album : %1$d</string>
+    <string name="albums_favorite_add">Ajouter aux favoris</string>
+    <string name="albums_favorite_remove">Retirer des favoris</string>
+    <string name="albums_artwork_description">Illustration de %1$s</string>
+</resources>
