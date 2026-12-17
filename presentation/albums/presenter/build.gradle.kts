@@ -1,4 +1,8 @@
-plugins { alias(libs.plugins.android.library); alias(libs.plugins.kotlin.compose) }
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.koin.compiler)
+}
 
 android {
     namespace = "fr.leboncoin.androidrecruitmenttestapp.presenter.albums"
