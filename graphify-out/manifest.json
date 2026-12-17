@@ -1,8 +1,8 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1797517561.2535071,
-    "seen": 1797517690.9378936,
-    "ast_hash": "ede839b19b90673662b7148f2352b582",
+    "mtime": 1797519631.644961,
+    "seen": 1797519778.3804464,
+    "ast_hash": "082abc231660e216fcbdd1c687011e67",
     "semantic_hash": ""
   },
   "app/src/androidTest/java/fr/leboncoin/androidrecruitmenttestapp/ExampleInstrumentedTest.kt": {
@@ -42,9 +42,9 @@
     "semantic_hash": "aed8d18b86cc6b04fd1f3371b8bda401"
   },
   "build.gradle.kts": {
-    "mtime": 1797516578.462424,
-    "seen": 1797516583.58871,
-    "ast_hash": "54d329b9b922f3cdf12e1993abdddd08",
+    "mtime": 1797518205.0724404,
+    "seen": 1797518780.4010348,
+    "ast_hash": "486421e54baf72ad2b6e3f0ebef0dd35",
     "semantic_hash": ""
   },
   "gradlew": {
@@ -54,10 +54,10 @@
     "semantic_hash": "266606e78242737ef3da02a80ea0564d"
   },
   "settings.gradle.kts": {
-    "mtime": 1797504259.141,
-    "seen": 1797504333.9013655,
-    "ast_hash": "c6072f98c6b7f3c20deeb82e3b7c7bb4",
-    "semantic_hash": "c6072f98c6b7f3c20deeb82e3b7c7bb4"
+    "mtime": 1797518808.5068789,
+    "seen": 1797519043.5185456,
+    "ast_hash": "8af21863fda2e99527b3fd301b4f7004",
+    "semantic_hash": ""
   },
   "README.MD": {
     "mtime": 1797503948.5316133,
@@ -135,6 +135,60 @@
     "mtime": 1797515396.096,
     "seen": 1797516502.8790226,
     "ast_hash": "244a3d26bdd43bef181f3a462fb72d44",
+    "semantic_hash": ""
+  },
+  "application/albums/build.gradle.kts": {
+    "mtime": 1797519196.3892882,
+    "seen": 1797519511.2735562,
+    "ast_hash": "3e8cfb1bf1f0619652dab5216b6f6e80",
+    "semantic_hash": ""
+  },
+  "domain/albums/core/build.gradle.kts": {
+    "mtime": 1797518134.617491,
+    "seen": 1797518780.4010363,
+    "ast_hash": "be5883e1389dccab1af81d66771f480b",
+    "semantic_hash": ""
+  },
+  "domain/albums/model/build.gradle.kts": {
+    "mtime": 1797519084.6192827,
+    "seen": 1797519511.2735655,
+    "ast_hash": "61eec7b0c3722d5dd27d2203256afed1",
+    "semantic_hash": ""
+  },
+  "infrastructure/albums/data/build.gradle.kts": {
+    "mtime": 1797519631.644961,
+    "seen": 1797519778.380506,
+    "ast_hash": "a751a97fa9f2534697dff0038f46bde4",
+    "semantic_hash": ""
+  },
+  "infrastructure/albums/local/build.gradle.kts": {
+    "mtime": 1797519631.6459613,
+    "seen": 1797519778.3805082,
+    "ast_hash": "c59a4cc136419f230c09f5baf5a6fcf3",
+    "semantic_hash": ""
+  },
+  "infrastructure/albums/network/build.gradle.kts": {
+    "mtime": 1797519639.8481855,
+    "seen": 1797519778.38051,
+    "ast_hash": "f09d38df75b56a4ecb3818bf02249a41",
+    "semantic_hash": ""
+  },
+  "presentation/albums/presenter/build.gradle.kts": {
+    "mtime": 1797519631.6459613,
+    "seen": 1797519778.3805118,
+    "ast_hash": "fa2242af10ee4ab2eef224be9cf81195",
+    "semantic_hash": ""
+  },
+  "presentation/albums/ui/build.gradle.kts": {
+    "mtime": 1797519631.6459613,
+    "seen": 1797519778.3805132,
+    "ast_hash": "e3bb10d6cbe5631f464c0deac5cfd633",
+    "semantic_hash": ""
+  },
+  "presentation/ui-kit/build.gradle.kts": {
+    "mtime": 1797519631.6459613,
+    "seen": 1797519778.3805149,
+    "ast_hash": "3115e9488bedf2cdda8909359139a649",
     "semantic_hash": ""
   }
 }
