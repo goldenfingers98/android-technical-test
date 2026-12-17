@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import fr.leboncoin.androidrecruitmenttestapp.di.AppModule
+import org.koin.compose.KoinApplication
+import org.koin.plugin.module.dsl.koinConfiguration
 import fr.leboncoin.androidrecruitmenttestapp.ui.theme.AndroidRecruitmentTestAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,12 +21,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            AndroidRecruitmentTestAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+            KoinApplication(configuration = koinConfiguration<AppModule>()) {
+                AndroidRecruitmentTestAppTheme {
+                    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                        Greeting(
+                            name = "Android",
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
                 }
             }
         }
