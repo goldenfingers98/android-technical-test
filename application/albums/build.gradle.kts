@@ -12,4 +12,6 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(kotlin("test"))
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 }

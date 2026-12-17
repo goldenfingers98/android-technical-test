@@ -8,7 +8,7 @@
   "14": "model/build.gradle.kts",
   "15": "Album",
   "16": "AlbumRemoteDataSourceImplTest.kt",
-  "17": "AlbumDataSource",
+  "17": "AlbumRepositoryAdapter",
   "18": "presenter/build.gradle.kts",
   "19": "ui/build.gradle.kts",
   "20": "ui-kit/build.gradle.kts",
@@ -32,7 +32,7 @@
   "38": "HttpClientModule.kt",
   "39": "Configuration",
   "40": "Module",
-  "41": "Flow",
+  "41": "AlbumLocalDataSourceImpl",
   "42": "album-data/build.gradle.kts",
   "43": "album-local-datasource/build.gradle.kts",
   "44": "album-remote-datasource/build.gradle.kts",
@@ -43,9 +43,11 @@
   "49": "Configuration",
   "50": "Module",
   "51": "http-client/build.gradle.kts",
-  "52": "PagingData",
-  "53": "AlbumRepositoryPort.kt",
+  "52": "Flow",
+  "53": "AlbumRepositoryAdapter.kt",
   "54": "ComponentScan",
   "55": "Configuration",
-  "56": "Module"
+  "56": "Module",
+  "57": "HttpClient",
+  "58": "PagingData"
 }
