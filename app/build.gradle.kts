@@ -5,7 +5,12 @@ plugins {
 
 android {
     namespace = "fr.leboncoin.androidrecruitmenttestapp"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    val compileSdkVersion = libs.versions.compileSdk.get().split(".")
+    compileSdk {
+        version = release(compileSdkVersion[0].toInt()) {
+            compileSdkVersion.getOrNull(1)?.toInt()?.let { minorApiLevel = it }
+        }
+    }
 
     defaultConfig {
         applicationId = "fr.leboncoin.androidrecruitmenttestapp"
