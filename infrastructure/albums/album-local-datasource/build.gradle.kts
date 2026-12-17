@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
     alias(libs.plugins.koin.compiler)
 }
 
@@ -12,7 +13,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
+
+room { schemaDirectory("$projectDir/schemas") }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
@@ -22,11 +28,18 @@ dependencies {
     implementation(project(":infrastructure:albums:album-data"))
     implementation(libs.androidx.paging.runtime)
     implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
     implementation(libs.room.paging)
     implementation(libs.sqlite.bundled)
+    ksp(libs.room.compiler)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(libs.room.testing)
+    testImplementation("androidx.sqlite:sqlite-bundled-jvm:2.7.1")
     testImplementation(libs.androidx.paging.testing)
+    testImplementation(kotlin("test"))
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 }
