@@ -1,0 +1,17 @@
+<resources>
+    <string name="albums_filter_all">All</string>
+    <string name="albums_filter_favorites">Favorites</string>
+    <string name="albums_empty">No albums available</string>
+    <string name="albums_empty_favorites">No favorite albums yet</string>
+    <string name="albums_retry">Retry</string>
+    <string name="albums_stale_banner">Showing cached catalog. Refresh failed.</string>
+    <string name="albums_error_refresh">Unable to refresh catalog</string>
+    <string name="albums_error_favorite">Unable to update favorite status</string>
+    <string name="albums_detail_not_found">Album not found</string>
+    <string name="albums_detail_error_load">Unable to load album details</string>
+    <string name="albums_grouping_id">Album #%1$d</string>
+    <string name="albums_item_id">Album ID: %1$d</string>
+    <string name="albums_favorite_add">Add to favorites</string>
+    <string name="albums_favorite_remove">Remove from favorites</string>
+    <string name="albums_artwork_description">Artwork for %1$s</string>
+</resources>
