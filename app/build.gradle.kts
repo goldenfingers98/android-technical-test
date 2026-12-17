@@ -5,11 +5,8 @@ plugins {
 
 android {
     namespace = "fr.leboncoin.androidrecruitmenttestapp"
-    val compileSdkVersion = libs.versions.compileSdk.get().split(".")
     compileSdk {
-        version = release(compileSdkVersion[0].toInt()) {
-            compileSdkVersion.getOrNull(1)?.toInt()?.let { minorApiLevel = it }
-        }
+        version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 2 }
     }
 
     defaultConfig {

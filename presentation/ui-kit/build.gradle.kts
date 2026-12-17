@@ -2,7 +2,7 @@ plugins { alias(libs.plugins.android.library); alias(libs.plugins.kotlin.compose
 
 android {
     namespace = "fr.leboncoin.androidrecruitmenttestapp.ui.kit"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 2 } }
     defaultConfig { minSdk = libs.versions.minSdk.get().toInt() }
     buildFeatures { compose = true }
     compileOptions {
