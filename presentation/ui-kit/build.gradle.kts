@@ -19,6 +19,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.paging.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
     implementation(libs.navigation3.adaptive)
     debugImplementation(libs.androidx.compose.ui.tooling)

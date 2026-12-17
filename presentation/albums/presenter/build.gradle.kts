@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.koin.compiler)
 }
 
@@ -18,6 +19,7 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 
 dependencies {
     implementation(project(":presentation:albums:ui"))
+    implementation(project(":presentation:ui-kit"))
     implementation(project(":application:albums"))
     implementation(project(":domain:albums:model"))
     implementation(platform(libs.androidx.compose.bom))
@@ -32,6 +34,8 @@ dependencies {
     implementation(libs.koin.compose.viewmodel.navigation)
     implementation(libs.koin.navigation3)
     implementation(libs.koin.annotations)
+    implementation(libs.navigation3.runtime)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.paging.compose)
     testImplementation(kotlin("test"))
     testImplementation(libs.junit4)

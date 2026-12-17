@@ -1,18 +1,14 @@
-package fr.leboncoin.androidrecruitmenttestapp.di
+package fr.leboncoin.androidrecruitmenttestapp.tracking
 
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
 import org.koin.core.annotation.Configuration
-import org.koin.core.annotation.KoinApplication
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
 
-@KoinApplication
-class AppModule
-
 @Module
 @Configuration
-class AppTrackingModule {
+class TrackingModule {
     @Single(binds = [TrackingPort::class])
     fun provideTrackingPort(): TrackingPort = NoOpTrackingAdapter()
 }
