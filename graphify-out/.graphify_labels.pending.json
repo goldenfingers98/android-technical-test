@@ -19,10 +19,9 @@
   "26": "AlbumsPresenterModule",
   "27": "Module",
   "28": "Composable",
-  "29": "Album",
+  "29": "ResourceState",
   "30": "AlbumLookupResultTest.kt",
-  "31": "AlbumTest.kt",
-  "32": "ResourceState",
-  "33": "CatalogRefreshResult",
+  "31": "Album",
+  "32": "Test",
   "34": "Test"
 }
