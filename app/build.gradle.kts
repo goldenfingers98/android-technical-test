@@ -43,6 +43,15 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":presentation:albums:ui"))
+    implementation(project(":presentation:albums:presenter"))
+    implementation(project(":presentation:ui-kit"))
+    implementation(project(":application:albums"))
+    implementation(project(":infrastructure:albums:local"))
+    implementation(project(":infrastructure:albums:network"))
+    implementation(project(":infrastructure:albums:data"))
+    implementation(project(":domain:albums:core"))
+    implementation(project(":domain:albums:model"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

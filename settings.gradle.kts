@@ -24,4 +24,14 @@ dependencyResolutionManagement {
 
 rootProject.name = "Android RecruitmentTest App"
 include(":app")
- 
+
+// Dependencies flow inward: presentation/application/infrastructure -> domain; app composes concrete adapters.
+include(":domain:albums:model")
+include(":domain:albums:core")
+include(":application:albums")
+include(":infrastructure:albums:network")
+include(":infrastructure:albums:local")
+include(":infrastructure:albums:data")
+include(":presentation:ui-kit")
+include(":presentation:albums:presenter")
+include(":presentation:albums:ui")
