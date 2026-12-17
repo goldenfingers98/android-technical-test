@@ -52,6 +52,8 @@ dependencies {
     implementation(project(":infrastructure:http-client"))
     implementation(project(":domain:albums:core"))
     implementation(project(":domain:albums:model"))
+    implementation(project(":domain:tracking:core"))
+    implementation(project(":domain:tracking:model"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

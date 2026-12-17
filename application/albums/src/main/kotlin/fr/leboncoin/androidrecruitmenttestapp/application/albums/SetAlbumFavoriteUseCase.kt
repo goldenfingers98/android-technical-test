@@ -1,16 +1,18 @@
 package fr.leboncoin.androidrecruitmenttestapp.application.albums
 
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.api.AlbumServicePort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.api.TrackingServicePort
 import org.koin.core.annotation.Factory
 
 @Factory
 class SetAlbumFavoriteUseCase(
-    private val repository: AlbumRepositoryPort
+    private val service: AlbumServicePort,
+    private val trackingService: TrackingServicePort
 ) {
     suspend operator fun invoke(albumId: Long, isFavorite: Boolean): Result<Unit> {
-        if (albumId <= 0L) {
-            return Result.failure(IllegalArgumentException("Album id must be positive, was $albumId"))
+        return service.setFavorite(albumId, isFavorite).onSuccess {
+            trackingService.track(AnalyticsEvent.FavoriteToggled(albumId, isFavorite))
         }
-        return repository.setFavorite(albumId, isFavorite)
     }
 }

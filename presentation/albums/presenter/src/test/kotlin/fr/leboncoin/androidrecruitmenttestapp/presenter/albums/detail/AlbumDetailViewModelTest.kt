@@ -4,12 +4,13 @@ import androidx.paging.PagingData
 import app.cash.turbine.test
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveAlbumUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetAlbumFavoriteUseCase
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TrackAlbumAnalyticsEventUseCase
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Album
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AnalyticsPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.albums.service.AlbumServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.service.TrackingServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.AlbumDetailError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.AlbumDetailUiState
 import kotlinx.coroutines.Dispatchers
@@ -94,8 +95,8 @@ class AlbumDetailViewModelTest {
             isFavorite = false
         )
         val repository = FakeAlbumRepository(initial = listOf(album))
-        val analytics = FakeAnalyticsPort()
-        val viewModel = createViewModel(albumId = 5L, repository = repository, analytics = analytics)
+        val tracking = FakeTrackingPort()
+        val viewModel = createViewModel(albumId = 5L, repository = repository, tracking = tracking)
         advanceUntilIdle()
 
         viewModel.onToggleFavorite(true)
@@ -107,7 +108,7 @@ class AlbumDetailViewModelTest {
             assertTrue(state.album.isFavorite)
             cancelAndIgnoreRemainingEvents()
         }
-        assertTrue(analytics.events.contains(AlbumAnalyticsEvent.FavoriteToggled(5L, true)))
+        assertTrue(tracking.events.contains(AnalyticsEvent.FavoriteToggled(5L, true)))
 
         repository.favoriteResult = Result.failure(IllegalStateException("DB error"))
         viewModel.onToggleFavorite(false)
@@ -124,13 +125,14 @@ class AlbumDetailViewModelTest {
     private fun createViewModel(
         albumId: Long,
         repository: FakeAlbumRepository,
-        analytics: FakeAnalyticsPort = FakeAnalyticsPort()
+        tracking: FakeTrackingPort = FakeTrackingPort()
     ): AlbumDetailViewModel {
+        val service = AlbumServiceImpl(repository)
+        val trackingService = TrackingServiceImpl(tracking)
         return AlbumDetailViewModel(
             albumId = albumId,
-            observeAlbumUseCase = ObserveAlbumUseCase(repository),
-            setAlbumFavoriteUseCase = SetAlbumFavoriteUseCase(repository),
-            trackAnalyticsEventUseCase = TrackAlbumAnalyticsEventUseCase(analytics),
+            observeAlbumUseCase = ObserveAlbumUseCase(service),
+            setAlbumFavoriteUseCase = SetAlbumFavoriteUseCase(service, trackingService),
             mapper = AlbumDetailPresenterMapper()
         )
     }
@@ -164,9 +166,9 @@ class AlbumDetailViewModelTest {
         }
     }
 
-    private class FakeAnalyticsPort : AnalyticsPort {
-        val events = mutableListOf<AlbumAnalyticsEvent>()
-        override fun track(event: AlbumAnalyticsEvent) {
+    private class FakeTrackingPort : TrackingPort {
+        val events = mutableListOf<AnalyticsEvent>()
+        override fun track(event: AnalyticsEvent) {
             events.add(event)
         }
     }

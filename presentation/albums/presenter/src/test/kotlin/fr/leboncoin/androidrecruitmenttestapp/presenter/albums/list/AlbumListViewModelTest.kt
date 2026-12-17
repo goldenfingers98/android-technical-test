@@ -5,12 +5,13 @@ import app.cash.turbine.test
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveAlbumsUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshAlbumsUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetAlbumFavoriteUseCase
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TrackAlbumAnalyticsEventUseCase
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Album
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AnalyticsPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.albums.service.AlbumServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.service.TrackingServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumListError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumListSyncState
 import kotlinx.coroutines.Dispatchers
@@ -49,8 +50,8 @@ class AlbumListViewModelTest {
     @Test
     fun `init triggers refresh once and emits Idle state on success`() = runTest {
         val repository = FakeAlbumRepository()
-        val analytics = FakeAnalyticsPort()
-        val viewModel = createViewModel(repository, analytics)
+        val tracking = FakeTrackingPort()
+        val viewModel = createViewModel(repository, tracking)
 
         advanceUntilIdle()
 
@@ -60,8 +61,8 @@ class AlbumListViewModelTest {
             cancelAndIgnoreRemainingEvents()
         }
         assertEquals(
-            listOf(AlbumAnalyticsEvent.CatalogViewed, AlbumAnalyticsEvent.CatalogRefreshed),
-            analytics.events
+            listOf(AnalyticsEvent.CatalogViewed, AnalyticsEvent.CatalogRefreshed),
+            tracking.events
         )
     }
 
@@ -70,7 +71,7 @@ class AlbumListViewModelTest {
         val repository = FakeAlbumRepository().apply {
             refreshResult = Result.failure(IOException("Network unavailable"))
         }
-        val viewModel = createViewModel(repository, FakeAnalyticsPort())
+        val viewModel = createViewModel(repository, FakeTrackingPort())
 
         advanceUntilIdle()
 
@@ -88,7 +89,7 @@ class AlbumListViewModelTest {
         val repository = FakeAlbumRepository().apply {
             refreshResult = Result.failure(IOException("Timeout"))
         }
-        val viewModel = createViewModel(repository, FakeAnalyticsPort())
+        val viewModel = createViewModel(repository, FakeTrackingPort())
         advanceUntilIdle()
 
         repository.refreshResult = Result.success(Unit)
@@ -115,15 +116,15 @@ class AlbumListViewModelTest {
                 )
             )
         )
-        val analytics = FakeAnalyticsPort()
-        val viewModel = createViewModel(repository, analytics)
+        val tracking = FakeTrackingPort()
+        val viewModel = createViewModel(repository, tracking)
         advanceUntilIdle()
 
         viewModel.onToggleFavorite(1L, true)
         advanceUntilIdle()
 
         assertTrue(repository.albums.value.single().isFavorite)
-        assertTrue(analytics.events.contains(AlbumAnalyticsEvent.FavoriteToggled(1L, true)))
+        assertTrue(tracking.events.contains(AnalyticsEvent.FavoriteToggled(1L, true)))
 
         viewModel.onToggleFavorite(-1L, true)
         advanceUntilIdle()
@@ -139,13 +140,14 @@ class AlbumListViewModelTest {
 
     private fun createViewModel(
         repository: FakeAlbumRepository,
-        analytics: FakeAnalyticsPort
+        tracking: FakeTrackingPort
     ): AlbumListViewModel {
+        val service = AlbumServiceImpl(repository)
+        val trackingService = TrackingServiceImpl(tracking)
         return AlbumListViewModel(
-            observeAlbumsUseCase = ObserveAlbumsUseCase(repository),
-            refreshAlbumsUseCase = RefreshAlbumsUseCase(repository),
-            setAlbumFavoriteUseCase = SetAlbumFavoriteUseCase(repository),
-            trackAnalyticsEventUseCase = TrackAlbumAnalyticsEventUseCase(analytics),
+            observeAlbumsUseCase = ObserveAlbumsUseCase(service, trackingService),
+            refreshAlbumsUseCase = RefreshAlbumsUseCase(service, trackingService),
+            setAlbumFavoriteUseCase = SetAlbumFavoriteUseCase(service, trackingService),
             mapper = AlbumListPresenterMapper()
         )
     }
@@ -178,9 +180,9 @@ class AlbumListViewModelTest {
         }
     }
 
-    private class FakeAnalyticsPort : AnalyticsPort {
-        val events = mutableListOf<AlbumAnalyticsEvent>()
-        override fun track(event: AlbumAnalyticsEvent) {
+    private class FakeTrackingPort : TrackingPort {
+        val events = mutableListOf<AnalyticsEvent>()
+        override fun track(event: AnalyticsEvent) {
             events.add(event)
         }
     }

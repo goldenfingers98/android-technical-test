@@ -1,7 +1,7 @@
 package fr.leboncoin.androidrecruitmenttestapp.di
 
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AnalyticsPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
 import org.koin.core.annotation.Configuration
 import org.koin.core.annotation.KoinApplication
 import org.koin.core.annotation.Module
@@ -12,11 +12,11 @@ class AppModule
 
 @Module
 @Configuration
-class AppAnalyticsModule {
-    @Single(binds = [AnalyticsPort::class])
-    fun provideAnalyticsPort(): AnalyticsPort = NoOpAnalyticsAdapter()
+class AppTrackingModule {
+    @Single(binds = [TrackingPort::class])
+    fun provideTrackingPort(): TrackingPort = NoOpTrackingAdapter()
 }
 
-class NoOpAnalyticsAdapter : AnalyticsPort {
-    override fun track(event: AlbumAnalyticsEvent) = Unit
+class NoOpTrackingAdapter : TrackingPort {
+    override fun track(event: AnalyticsEvent) = Unit
 }

@@ -28,6 +28,8 @@ include(":app")
 // Dependencies flow inward: presentation/application/infrastructure -> domain; app composes concrete adapters.
 include(":domain:albums:model")
 include(":domain:albums:core")
+include(":domain:tracking:model")
+include(":domain:tracking:core")
 include(":domain:common")
 include(":application:albums")
 include(":infrastructure:albums:album-remote-datasource")

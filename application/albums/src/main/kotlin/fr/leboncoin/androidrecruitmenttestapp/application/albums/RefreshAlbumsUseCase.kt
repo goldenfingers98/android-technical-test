@@ -1,11 +1,18 @@
 package fr.leboncoin.androidrecruitmenttestapp.application.albums
 
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.api.AlbumServicePort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.api.TrackingServicePort
 import org.koin.core.annotation.Factory
 
 @Factory
 class RefreshAlbumsUseCase(
-    private val repository: AlbumRepositoryPort
+    private val service: AlbumServicePort,
+    private val trackingService: TrackingServicePort
 ) {
-    suspend operator fun invoke(): Result<Unit> = repository.refreshCatalog()
+    suspend operator fun invoke(): Result<Unit> {
+        return service.refreshCatalog().onSuccess {
+            trackingService.track(AnalyticsEvent.CatalogRefreshed)
+        }
+    }
 }

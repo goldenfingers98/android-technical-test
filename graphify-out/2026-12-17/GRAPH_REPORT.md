@@ -1,23 +1,23 @@
 # Graph Report - migrated  (2026-12-17)
 
 ## Corpus Check
-- 62 files · ~17,150 words
+- 74 files · ~18,212 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 39 file(s) not represented in the graph (top: .xml 19, .pro 9, (none) 4)
-- WARNING: 39 of 114 files seen (34%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 39 of 126 files seen (31%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 402 nodes · 724 edges · 60 communities (7 shown, 53 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 21 edges (avg confidence: 0.85)
+- 497 nodes · 935 edges · 62 communities (9 shown, 53 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6e8123b`
+- Built from commit: `c3bcf346`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- AlbumDao
+- AlbumListViewModel.kt
 - ExampleInstrumentedTest.kt
 - MainActivity.kt
 - ExampleUnitTest.kt
@@ -26,7 +26,7 @@
 - AlbumRepositoryAdapter
 - AlbumsUseCaseModule
 - AlbumsPresenterModule
-- AlbumResponseDto
+- .createViewModel
 - AlbumTest.kt
 - AlbumLocalDataSourceImplTest.kt
 - AlbumsDomainModule.kt
@@ -35,84 +35,93 @@
 - AlbumRemoteModule.kt
 - HttpClientModule.kt
 - AlbumRepositoryPort
+- AlbumListEventHandler
 - AlbumAnalyticsEvent
 
 ## God Nodes (most connected - your core abstractions)
-1. `Album` - 52 edges
-2. `AlbumDao` - 17 edges
-3. `AlbumRepositoryPort` - 17 edges
-4. `AlbumEntity` - 15 edges
-5. `AlbumRepositoryAdapter` - 15 edges
-6. `FakeAlbumLocalDataSource` - 15 edges
-7. `AlbumsDatabase` - 15 edges
-8. `AlbumLocalDataSourceImpl` - 15 edges
-9. `AlbumLocalDataSource` - 14 edges
-10. `FakeAlbumRepository` - 12 edges
+1. `Album` - 58 edges
+2. `AlbumListViewModel` - 19 edges
+3. `AlbumRepositoryPort` - 19 edges
+4. `AlbumDao` - 17 edges
+5. `AlbumLocalDataSourceImpl` - 15 edges
+6. `AlbumEntity` - 15 edges
+7. `AlbumRepositoryAdapter` - 15 edges
+8. `FakeAlbumLocalDataSource` - 15 edges
+9. `AlbumsDatabase` - 15 edges
+10. `AlbumAnalyticsEvent` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AlbumRepositoryAdapter` --implements--> `AlbumRepositoryPort`  [EXTRACTED]
-  infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/repository/AlbumRepositoryAdapter.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
-- `ObserveAlbumUseCase` --references--> `AlbumRepositoryPort`  [EXTRACTED]
-  application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/ObserveAlbumUseCase.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
-- `ObserveAlbumsUseCase` --references--> `AlbumRepositoryPort`  [EXTRACTED]
-  application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/ObserveAlbumsUseCase.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
-- `RefreshAlbumsUseCase` --references--> `AlbumRepositoryPort`  [EXTRACTED]
-  application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/RefreshAlbumsUseCase.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
-- `SetAlbumFavoriteUseCase` --references--> `AlbumRepositoryPort`  [EXTRACTED]
-  application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/SetAlbumFavoriteUseCase.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
+- `AlbumListViewModel` --references--> `RefreshAlbumsUseCase`  [EXTRACTED]
+  presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListViewModel.kt → application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/RefreshAlbumsUseCase.kt
+- `AlbumListViewModel` --references--> `SetAlbumFavoriteUseCase`  [EXTRACTED]
+  presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListViewModel.kt → application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/SetAlbumFavoriteUseCase.kt
+- `AlbumListViewModel` --references--> `TrackAlbumAnalyticsEventUseCase`  [EXTRACTED]
+  presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListViewModel.kt → application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/TrackAlbumAnalyticsEventUseCase.kt
+- `FakeAlbumRepository` --implements--> `AlbumRepositoryPort`  [EXTRACTED]
+  presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListViewModelTest.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
+- `FakeAnalyticsPort` --implements--> `AnalyticsPort`  [EXTRACTED]
+  presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListViewModelTest.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AnalyticsPort.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (60 total, 53 thin omitted)
+## Communities (62 total, 53 thin omitted)
+
+### Community 0 - "AlbumListViewModel.kt"
+Cohesion: 0.08
+Nodes (12): AlbumListScreen(), AlbumListViewModel, AlbumListError, CatalogRefreshFailed, FavoriteUpdateFailed, AlbumListSyncState, AlbumListUiState, Error (+4 more)
 
 ### Community 2 - "MainActivity.kt"
-Cohesion: 0.08
-Nodes (5): AppModule, Greeting(), GreetingPreview(), MainActivity, AndroidRecruitmentTestAppTheme()
+Cohesion: 0.07
+Nodes (7): Greeting(), GreetingPreview(), MainActivity, AndroidRecruitmentTestAppTheme(), AlbumListContent(), AlbumListContentPreview(), AlbumListEventHandler
 
 ### Community 15 - "Album"
-Cohesion: 0.09
-Nodes (7): Album, AlbumDataSource, AlbumLocalDataSource, AlbumRemoteDataSource, AlbumLocalDataSourceImpl, AlbumEntity, AlbumLocalMapper
+Cohesion: 0.07
+Nodes (8): Album, AlbumDataSource, AlbumLocalDataSource, AlbumRemoteDataSource, AlbumLocalDataSourceImpl, AlbumLocalMapper, AlbumListPresenterMapper, AlbumListItemUi
 
 ### Community 16 - "AlbumRemoteDataSourceImplTest.kt"
-Cohesion: 0.09
-Nodes (4): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumRemoteDataSourceImplTest, provideHttpClient()
+Cohesion: 0.07
+Nodes (6): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumResponseDto, AlbumRemoteDataSourceImplTest, AlbumRemoteMapperTest, provideHttpClient()
 
 ### Community 17 - "AlbumRepositoryAdapter"
-Cohesion: 0.25
+Cohesion: 0.21
 Nodes (4): AlbumRepositoryAdapter, AlbumRepositoryAdapterTest, FakeAlbumLocalDataSource, FakeAlbumRemoteDataSource
 
+### Community 29 - ".createViewModel"
+Cohesion: 0.19
+Nodes (3): AlbumListViewModelTest, FakeAlbumRepository, FakeAnalyticsPort
+
 ### Community 36 - "AlbumsDatabase"
-Cohesion: 0.13
-Nodes (4): AlbumsLocalModule, AlbumsDatabase, CatalogMetadataDao, CatalogMetadataEntity
+Cohesion: 0.09
+Nodes (6): AlbumsLocalModule, AlbumsDatabase, AlbumDao, CatalogMetadataDao, AlbumEntity, CatalogMetadataEntity
 
 ### Community 41 - "AlbumRepositoryPort"
 Cohesion: 0.09
 Nodes (7): ObserveAlbumsUseCase, ObserveAlbumUseCase, RefreshAlbumsUseCase, SetAlbumFavoriteUseCase, AlbumUseCasesTest, FakeAlbumRepository, AlbumRepositoryPort
 
 ### Community 59 - "AlbumAnalyticsEvent"
-Cohesion: 0.18
-Nodes (8): TrackAlbumAnalyticsEventUseCase, FakeAnalyticsPort, AlbumAnalyticsEvent, AlbumSelected, CatalogRefreshed, CatalogViewed, FavoriteToggled, AnalyticsPort
+Cohesion: 0.12
+Nodes (11): AppAnalyticsModule, AppModule, NoOpAnalyticsAdapter, TrackAlbumAnalyticsEventUseCase, FakeAnalyticsPort, AlbumAnalyticsEvent, AlbumSelected, CatalogRefreshed (+3 more)
 
 ## Knowledge Gaps
-- **4 isolated node(s):** `CatalogViewed`, `CatalogRefreshed`, `AlbumSelected`, `FavoriteToggled`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 97 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **9 isolated node(s):** `Idle`, `Loading`, `Refreshing`, `CatalogRefreshFailed`, `FavoriteUpdateFailed` (+4 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 127 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Album` connect `Album` to `AlbumLocalDataSourceImplTest.kt`, `AlbumRepositoryPort`, `AlbumRemoteDataSourceImplTest.kt`, `AlbumRepositoryAdapter`, `AlbumRepositoryAdapter.kt`, `AlbumResponseDto`, `AlbumTest.kt`?**
-  _High betweenness centrality (0.216) - this node is a cross-community bridge._
+- **Why does `Album` connect `Album` to `AlbumLocalDataSourceImplTest.kt`, `AlbumRepositoryPort`, `AlbumRemoteDataSourceImplTest.kt`, `AlbumRepositoryAdapter`, `.createViewModel`, `AlbumTest.kt`?**
+  _High betweenness centrality (0.227) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Album` (e.g. with `.albumDefaultsToNotFavoriteAndCanRepresentFavorite()` and `.albumIdentityUsesAlbumIdRatherThanGroupingId()`) actually correct?**
   _`Album` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `CatalogViewed`, `CatalogRefreshed`, `AlbumSelected` to the rest of the system?**
-  _4 weakly-connected nodes found - possible missing edges._
+- **What connects `Idle`, `Loading`, `Refreshing` to the rest of the system?**
+  _9 weakly-connected nodes found - possible missing edges._
+- **Should `AlbumListViewModel.kt` be split into smaller, more focused modules?**
+  _Cohesion score 0.08097165991902834 - nodes in this community are weakly interconnected._
+- **Why does `AlbumAnalyticsEvent` connect `AlbumAnalyticsEvent` to `AlbumTest.kt`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Should `MainActivity.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `AlbumRepositoryPort` connect `AlbumRepositoryPort` to `AlbumRepositoryAdapter`, `AlbumRepositoryAdapter.kt`, `AlbumTest.kt`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
-- **Should `Album` be split into smaller, more focused modules?**
-  _Cohesion score 0.08668076109936575 - nodes in this community are weakly interconnected._
-- **Why does `AlbumsDatabase` connect `AlbumsDatabase` to `AlbumLocalDataSourceImplTest.kt`, `AlbumTest.kt`, `Album`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _Cohesion score 0.06829268292682927 - nodes in this community are weakly interconnected._
+- **Why does `AnalyticsPort` connect `AlbumAnalyticsEvent` to `.createViewModel`, `AlbumTest.kt`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._

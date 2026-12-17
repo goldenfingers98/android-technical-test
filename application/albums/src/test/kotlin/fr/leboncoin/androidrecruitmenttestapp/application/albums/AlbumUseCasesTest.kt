@@ -2,11 +2,13 @@ package fr.leboncoin.androidrecruitmenttestapp.application.albums
 
 import androidx.paging.PagingData
 import app.cash.turbine.test
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Album
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AnalyticsPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.albums.service.AlbumServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
+import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.service.TrackingServiceImpl
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -21,33 +23,42 @@ import kotlin.test.assertTrue
 class AlbumUseCasesTest {
 
     @Test
-    fun `ObserveAlbumsUseCase delegates to repository`() = runTest {
-        val repository = FakeAlbumRepository()
-        val useCase = ObserveAlbumsUseCase(repository)
+    fun `ObserveAlbumsUseCase delegates to service and tracks CatalogViewed`() = runTest {
+        val trackingPort = FakeTrackingPort()
+        val service = AlbumServiceImpl(FakeAlbumRepository())
+        val trackingService = TrackingServiceImpl(trackingPort)
+        val useCase = ObserveAlbumsUseCase(service, trackingService)
 
         useCase().test {
             awaitItem()
             awaitComplete()
         }
+        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.CatalogViewed), trackingPort.events)
     }
 
     @Test
-    fun `RefreshAlbumsUseCase propagates success and failure`() = runTest {
+    fun `RefreshAlbumsUseCase propagates success and failure and tracks CatalogRefreshed on success`() = runTest {
         val repository = FakeAlbumRepository()
-        val useCase = RefreshAlbumsUseCase(repository)
+        val trackingPort = FakeTrackingPort()
+        val service = AlbumServiceImpl(repository)
+        val trackingService = TrackingServiceImpl(trackingPort)
+        val useCase = RefreshAlbumsUseCase(service, trackingService)
 
         assertTrue(useCase().isSuccess)
+        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.CatalogRefreshed), trackingPort.events)
 
         repository.refreshResult = Result.failure(IOException("Offline"))
         val failure = useCase()
         assertTrue(failure.isFailure)
         assertIs<IOException>(failure.exceptionOrNull())
+        assertEquals(1, trackingPort.events.size)
     }
 
     @Test
     fun `ObserveAlbumUseCase returns Error for non-positive id without calling repository`() = runTest {
         val repository = FakeAlbumRepository()
-        val useCase = ObserveAlbumUseCase(repository)
+        val service = AlbumServiceImpl(repository)
+        val useCase = ObserveAlbumUseCase(service)
 
         useCase(0L).test {
             val state = awaitItem()
@@ -68,7 +79,8 @@ class AlbumUseCasesTest {
             thumbnailUrl = "https://example.com/thumb/42.png"
         )
         val repository = FakeAlbumRepository(initial = listOf(album))
-        val useCase = ObserveAlbumUseCase(repository)
+        val service = AlbumServiceImpl(repository)
+        val useCase = ObserveAlbumUseCase(service)
 
         useCase(42L).test {
             val state = awaitItem()
@@ -80,7 +92,7 @@ class AlbumUseCasesTest {
     }
 
     @Test
-    fun `SetAlbumFavoriteUseCase validates id and propagates favorite update`() = runTest {
+    fun `SetAlbumFavoriteUseCase validates id, updates favorite, and tracks FavoriteToggled`() = runTest {
         val album = Album(
             id = 7L,
             albumGroupingId = 1L,
@@ -90,7 +102,10 @@ class AlbumUseCasesTest {
             isFavorite = false
         )
         val repository = FakeAlbumRepository(initial = listOf(album))
-        val useCase = SetAlbumFavoriteUseCase(repository)
+        val trackingPort = FakeTrackingPort()
+        val service = AlbumServiceImpl(repository)
+        val trackingService = TrackingServiceImpl(trackingPort)
+        val useCase = SetAlbumFavoriteUseCase(service, trackingService)
 
         val invalid = useCase(-1L, true)
         assertTrue(invalid.isFailure)
@@ -99,23 +114,7 @@ class AlbumUseCasesTest {
         val valid = useCase(7L, true)
         assertTrue(valid.isSuccess)
         assertEquals(true, repository.albums.value.single().isFavorite)
-    }
-
-    @Test
-    fun `TrackAlbumAnalyticsEventUseCase forwards events to AnalyticsPort`() {
-        val analyticsPort = FakeAnalyticsPort()
-        val useCase = TrackAlbumAnalyticsEventUseCase(analyticsPort)
-
-        useCase(AlbumAnalyticsEvent.CatalogViewed)
-        useCase(AlbumAnalyticsEvent.FavoriteToggled(albumId = 3L, isFavorite = true))
-
-        assertEquals(
-            listOf(
-                AlbumAnalyticsEvent.CatalogViewed,
-                AlbumAnalyticsEvent.FavoriteToggled(albumId = 3L, isFavorite = true)
-            ),
-            analyticsPort.events
-        )
+        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.FavoriteToggled(7L, true)), trackingPort.events)
     }
 
     private class FakeAlbumRepository(
@@ -146,9 +145,9 @@ class AlbumUseCasesTest {
         }
     }
 
-    private class FakeAnalyticsPort : AnalyticsPort {
-        val events = mutableListOf<AlbumAnalyticsEvent>()
-        override fun track(event: AlbumAnalyticsEvent) {
+    private class FakeTrackingPort : TrackingPort {
+        val events = mutableListOf<AnalyticsEvent>()
+        override fun track(event: AnalyticsEvent) {
             events.add(event)
         }
     }

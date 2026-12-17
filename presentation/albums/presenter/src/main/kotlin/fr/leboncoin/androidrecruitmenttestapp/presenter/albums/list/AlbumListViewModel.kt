@@ -7,8 +7,6 @@ import androidx.paging.map
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveAlbumsUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshAlbumsUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetAlbumFavoriteUseCase
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TrackAlbumAnalyticsEventUseCase
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumListError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumListEventHandler
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumListSyncState
@@ -26,7 +24,6 @@ class AlbumListViewModel(
     observeAlbumsUseCase: ObserveAlbumsUseCase,
     private val refreshAlbumsUseCase: RefreshAlbumsUseCase,
     private val setAlbumFavoriteUseCase: SetAlbumFavoriteUseCase,
-    private val trackAnalyticsEventUseCase: TrackAlbumAnalyticsEventUseCase,
     private val mapper: AlbumListPresenterMapper
 ) : ViewModel(), AlbumListEventHandler {
 
@@ -43,7 +40,6 @@ class AlbumListViewModel(
     val uiState: StateFlow<AlbumListUiState> = _uiState.asStateFlow()
 
     init {
-        trackAnalyticsEventUseCase(AlbumAnalyticsEvent.CatalogViewed)
         refresh(AlbumListSyncState.Loading)
     }
 
@@ -55,16 +51,11 @@ class AlbumListViewModel(
         refresh(AlbumListSyncState.Loading)
     }
 
-    override fun onAlbumClick(albumId: Long) {
-        trackAnalyticsEventUseCase(AlbumAnalyticsEvent.AlbumSelected(albumId))
-    }
+    override fun onAlbumClick(albumId: Long) = Unit
 
     override fun onToggleFavorite(albumId: Long, isFavorite: Boolean) {
         viewModelScope.launch {
-            val result = setAlbumFavoriteUseCase(albumId, isFavorite)
-            if (result.isSuccess) {
-                trackAnalyticsEventUseCase(AlbumAnalyticsEvent.FavoriteToggled(albumId, isFavorite))
-            } else {
+            if (setAlbumFavoriteUseCase(albumId, isFavorite).isFailure) {
                 _uiState.update { it.copy(syncState = AlbumListSyncState.Error(AlbumListError.FavoriteUpdateFailed)) }
             }
         }
@@ -82,7 +73,6 @@ class AlbumListViewModel(
     }
 
     private fun onRefreshSuccess() {
-        trackAnalyticsEventUseCase(AlbumAnalyticsEvent.CatalogRefreshed)
         _uiState.update { it.copy(syncState = AlbumListSyncState.Idle) }
     }
 

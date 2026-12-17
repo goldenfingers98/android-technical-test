@@ -4,8 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveAlbumUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetAlbumFavoriteUseCase
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TrackAlbumAnalyticsEventUseCase
-import fr.leboncoin.androidrecruitmenttestapp.domain.albums.analytics.AlbumAnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.AlbumDetailError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.AlbumDetailEventHandler
@@ -25,7 +23,6 @@ class AlbumDetailViewModel(
     @InjectedParam private val albumId: Long,
     observeAlbumUseCase: ObserveAlbumUseCase,
     private val setAlbumFavoriteUseCase: SetAlbumFavoriteUseCase,
-    private val trackAnalyticsEventUseCase: TrackAlbumAnalyticsEventUseCase,
     private val mapper: AlbumDetailPresenterMapper
 ) : ViewModel(), AlbumDetailEventHandler {
 
@@ -47,11 +44,7 @@ class AlbumDetailViewModel(
 
     override fun onToggleFavorite(isFavorite: Boolean) {
         viewModelScope.launch {
-            val result = setAlbumFavoriteUseCase(albumId, isFavorite)
-            if (result.isSuccess) {
-                // TODO, we need to apply decorator pattern instead of usecase
-                trackAnalyticsEventUseCase(AlbumAnalyticsEvent.FavoriteToggled(albumId, isFavorite))
-            } else {
+            if (setAlbumFavoriteUseCase(albumId, isFavorite).isFailure) {
                 _uiState.update { current ->
                     if (current is AlbumDetailUiState.Content) {
                         current.copy(actionError = AlbumDetailError.FavoriteUpdateFailed)
