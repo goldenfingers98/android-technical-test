@@ -32,7 +32,7 @@
   "38": "HttpClientModule.kt",
   "39": "Configuration",
   "40": "Module",
-  "41": "AlbumLocalDataSourceImpl",
+  "41": "AlbumRepositoryPort",
   "42": "album-data/build.gradle.kts",
   "43": "album-local-datasource/build.gradle.kts",
   "44": "album-remote-datasource/build.gradle.kts",
@@ -49,5 +49,6 @@
   "55": "Configuration",
   "56": "Module",
   "57": "HttpClient",
-  "58": "PagingData"
+  "58": "PagingData",
+  "59": "AlbumAnalyticsEvent"
 }

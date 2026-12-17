@@ -33,4 +33,9 @@ dependencies {
     implementation(libs.koin.navigation3)
     implementation(libs.koin.annotations)
     implementation(libs.androidx.paging.compose)
+    testImplementation(kotlin("test"))
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.androidx.paging.testing)
 }
