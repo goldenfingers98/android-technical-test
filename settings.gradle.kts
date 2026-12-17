@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android(RecruitmentTest App"
+rootProject.name = "Android RecruitmentTest App"
 include(":app")
  
