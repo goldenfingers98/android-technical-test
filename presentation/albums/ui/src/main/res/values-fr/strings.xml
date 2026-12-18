@@ -10,8 +10,8 @@
     <string name="albums_detail_not_found">Album introuvable</string>
     <string name="albums_detail_placeholder">Sélectionnez un album pour voir les détails</string>
     <string name="albums_detail_error_load">Impossible de charger les détails de l\'album</string>
-    <string name="albums_grouping_id">Album #%1$d</string>
-    <string name="albums_item_id">ID Album : %1$d</string>
+    <string name="albums_grouping_id">Album #%1$s</string>
+    <string name="albums_item_id">ID Piste : %1$s</string>
     <string name="albums_favorite_add">Ajouter aux favoris</string>
     <string name="albums_favorite_remove">Retirer des favoris</string>
     <string name="albums_artwork_description">Illustration de %1$s</string>

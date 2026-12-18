@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import fr.leboncoin.androidrecruitmenttestapp.navigation.AlbumsNavigationHost
+import fr.leboncoin.androidrecruitmenttestapp.navigation.NavigationHost
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 import org.koin.compose.KoinApplication
 import org.koin.plugin.module.dsl.koinConfiguration
@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             KoinApplication(configuration = koinConfiguration<AlbumsApp>()) {
                 AlbumsTheme {
                     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                        AlbumsNavigationHost(
+                        NavigationHost(
                             modifier = Modifier.padding(innerPadding)
                         )
                     }

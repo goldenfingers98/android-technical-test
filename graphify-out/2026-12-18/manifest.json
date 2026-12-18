@@ -1,8 +1,8 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1797589787.6201775,
-    "seen": 1797589789.6941957,
-    "ast_hash": "b67f55edbdc7e69c3f7026497cba2881",
+    "mtime": 1797598469.283,
+    "seen": 1797598497.5649836,
+    "ast_hash": "f7fcb4f30006dd6efb37bb41f7999eda",
     "semantic_hash": ""
   },
   "app/src/androidTest/java/fr/leboncoin/androidrecruitmenttestapp/ExampleInstrumentedTest.kt": {
@@ -39,12 +39,6 @@
     "mtime": 1797543805.978822,
     "seen": 1797543988.4795718,
     "ast_hash": "392fdf99aea63be0631c7e35f45587e3",
-    "semantic_hash": ""
-  },
-  "README.MD": {
-    "mtime": 1797503948.5316133,
-    "seen": 1797504651.4144714,
-    "ast_hash": "53c393e0171fbb3f7cafdfc2f4fea64a",
     "semantic_hash": ""
   },
   "app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
@@ -126,21 +120,21 @@
     "semantic_hash": ""
   },
   "presentation/albums/presenter/build.gradle.kts": {
-    "mtime": 1797545489.7456431,
-    "seen": 1797545973.303405,
-    "ast_hash": "8006aa0c877aed161e87aa11b89be1e8",
+    "mtime": 1797598306.1906617,
+    "seen": 1797598428.105953,
+    "ast_hash": "b2e69caa114a847a6ed26e6b8b333011",
     "semantic_hash": ""
   },
   "presentation/albums/ui/build.gradle.kts": {
-    "mtime": 1797544787.6180654,
-    "seen": 1797545114.8618035,
-    "ast_hash": "154d370d7632dab3389c5a5cb3183981",
+    "mtime": 1797598306.153662,
+    "seen": 1797598428.1059694,
+    "ast_hash": "9ec52c6ddc3f3b603395a91df41479b0",
     "semantic_hash": ""
   },
   "presentation/ui-kit/build.gradle.kts": {
-    "mtime": 1797545474.657153,
-    "seen": 1797545973.3034384,
-    "ast_hash": "d88a2dbe788937d5277b55c155652909",
+    "mtime": 1797598306.1076624,
+    "seen": 1797598428.1059914,
+    "ast_hash": "2968647aae7da1e3317625c7657c7974",
     "semantic_hash": ""
   },
   "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/AlbumsUseCaseModule.kt": {
@@ -198,9 +192,9 @@
     "semantic_hash": ""
   },
   "infrastructure/albums/album-data/build.gradle.kts": {
-    "mtime": 1797540928.2681813,
-    "seen": 1797541455.0843134,
-    "ast_hash": "5e35fc1c90a86da9010f30aec6a782a1",
+    "mtime": 1797598305.9796634,
+    "seen": 1797598428.1059127,
+    "ast_hash": "af5d54fdf70bded7e9e0af0769916831",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/AlbumsDataModule.kt": {
@@ -228,9 +222,9 @@
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/build.gradle.kts": {
-    "mtime": 1797540027.671484,
-    "seen": 1797540921.2755158,
-    "ast_hash": "9fac1fdc58c4837b0bc175e4a4675bf1",
+    "mtime": 1797598306.027663,
+    "seen": 1797598428.1059227,
+    "ast_hash": "e24c405ad48c19059907e6955f37d2d6",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/AlbumsLocalModule.kt": {
@@ -240,9 +234,9 @@
     "semantic_hash": ""
   },
   "infrastructure/albums/album-remote-datasource/build.gradle.kts": {
-    "mtime": 1797539706.468448,
-    "seen": 1797539820.5648103,
-    "ast_hash": "78ab085d3270780c25e1f13e874184d5",
+    "mtime": 1797598306.0666628,
+    "seen": 1797598428.1059387,
+    "ast_hash": "bc1a999b1c2e96c39cc1c9d54d7c622d",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/AlbumRemoteModule.kt": {
@@ -270,9 +264,9 @@
     "semantic_hash": ""
   },
   "infrastructure/http-client/build.gradle.kts": {
-    "mtime": 1797539637.6213098,
-    "seen": 1797539820.5648215,
-    "ast_hash": "81083f34c64c11993102f2d9048c1dbb",
+    "mtime": 1797598305.9446638,
+    "seen": 1797598428.1059487,
+    "ast_hash": "76452faa5409b7f85a32c1444e538281",
     "semantic_hash": ""
   },
   "infrastructure/http-client/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/http/HttpClientModule.kt": {
@@ -300,15 +294,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797588838.955,
-    "seen": 1797589677.090091,
-    "ast_hash": "69a251a9b99e8f019a83c0ad3637cf6b",
-    "semantic_hash": ""
-  },
-  "MIGRATION_PLAN.md": {
-    "mtime": 1797515145.424515,
-    "seen": 1797539820.5648344,
-    "ast_hash": "18a684f160e78cd5c6160b4a842f161a",
+    "mtime": 1797593192.451,
+    "seen": 1797598428.1060014,
+    "ast_hash": "f67bddc8630319fdcf95a159f976f3b9",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/schemas/fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.AlbumsDatabase/1.json": {
@@ -318,9 +306,9 @@
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/datasource/AlbumLocalDataSourceImpl.kt": {
-    "mtime": 1797589755.4294724,
-    "seen": 1797589789.69428,
-    "ast_hash": "9dafe70a7d5f7c14854dc77725b0d6c9",
+    "mtime": 1797591304.637,
+    "seen": 1797591662.3808928,
+    "ast_hash": "d4d4269054b6334dbaacbaa2737a41d7",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/local/db/AlbumsDatabase.kt": {
@@ -456,8 +444,8 @@
     "semantic_hash": ""
   },
   "presentation/albums/ui/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/albums/view/list/AlbumListContent.kt": {
-    "mtime": 1797589035.0236974,
-    "seen": 1797589677.0900714,
+    "mtime": 1797591442.874,
+    "seen": 1797591662.3809452,
     "ast_hash": "a12b20006ed4d6b15066023afd9b4886",
     "semantic_hash": ""
   },
@@ -675,6 +663,36 @@
     "mtime": 1797588427.1304743,
     "seen": 1797589677.090073,
     "ast_hash": "74ad3763872dcefbabd913cd0d0f1f98",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797503948.5316133,
+    "seen": 1797598428.1060035,
+    "ast_hash": "53c393e0171fbb3f7cafdfc2f4fea64a",
+    "semantic_hash": ""
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1797591739.9298694,
+    "seen": 1797598428.106005,
+    "ast_hash": "a0e1e14ccb8bc4ad531aeee21020237f",
+    "semantic_hash": ""
+  },
+  "docs/BUG_DIAGNOSIS_REPORT.md": {
+    "mtime": 1797593183.069,
+    "seen": 1797598428.1060064,
+    "ast_hash": "51e55c8c663ac46ecb1c27462db1ee59",
+    "semantic_hash": ""
+  },
+  "docs/MIGRATION_PLAN.md": {
+    "mtime": 1797593192.439,
+    "seen": 1797598428.1060073,
+    "ast_hash": "2d7f4d537f1b6166553f5d9887d72fee",
+    "semantic_hash": ""
+  },
+  "docs/ROADMAP.md": {
+    "mtime": 1797591740.0888684,
+    "seen": 1797598428.1060083,
+    "ast_hash": "3b3279ade653bb8ea78d1e7e2119e14a",
     "semantic_hash": ""
   }
 }

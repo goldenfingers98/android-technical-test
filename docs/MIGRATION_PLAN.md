@@ -517,7 +517,6 @@ The paging flow remains a property inside `AlbumListUiState`; the presenter-owne
 | `AlbumItem` | `AlbumListItem` | Rewrite; correct vocabulary and modifier behavior. |
 | `DetailsActivity` | `AlbumDetailScreen` + `AlbumDetailViewModel` | Drop Activity; rewrite as Nav3 destination. |
 | `AnalyticsHelper` | optional `AnalyticsPort` + no-op adapter | Drop legacy implementation; add only if needed. |
-| `ExampleUnitTest` | layer-specific tests | Drop/replace. |
 | Retrofit/OkHttp logging | Ktor client module | Rewrite. |
 | Spark | Material 3 ui-kit | Drop. |
 

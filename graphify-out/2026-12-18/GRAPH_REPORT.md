@@ -1,7 +1,7 @@
 # Graph Report - migrated  (2026-12-18)
 
 ## Corpus Check
-- 100 files · ~21,866 words
+- 100 files · ~21,863 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: .xml 22, .pro 9, (none) 4)
 - WARNING: 42 of 155 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ea9e4bd8`
+- Built from commit: `3c7979d5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -72,9 +72,9 @@
 5. `Navigator` - 18 edges
 6. `AlbumServiceImpl` - 18 edges
 7. `AlbumDao` - 17 edges
-8. `AlbumRepositoryAdapter` - 15 edges
-9. `FakeAlbumLocalDataSource` - 15 edges
-10. `AlbumLocalDataSourceImpl` - 15 edges
+8. `AlbumLocalDataSourceImpl` - 15 edges
+9. `AlbumRepositoryPort` - 15 edges
+10. `AlbumRepositoryAdapter` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `AlbumsNavigationHost()` --calls--> `AlbumDetailScreen()`  [INFERRED]
@@ -197,7 +197,7 @@ _Questions this graph is uniquely positioned to answer:_
   _17 weakly-connected nodes found - possible missing edges._
 - **Should `AlbumListViewModel.kt` be split into smaller, more focused modules?**
   _Cohesion score 0.11666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `Navigator` connect `Navigator` to `AlbumListViewModel.kt`, `AlbumListViewModelTest.kt`, `NavigatorImpl.kt`, `AlbumsNavigationHost.kt`, `FavoriteAlbumsViewModel.kt`, `.createViewModel`?**
+- **Why does `Navigator` connect `Navigator` to `AlbumListViewModel.kt`, `AlbumListViewModelTest.kt`, `NavigatorImpl.kt`, `NavigationHost.kt`, `FavoriteAlbumsViewModel.kt`, `.createViewModel`?**
   _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `AlbumsTheme()` (e.g. with `.onCreate()` and `AlbumThumbnailPreview()`) actually correct?**
   _`AlbumsTheme()` has 5 INFERRED edges - model-reasoned connections that need verification._

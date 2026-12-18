@@ -172,5 +172,5 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `Album` be split into smaller, more focused modules?**
   _Cohesion score 0.1064102564102564 - nodes in this community are weakly interconnected._
-- **Why does `AlbumListViewModel` connect `AlbumListViewModel.kt` to `AlbumDao`, `AnalyticsEvent`, `AlbumsNavigationHost.kt`, `.createViewModel`?**
+- **Why does `AlbumListViewModel` connect `AlbumListViewModel.kt` to `AlbumDao`, `AnalyticsEvent`, `NavigationHost.kt`, `.createViewModel`?**
   _High betweenness centrality (0.055) - this node is a cross-community bridge._

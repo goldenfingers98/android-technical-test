@@ -1,0 +1,59 @@
+package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavKey
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListContent
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
+import kotlinx.serialization.Serializable
+import org.koin.compose.viewmodel.koinViewModel
+
+@Serializable
+data object TrackListDestination : NavKey
+
+@Composable
+fun TrackListScreen(
+    modifier: Modifier = Modifier,
+    viewModel: TrackListViewModel = koinViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val favoriteErrorMessage = stringResource(R.string.albums_error_favorite)
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                TrackListEffect.FavoriteUpdateFailed -> {
+                    snackbarHostState.showSnackbar(favoriteErrorMessage)
+                }
+            }
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        TrackListContent(
+            modifier = Modifier.fillMaxSize(),
+            uiState = uiState,
+            eventHandler = viewModel
+        )
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp)
+        )
+    }
+}

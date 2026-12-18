@@ -12,11 +12,12 @@
 | B-08 | HTTP logging inverted | Present (`data/.../DataModule.kt` `!BuildConfig.DEBUG`) | `if (BuildConfig.DEBUG)` around Ktor `Logging` | `HttpClientProvider.kt` | `http-client:assembleRelease` | Verified |
 | B-09 | Context-retaining fake analytics | Present (`app/.../utils/AnalyticsHelper.kt`) | `TrackingPort` + `DebugLoggingTrackingAdapter` / `NoOpTrackingAdapter` | `TrackingModule.kt` | `app:assembleDebug` | Implemented |
 | B-10 | Compose modifier reuse | Present (`app/.../ui/AlbumItem.kt` `modifier` on `Card` & `AsyncImage`) | External `modifier` consumed once at root composable | `AlbumListRow.kt`, `AlbumThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
-| B-11 | `"Track #"` terminology & User-Agent | Present (`app/.../ui/AlbumItem.kt` `"Track #${album.id}"`, `User-Agent`) | `"Album #<albumGroupingId>"` and `"Album ID: <id>"`, no custom User-Agent | `strings.xml`, `AlbumGroupingChip.kt`, `AlbumIdChip.kt`, `AlbumThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
+| B-11 | Custom `User-Agent` & ID labeling | Present (`app/.../ui/AlbumItem.kt` `"Track #${album.id}"`, `User-Agent`) | `"Album #<albumId>"` and `"Track ID: <id>"` (`String` UI IDs), no custom User-Agent | `strings.xml`, `AlbumChip.kt`, `TrackIdChip.kt`, `TrackThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
 | B-12 | Unverified release minification | Unverified (`../app/build.gradle.kts`) | `isMinifyEnabled = true`, `isShrinkResources = true` | `../app/build.gradle.kts` | Pending online `assembleRelease` + device smoke test | Implemented |
 | B-13 | Missing `consumer-rules.pro` | Missing (`data/build.gradle.kts`) | `consumer-rules.pro` in Android library modules | `infrastructure/albums/*` | `app:assembleDebug` | Implemented |
 | B-14 | Unvalidated DTO fields | Present (`data/.../AlbumDto.kt`) | `require(...)` validation in `AlbumRemoteMapper` | `AlbumRemoteMapper.kt` | `AlbumRemoteMapperTest` | Verified |
 | B-15 | Stale/absent catalog rows | Missing (`data/.../AlbumRepository.kt`) | `AlbumDao.replaceCatalogPreservingFavorites` deletes absent rows | `AlbumDao.kt`, `AlbumRepositoryAdapter.kt` | `AlbumLocalDataSourceImplTest`, `AlbumRepositoryAdapterTest` | Verified |
+| B-16 | Domain modeling & naming (`Album` vs `Track`) | Present (`data/.../AlbumDto.kt`, `ui/AlbumItem.kt`) | Modeled catalog item as `Track` (`id`, `albumId`) and renamed UI/presenter types (`TrackList*`, `TrackDetail*`, `AlbumChip`, `TrackIdChip`, `TrackThumbnail`) | `domain/albums/model/Track.kt`, `presentation/albums/*` | `TrackTest`, `TrackListViewModelTest`, `TrackDetailViewModelTest` | Verified |
 
 ## Detailed Cause & Solution
 
@@ -70,10 +71,10 @@
 - **Cause**: Reusing the caller's `modifier` on an inner child duplicates padding, sizing, and click constraints.
 - **Solution**: External `modifier` is consumed once at each public composable root (`AlbumListRow`, `AlbumThumbnail`); internal children use independent `Modifier` instances.
 
-### B-11: `"Track #"` Terminology & Custom `User-Agent`
+### B-11: Custom `User-Agent` & ID Labeling
 - **Original Location**: `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/AlbumItem.kt`
-- **Cause**: UI displayed `"Track #${album.id}"` and attached a custom `"User-Agent"` header to Coil requests.
-- **Solution**: Replaced with `"Album #<albumGroupingId>"` (`AlbumGroupingChip`) and `"Album ID: <id>"` (`AlbumIdChip` in `AlbumListRow`, and `AlbumDetailHeader`), and removed custom headers so Coil 3 uses `coil-network-ktor3` defaults.
+- **Cause**: UI attached a custom `"User-Agent"` header to Coil requests and formatted raw numeric IDs without clear `Track ID` labeling.
+- **Solution**: Removed custom headers so Coil 3 uses `coil-network-ktor3` defaults, and standardized on `"Album #<albumId>"` (`AlbumChip`) and `"Track ID: <id>"` (`TrackIdChip` and `TrackDetailHeader`) using `String` IDs in UI models.
 
 ### B-12: Unverified Release Minification
 - **Original Location**: `../app/build.gradle.kts`
@@ -94,3 +95,8 @@
 - **Original Location**: `data/src/main/java/fr/leboncoin/data/repository/AlbumRepository.kt`
 - **Cause**: Incremental upserts without deletion leave removed remote items in the local cache indefinitely.
 - **Solution**: `AlbumDao.replaceCatalogPreservingFavorites` runs in `@Transaction`, clearing absent rows (even if favorited) while preserving `isFavorite` for retained IDs.
+
+### B-16: Domain Modeling & Naming (`Album` vs `Track`)
+- **Original Location**: `data/src/main/java/fr/leboncoin/data/network/model/AlbumDto.kt`, `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/AlbumItem.kt`
+- **Cause**: Each JSON item represents a `Track` belonging to an album (`albumId`), not an `Album` itself. Modeling it as `Album(id, albumGroupingId)` obscured the real domain relationship.
+- **Solution**: Refactored the domain model to `Track(id, albumId, ...)` and aligned UI/presenter types (`TrackList*`, `TrackDetail*`, `AlbumChip`, `TrackIdChip`, `TrackThumbnail`).
