@@ -3,7 +3,7 @@ package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.en
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "albums")
+@Entity(tableName = "tracks")
 data class TrackEntity(
     @PrimaryKey val id: Long,
     val albumGroupingId: Long,

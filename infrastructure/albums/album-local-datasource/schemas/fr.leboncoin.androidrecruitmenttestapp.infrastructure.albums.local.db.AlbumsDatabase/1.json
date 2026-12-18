@@ -2,10 +2,10 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "2573b390651941d04bcef48936da9220",
+    "identityHash": "8f4fb068289df9eb789ffe95cfd78ab7",
     "entities": [
       {
-        "tableName": "albums",
+        "tableName": "tracks",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `albumGroupingId` INTEGER NOT NULL, `title` TEXT NOT NULL, `imageUrl` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `isFavorite` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
@@ -78,7 +78,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2573b390651941d04bcef48936da9220')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8f4fb068289df9eb789ffe95cfd78ab7')"
     ]
   }
 }

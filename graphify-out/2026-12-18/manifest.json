@@ -1,8 +1,8 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1797598469.283,
-    "seen": 1797598497.5649836,
-    "ast_hash": "f7fcb4f30006dd6efb37bb41f7999eda",
+    "mtime": 1797598872.241,
+    "seen": 1797602066.3525343,
+    "ast_hash": "a6bb0388be8a672a1116552ede302a89",
     "semantic_hash": ""
   },
   "app/src/androidTest/java/fr/leboncoin/androidrecruitmenttestapp/ExampleInstrumentedTest.kt": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797593192.451,
-    "seen": 1797598428.1060014,
-    "ast_hash": "f67bddc8630319fdcf95a159f976f3b9",
+    "mtime": 1797602056.0325735,
+    "seen": 1797602066.3527155,
+    "ast_hash": "07156845b5bee198e59b333abb0c313d",
     "semantic_hash": ""
   },
   "infrastructure/albums/album-local-datasource/schemas/fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.AlbumsDatabase/1.json": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "presentation/albums/ui/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/albums/widget/AlbumListRow.kt": {
-    "mtime": 1797544787.7200658,
-    "seen": 1797545114.8618236,
-    "ast_hash": "ed80a72f8e6efc64fbf39df68a817c07",
+    "mtime": 1797602027.6496987,
+    "seen": 1797602066.3527021,
+    "ast_hash": "5b1865e84075d373d0b961426cd72807",
     "semantic_hash": ""
   },
   "presentation/ui-kit/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/kit/state/EmptyContent.kt": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "docs/BUG_DIAGNOSIS_REPORT.md": {
-    "mtime": 1797593183.069,
-    "seen": 1797598428.1060064,
-    "ast_hash": "51e55c8c663ac46ecb1c27462db1ee59",
+    "mtime": 1797602055.9905736,
+    "seen": 1797602066.3527195,
+    "ast_hash": "7c1867aea6e916ddb0df58dd45c7418a",
     "semantic_hash": ""
   },
   "docs/MIGRATION_PLAN.md": {
@@ -693,6 +693,12 @@
     "mtime": 1797591740.0888684,
     "seen": 1797598428.1060083,
     "ast_hash": "3b3279ade653bb8ea78d1e7e2119e14a",
+    "semantic_hash": ""
+  },
+  "presentation/albums/ui/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/albums/component/AlbumIdChip.kt": {
+    "mtime": 1797602027.6046991,
+    "seen": 1797602066.3526826,
+    "ast_hash": "239402459d9a8e1d16f805eff8bd7c20",
     "semantic_hash": ""
   }
 }
