@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Single
 
 private const val PAGE_SIZE = 30
+private const val PREFETCH_DISTANCE = 10
 
 @Single
 class AlbumLocalDataSourceImpl(
@@ -29,6 +30,7 @@ class AlbumLocalDataSourceImpl(
         return Pager(
             config = PagingConfig(
                 pageSize = PAGE_SIZE,
+                prefetchDistance = PREFETCH_DISTANCE,
                 enablePlaceholders = false
             ),
             pagingSourceFactory = {

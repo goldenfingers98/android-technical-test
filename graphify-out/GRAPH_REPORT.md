@@ -1,37 +1,36 @@
-# Graph Report - migrated  (2026-12-17)
+# Graph Report - migrated  (2026-12-18)
 
 ## Corpus Check
-- 98 files · ~21,214 words
+- 100 files · ~21,821 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: .xml 22, .pro 9, (none) 4)
-- WARNING: 42 of 153 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 42 of 155 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 806 nodes · 1621 edges · 96 communities (17 shown, 79 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 46 edges (avg confidence: 0.85)
+- 847 nodes · 1716 edges · 104 communities (19 shown, 85 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 48 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `be7fb34e`
+- Built from commit: `8c8633ad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
+- AlbumDetailViewModel.kt
 - AlbumListViewModel.kt
-- AlbumDetailScreen.kt
 - MainActivity.kt
 - .createViewModel
 - ExampleUnitTest.kt
-- NavigatorImpl.kt
 - Album
 - AlbumRemoteDataSourceImplTest.kt
 - AlbumDao
 - AlbumsUseCaseModule
 - AlbumsPresenterModule
-- AlbumListViewModelTest.kt
+- AnalyticsEvent
 - .createViewModel
-- AlbumDetailUiState
-- FavoriteHeart.kt
+- AlbumDetailContent.kt
+- AlbumServiceImpl
 - AlbumsDomainModule.kt
 - AlbumsDataModule.kt
 - AlbumLocalDataSourceImplTest.kt
@@ -40,135 +39,146 @@
 - AlbumServicePort
 - AlbumsNavigationHost.kt
 - AlbumListEventHandler
-- AlbumListRow.kt
+- AlbumListUiState
 - AlbumsTheme
 - AlbumListContent.kt
 - LoadingContent.kt
-- AlbumDetailContent.kt
-- FavoriteAlbumsScreen.kt
-- AlbumDetailHeader.kt
+- AlbumFilter
+- TrackingPort
+- AlbumListRow.kt
 - ErrorContent.kt
 - AlbumListScreen.kt
 - AlbumGroupingChip.kt
-- Navigator
-- NavigationModule.kt
+- AlbumRepositoryPort
+- AlbumListEventHandler
+- FavoriteAlbumsViewModel.kt
+- AlbumTest.kt
+- SetAlbumFavoriteUseCase
 
 ## God Nodes (most connected - your core abstractions)
-1. `Album` - 71 edges
-2. `AlbumListViewModel` - 22 edges
+1. `Album` - 70 edges
+2. `AlbumListViewModel` - 24 edges
 3. `AnalyticsEvent` - 21 edges
-4. `AlbumsTheme()` - 20 edges
+4. `AlbumsTheme()` - 19 edges
 5. `AlbumServiceImpl` - 18 edges
 6. `Navigator` - 18 edges
-7. `AlbumListContent()` - 17 edges
-8. `AlbumDao` - 17 edges
-9. `AlbumServicePort` - 15 edges
-10. `AlbumRepositoryPort` - 15 edges
+7. `AlbumDao` - 17 edges
+8. `AlbumServicePort` - 15 edges
+9. `AlbumRepositoryPort` - 15 edges
+10. `AlbumRepositoryAdapter` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AlbumsNavigationHost()` --calls--> `AlbumDetailScreen()`  [INFERRED]
-  app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/detail/AlbumDetailScreen.kt
 - `AlbumsNavigationHost()` --calls--> `EmptyContent()`  [INFERRED]
   app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/ui-kit/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/kit/state/EmptyContent.kt
-- `AlbumsNavigationHost()` --calls--> `FavoriteAlbumsScreen()`  [EXTRACTED]
-  app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteAlbumsScreen.kt
+- `AlbumsNavigationHost()` --calls--> `AlbumDetailScreen()`  [INFERRED]
+  app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/detail/AlbumDetailScreen.kt
 - `AlbumsNavigationHost()` --calls--> `AlbumListScreen()`  [EXTRACTED]
   app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/AlbumListScreen.kt
-- `AlbumsNavigationHost()` --references--> `Navigator`  [EXTRACTED]
-  app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/AlbumsNavigationHost.kt → presentation/ui-kit/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/kit/navigation/Navigator.kt
+- `ObserveAlbumsUseCase` --references--> `TrackingServicePort`  [EXTRACTED]
+  application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/ObserveAlbumsUseCase.kt → domain/tracking/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/tracking/ports/api/TrackingServicePort.kt
+- `FakeAlbumRepository` --implements--> `AlbumRepositoryPort`  [EXTRACTED]
+  application/albums/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/AlbumUseCasesTest.kt → domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/AlbumRepositoryPort.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (96 total, 79 thin omitted)
+## Communities (104 total, 85 thin omitted)
 
-### Community 0 - "AlbumListViewModel.kt"
-Cohesion: 0.05
-Nodes (15): SetAlbumFavoriteUseCase, AlbumDetailViewModel, FavoriteAlbumsViewModel, AlbumListPresenterMapper, AlbumListViewModel, AlbumListError, CatalogRefreshFailed, FavoriteUpdateFailed (+7 more)
+### Community 1 - "AlbumListViewModel.kt"
+Cohesion: 0.12
+Nodes (3): AlbumListViewModel, AlbumListEffect, FavoriteUpdateFailed
 
 ### Community 3 - ".createViewModel"
-Cohesion: 0.15
+Cohesion: 0.20
 Nodes (3): AlbumDetailViewModelTest, FakeAlbumRepository, FakeTrackingPort
 
 ### Community 15 - "Album"
-Cohesion: 0.06
-Nodes (10): ResourceStateTest, Album, AlbumTest, AlbumDataSource, AlbumLocalDataSource, AlbumRemoteDataSource, AlbumRepositoryAdapter, AlbumRepositoryAdapterTest (+2 more)
+Cohesion: 0.07
+Nodes (9): ResourceStateTest, Album, AlbumDataSource, AlbumLocalDataSource, AlbumRemoteDataSource, AlbumRepositoryAdapter, AlbumRepositoryAdapterTest, FakeAlbumLocalDataSource (+1 more)
 
 ### Community 16 - "AlbumRemoteDataSourceImplTest.kt"
 Cohesion: 0.07
-Nodes (6): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumResponseDto, AlbumRemoteDataSourceImplTest, AlbumRemoteMapperTest, provideHttpClient()
+Nodes (7): AlbumRemoteDataSourceImpl, AlbumRemoteMapper, AlbumResponseDto, AlbumRemoteDataSourceImplTest, AlbumRemoteMapperTest, provideHttpClient(), AlbumDetailPresenterMapper
 
 ### Community 17 - "AlbumDao"
-Cohesion: 0.05
-Nodes (10): TrackingDomainModule, AlbumsLocalModule, AlbumLocalDataSourceImpl, AlbumsDatabase, AlbumDao, CatalogMetadataDao, AlbumEntity, CatalogMetadataEntity (+2 more)
+Cohesion: 0.10
+Nodes (4): AlbumLocalDataSourceImpl, AlbumDao, AlbumEntity, AlbumLocalMapper
 
-### Community 27 - "AlbumListViewModelTest.kt"
-Cohesion: 0.05
-Nodes (16): NoOpTrackingAdapter, TrackingModule, RefreshAlbumsUseCase, AlbumUseCasesTest, FakeAlbumRepository, FakeTrackingPort, AlbumRepositoryPort, AlbumServiceImpl (+8 more)
+### Community 27 - "AnalyticsEvent"
+Cohesion: 0.14
+Nodes (8): RefreshAlbumsUseCase, TrackingServicePort, TrackingServiceImpl, AlbumSelected, AnalyticsEvent, CatalogRefreshed, CatalogViewed, FavoriteToggled
 
 ### Community 29 - ".createViewModel"
-Cohesion: 0.13
-Nodes (4): AlbumListViewModelTest, FakeAlbumRepository, FakeNavigator, FakeTrackingPort
+Cohesion: 0.11
+Nodes (5): AlbumListViewModelTest, FakeAlbumRepository, FakeNavigator, FakeTrackingPort, MainDispatcherRule
 
-### Community 31 - "AlbumDetailUiState"
-Cohesion: 0.27
-Nodes (8): AlbumDetailError, FavoriteUpdateFailed, LoadFailed, AlbumDetailUiState, Content, Error, Loading, NotFound
+### Community 31 - "AlbumDetailContent.kt"
+Cohesion: 0.14
+Nodes (14): AlbumDetailBody(), AlbumDetailContent(), AlbumDetailContentPreview(), AlbumDetailEventHandler, FavoriteActionError(), AlbumDetailUi, AlbumDetailError, FavoriteUpdateFailed (+6 more)
+
+### Community 32 - "AlbumServiceImpl"
+Cohesion: 0.28
+Nodes (4): AlbumUseCasesTest, FakeAlbumRepository, FakeTrackingPort, AlbumServiceImpl
 
 ### Community 36 - "AlbumLocalDataSourceImplTest.kt"
-Cohesion: 0.09
-Nodes (4): ConfigurationChangeTest, ExampleInstrumentedTest, AlbumLocalDataSourceImplTest, ContextWrapper
+Cohesion: 0.05
+Nodes (9): ConfigurationChangeTest, ExampleInstrumentedTest, TrackingDomainModule, AlbumsLocalModule, AlbumsDatabase, CatalogMetadataDao, CatalogMetadataEntity, AlbumLocalDataSourceImplTest (+1 more)
 
 ### Community 41 - "AlbumServicePort"
 Cohesion: 0.14
 Nodes (3): ObserveAlbumsUseCase, ObserveAlbumUseCase, AlbumServicePort
 
-### Community 53 - "AlbumListEventHandler"
-Cohesion: 0.13
-Nodes (4): AlbumDetailEventHandler, AlbumListEventHandler, AlbumListRowEventHandler, AlbumListRowEventHandler
+### Community 52 - "AlbumsNavigationHost.kt"
+Cohesion: 0.05
+Nodes (8): AlbumsNavigationHost(), NavigationModule, NavigatorImpl, AlbumDetailDestination, AlbumDetailScreen(), FavoriteAlbumsDestination, FavoriteAlbumsScreen(), Navigator
 
-### Community 58 - "AlbumListRow.kt"
-Cohesion: 0.19
-Nodes (4): AlbumListItemUi, AlbumListRow(), AlbumListRowPreview(), AlbumRowBody()
+### Community 58 - "AlbumListUiState"
+Cohesion: 0.20
+Nodes (10): AlbumListError, CatalogRefreshFailed, FavoriteUpdateFailed, AlbumListSyncState, AlbumListUiState, Error, Idle, Loading (+2 more)
 
 ### Community 66 - "AlbumsTheme"
 Cohesion: 0.18
 Nodes (3): EmptyContent(), EmptyContentPreview(), AlbumsTheme()
 
 ### Community 67 - "AlbumListContent.kt"
-Cohesion: 0.10
-Nodes (4): AlbumListContent(), AlbumListRowEventHandler, AlbumListContentPreview(), AlbumListEventHandler
+Cohesion: 0.16
+Nodes (7): AlbumFilterChips(), AlbumList(), AlbumListBody(), AlbumListContent(), AlbumListContentPreview(), AppendLoadingItem(), StaleBanner()
 
-### Community 77 - "AlbumDetailContent.kt"
-Cohesion: 0.24
-Nodes (3): AlbumDetailContent(), AlbumDetailContentPreview(), AlbumDetailEventHandler
+### Community 77 - "AlbumFilter"
+Cohesion: 0.19
+Nodes (7): AlbumsFilter, All, Favorites, AlbumListPresenterMapper, AlbumFilter, All, Favorites
 
-### Community 79 - "AlbumDetailHeader.kt"
-Cohesion: 0.14
-Nodes (6): AlbumThumbnail(), AlbumThumbnailPreview(), AlbumThumbnailUi, AlbumDetailUi, AlbumDetailHeader(), AlbumDetailHeaderPreview()
+### Community 78 - "TrackingPort"
+Cohesion: 0.29
+Nodes (3): NoOpTrackingAdapter, TrackingModule, TrackingPort
+
+### Community 79 - "AlbumListRow.kt"
+Cohesion: 0.06
+Nodes (13): AlbumThumbnail(), AlbumThumbnailPreview(), AlbumThumbnailUi, FavoriteHeart(), FavoriteHeartUnselectedPreview(), AlbumListItemUi, AlbumDetailHeader(), AlbumDetailHeaderPreview() (+5 more)
 
 ### Community 81 - "ErrorContent.kt"
-Cohesion: 0.44
+Cohesion: 0.38
 Nodes (3): ErrorContent(), ErrorContentPreview(), ErrorContentUiState
 
 ## Knowledge Gaps
-- **12 isolated node(s):** `Idle`, `Loading`, `Refreshing`, `CatalogRefreshFailed`, `FavoriteUpdateFailed` (+7 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 186 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **79 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **17 isolated node(s):** `All`, `Favorites`, `LoadFailed`, `FavoriteUpdateFailed`, `Loading` (+12 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 205 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **85 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Album` connect `Album` to `AlbumListViewModel.kt`, `.createViewModel`, `AlbumLocalDataSourceImplTest.kt`, `AlbumServicePort`, `AlbumRemoteDataSourceImplTest.kt`, `AlbumDao`, `AlbumListViewModelTest.kt`, `.createViewModel`?**
-  _High betweenness centrality (0.238) - this node is a cross-community bridge._
+- **Why does `Album` connect `Album` to `AlbumServiceImpl`, `AlbumTest.kt`, `.observeAlbum`, `.createViewModel`, `AlbumLocalDataSourceImplTest.kt`, `.observeAlbum`, `AlbumServicePort`, `AlbumListViewModelTest.kt`, `AlbumFilter`, `AlbumListRow.kt`, `AlbumRemoteDataSourceImplTest.kt`, `AlbumDao`, `AlbumRepositoryPort`, `.createViewModel`, `AlbumDetailContent.kt`?**
+  _High betweenness centrality (0.232) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Album` (e.g. with `.albumDefaultsToNotFavoriteAndCanRepresentFavorite()` and `.albumIdentityUsesAlbumIdRatherThanGroupingId()`) actually correct?**
   _`Album` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Idle`, `Loading`, `Refreshing` to the rest of the system?**
-  _12 weakly-connected nodes found - possible missing edges._
+- **What connects `All`, `Favorites`, `LoadFailed` to the rest of the system?**
+  _17 weakly-connected nodes found - possible missing edges._
 - **Should `AlbumListViewModel.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.05268065268065268 - nodes in this community are weakly interconnected._
-- **Why does `Navigator` connect `Navigator` to `AlbumListViewModel.kt`, `NavigatorImpl.kt`, `AlbumsNavigationHost.kt`, `NavigationModule.kt`, `AlbumListViewModelTest.kt`, `.createViewModel`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `AlbumsTheme()` (e.g. with `.onCreate()` and `AlbumThumbnailPreview()`) actually correct?**
-  _`AlbumsTheme()` has 4 INFERRED edges - model-reasoned connections that need verification._
+  _Cohesion score 0.12318840579710146 - nodes in this community are weakly interconnected._
+- **Why does `Navigator` connect `AlbumsNavigationHost.kt` to `AlbumListViewModel.kt`, `FavoriteAlbumsViewModel.kt`, `.createViewModel`, `AlbumListViewModelTest.kt`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **Are the 5 inferred relationships involving `AlbumsTheme()` (e.g. with `.onCreate()` and `AlbumThumbnailPreview()`) actually correct?**
+  _`AlbumsTheme()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Album` be split into smaller, more focused modules?**
-  _Cohesion score 0.06409130816505706 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06944444444444445 - nodes in this community are weakly interconnected._
