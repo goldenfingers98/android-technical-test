@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail
 
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +24,11 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.EmptyContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.LoadingContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Renders loading, missing, error, or album-item detail content without owning screen state.
+ * @param uiState Current detail state.
+ * @param eventHandler Receives user actions from the detail view.
+ */
 @Composable
 fun TrackDetailContent(
     modifier: Modifier = Modifier,

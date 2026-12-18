@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.datasource
 
 import androidx.paging.PagingData
@@ -12,6 +17,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import org.koin.core.annotation.Single
 
+/**
+ * Fetches the catalog JSON over Ktor and maps it into domain album items.
+ */
 @Single
 class TrackRemoteDataSourceImpl(
     private val httpClient: HttpClient,

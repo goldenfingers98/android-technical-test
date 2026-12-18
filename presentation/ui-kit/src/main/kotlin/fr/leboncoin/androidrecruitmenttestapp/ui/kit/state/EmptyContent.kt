@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.kit.state
 
 import androidx.compose.foundation.layout.Box
@@ -13,6 +18,10 @@ import androidx.compose.ui.unit.dp
 import com.adevinta.spark.components.text.Text
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Centers a message in the available space when there is no content to display.
+ * @param message Explanation shown to the user.
+ */
 @Composable
 fun EmptyContent(
     modifier: Modifier = Modifier,

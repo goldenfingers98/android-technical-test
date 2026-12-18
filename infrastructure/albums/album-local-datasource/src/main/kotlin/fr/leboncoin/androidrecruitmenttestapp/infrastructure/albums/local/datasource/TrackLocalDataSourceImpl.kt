@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.datasource
 
 import androidx.paging.Pager
@@ -6,8 +11,8 @@ import androidx.paging.PagingData
 import androidx.paging.map
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.local.TrackLocalDataSource
-import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.dao.TrackDao
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.dao.CatalogMetadataDao
+import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.dao.TrackDao
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.entity.CatalogMetadataEntity
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.mapper.TrackLocalMapper
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +22,9 @@ import org.koin.core.annotation.Single
 private const val PAGE_SIZE = 30
 private const val PREFETCH_DISTANCE = 10
 
+/**
+ * Implements local catalog paging, item observation, favorites, and refresh metadata using Room.
+ */
 @Single
 class TrackLocalDataSourceImpl(
     private val trackDao: TrackDao,

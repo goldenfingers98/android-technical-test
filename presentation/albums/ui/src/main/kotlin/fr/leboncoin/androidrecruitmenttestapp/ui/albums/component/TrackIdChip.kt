@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.component
 
 import androidx.compose.runtime.Composable
@@ -8,6 +13,10 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.components.CustomChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Displays an album item’s Album ID in a compact chip.
+ * @param trackId Display-formatted Album ID.
+ */
 @Composable
 fun TrackIdChip(
     modifier: Modifier = Modifier,

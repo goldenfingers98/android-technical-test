@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.repository
 
 import androidx.paging.PagingData
@@ -6,11 +11,15 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.TrackRepos
 import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.local.TrackLocalDataSource
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.remote.TrackRemoteDataSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import org.koin.core.annotation.Single
 
+/**
+ * Implements offline-first catalog access by observing local data and reconciling successful remote refreshes.
+ */
 @Single(binds = [TrackRepositoryPort::class])
 class TrackRepositoryAdapter(
     private val localDataSource: TrackLocalDataSource,
@@ -36,9 +45,9 @@ class TrackRepositoryAdapter(
         val items = remoteDataSource.fetchCatalog()
         localDataSource.replaceCatalogPreservingFavorites(items)
         localDataSource.markRefreshSuccess(System.currentTimeMillis())
-    }
+    }.onFailure { if (it is CancellationException) throw it }
 
     override suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit> = runCatching {
         localDataSource.setFavorite(trackId, isFavorite)
-    }
+    }.onFailure { if (it is CancellationException) throw it }
 }

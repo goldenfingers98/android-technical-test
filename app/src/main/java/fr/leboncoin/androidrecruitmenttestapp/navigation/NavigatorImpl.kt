@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.navigation
 
 import androidx.compose.runtime.Stable
@@ -11,6 +16,9 @@ import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListDes
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
 import org.koin.core.annotation.Single
 
+/**
+ * Maintains the app navigation back stack and applies destination changes.
+ */
 @Stable
 @Single(binds = [Navigator::class])
 class NavigatorImpl : Navigator {

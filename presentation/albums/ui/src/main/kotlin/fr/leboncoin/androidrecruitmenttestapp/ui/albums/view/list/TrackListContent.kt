@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list
 
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +35,7 @@ import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import com.adevinta.spark.components.buttons.Button
 import com.adevinta.spark.components.buttons.Ghost
+import com.adevinta.spark.components.progress.CircularProgressIndicator
 import com.adevinta.spark.components.surface.Surface
 import com.adevinta.spark.components.text.Text
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
@@ -41,8 +47,12 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.ErrorContentUiState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.LoadingContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 import kotlinx.coroutines.flow.flowOf
-import com.adevinta.spark.components.progress.CircularProgressIndicator
 
+/**
+ * Renders the catalog filter, synchronization feedback, and paged items without owning screen state.
+ * @param uiState Immutable list state and paging flow.
+ * @param eventHandler Receives filter, refresh, retry, and item actions.
+ */
 @Composable
 fun TrackListContent(
     modifier: Modifier = Modifier,

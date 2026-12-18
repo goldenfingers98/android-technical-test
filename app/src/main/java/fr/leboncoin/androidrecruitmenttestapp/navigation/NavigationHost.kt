@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.navigation
 
 import androidx.compose.animation.fadeIn
@@ -20,13 +25,16 @@ import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites.Favorit
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites.FavoriteTracksScreen
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListScreen
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.EmptyContent
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 
+/**
+ * Builds the typed Navigation 3 destinations and adaptive list-detail scene for album browsing.
+ */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun NavigationHost(

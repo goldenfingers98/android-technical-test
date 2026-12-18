@@ -100,7 +100,8 @@ Rules:
 - Room is the single source of truth for all screen data.
 - Network refresh writes Room transactionally.
 - Favorites are locally owned state and must survive refresh and process restart for records still present in the remote catalog.
-- A successful full-catalog response is authoritative: delete local album rows absent from that response, even if they were favorited. A failed/invalid refresh must not delete cached rows.
+- A successful full-catalog response is authoritative: delete local album rows absent from that
+  response, even if they were favorite. A failed/invalid refresh must not delete cached rows.
 - Persist the All/Favorites list filter selection in Room; do not keep it only in composable or ViewModel memory.
 - List paging is Room `PagingSource` -> `Pager` -> `Flow<PagingData<Album>>`.
 - Do not add `RemoteMediator` unless the remote API becomes genuinely paginated.

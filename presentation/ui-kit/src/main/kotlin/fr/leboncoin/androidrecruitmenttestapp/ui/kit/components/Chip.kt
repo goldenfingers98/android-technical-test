@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.kit.components
 
 import androidx.compose.foundation.layout.padding
@@ -11,6 +16,10 @@ import com.adevinta.spark.components.surface.Surface
 import com.adevinta.spark.components.text.Text
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Displays short supporting text in the app’s shared chip style.
+ * @param text Text shown inside the chip.
+ */
 @Composable
 fun CustomChip(
     modifier: Modifier = Modifier,

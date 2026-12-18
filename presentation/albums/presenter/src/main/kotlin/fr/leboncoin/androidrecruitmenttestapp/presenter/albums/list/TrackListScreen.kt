@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
 
 import androidx.compose.foundation.layout.Box
@@ -21,11 +26,18 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListConte
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import kotlinx.serialization.Serializable
 
+/**
+ * Navigation key for the catalog list and its initial filter.
+ * @param initialFilter Filter selected when the list destination opens.
+ */
 @Serializable
 data class TrackListDestination(
     val initialFilter: AlbumFilter = AlbumFilter.All
 ) : NavKey
 
+/**
+ * Collects list state and one-time effects, then renders the stateless list content.
+ */
 @Composable
 fun TrackListScreen(
     modifier: Modifier = Modifier,

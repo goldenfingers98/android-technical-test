@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp
 
 import android.content.res.Configuration
@@ -5,12 +10,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Locale
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 
 @RunWith(AndroidJUnit4::class)
 class ConfigurationChangeTest {

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.component
 
 import androidx.compose.foundation.layout.size
@@ -17,12 +22,19 @@ import coil3.request.crossfade
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Contains the artwork URL and accessibility description needed by a thumbnail.
+ */
 @Immutable
 data class TrackThumbnailUi(
     val imageUrl: String,
     val contentDescription: String
 )
 
+/**
+ * Loads and crops album-item artwork, showing a placeholder when loading fails.
+ * @param uiState Artwork URL and accessibility description.
+ */
 @Composable
 fun TrackThumbnail(
     modifier: Modifier = Modifier,

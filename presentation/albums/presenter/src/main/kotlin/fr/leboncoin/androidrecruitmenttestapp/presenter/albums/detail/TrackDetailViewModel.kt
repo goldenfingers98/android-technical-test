@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail
 
 import androidx.lifecycle.ViewModel
@@ -18,6 +23,9 @@ import kotlinx.coroutines.launch
 import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
+/**
+ * Observes one album item and handles favorite changes for the detail screen.
+ */
 @KoinViewModel
 class TrackDetailViewModel(
     @InjectedParam private val trackId: Long,

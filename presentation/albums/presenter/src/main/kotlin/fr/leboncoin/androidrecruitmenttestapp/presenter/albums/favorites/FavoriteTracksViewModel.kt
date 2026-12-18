@@ -1,12 +1,17 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
 import androidx.paging.map
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TracksFilter
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
+import fr.leboncoin.androidrecruitmenttestapp.application.albums.TracksFilter
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListPresenterMapper
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
@@ -23,6 +28,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 
+/**
+ * Supplies the favorites paging stream and handles favorite-list navigation and actions.
+ */
 @KoinViewModel
 class FavoriteTracksViewModel(
     observeAlbumsUseCase: ObserveTracksUseCase,

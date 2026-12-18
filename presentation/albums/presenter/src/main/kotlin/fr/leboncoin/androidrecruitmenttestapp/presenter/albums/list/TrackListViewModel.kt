@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
 
 import androidx.lifecycle.ViewModel
@@ -31,9 +36,11 @@ import kotlinx.coroutines.launch
 import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
-private const val KEY_SELECTED_FILTER = "selected_filter"
 private const val STOP_TIMEOUT_MS = 5_000L
 
+/**
+ * Coordinates catalog paging, refresh state, filters, navigation, and favorite actions.
+ */
 @KoinViewModel
 class TrackListViewModel(
     @InjectedParam initialFilter: AlbumFilter = AlbumFilter.All,

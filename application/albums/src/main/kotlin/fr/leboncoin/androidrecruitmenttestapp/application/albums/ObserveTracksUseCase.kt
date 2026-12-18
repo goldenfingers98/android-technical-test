@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.application.albums
 
 import androidx.paging.PagingData
@@ -8,11 +13,18 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.api.Tracking
 import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Factory
 
+/**
+ * Observes the paged album-item catalog and records that the catalog was viewed.
+ */
 @Factory
 class ObserveTracksUseCase(
     private val service: TrackServicePort,
     private val trackingService: TrackingServicePort
 ) {
+    /**
+     * Returns catalog pages for the selected filter and emits a catalog-viewed analytics event.
+     * @param filter Selects all album items or favorites only.
+     */
     operator fun invoke(filter: TracksFilter = TracksFilter.All): Flow<PagingData<Track>> {
         trackingService.track(AnalyticsEvent.CatalogViewed)
         return service.observeTracks(favoritesOnly = filter == TracksFilter.Favorites)

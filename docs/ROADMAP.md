@@ -6,7 +6,8 @@
 - **Tracks Grouped by Album**: Dedicated album-grouped views (album headers/cards expanding or navigating to their constituent `Track` list) backed by Room queries on `albumId`.
 - **Search & Filter**: Full-text search by track title and `albumId` backed by Room `PagingSource`.
 - **Sorting & User-Created Collections**: User-selectable sort orders and custom playlists/collections stored in Room.
-- **Unavailable Favorites State**: Retain favorited tracks that are removed from the remote catalog instead of deleting them, marking them as "no longer available" with a disabled visual theme.
+- **Unavailable Favorites State**: Retain favorite tracks that are removed from the remote catalog
+  instead of deleting them, marking them as "no longer available" with a disabled visual theme.
 
 ## Phase 2 - Kotlin Multiplatform (KMP) & iOS Reusability
 - **Shared Core Across Platforms**: Because `:domain:*` and `:application:*` are pure Kotlin/JVM modules with zero Android/Compose/Room/Ktor imports, they can be converted directly to KMP `commonMain` modules and shared with iOS (SwiftUI or Compose Multiplatform).

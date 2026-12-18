@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.domain.albums.service
 
 import androidx.paging.PagingData
@@ -9,6 +14,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import org.koin.core.annotation.Single
 
+/**
+ * Validates album-item identifiers and delegates domain operations to the repository port.
+ */
 @Single(binds = [TrackServicePort::class])
 class TrackServiceImpl(
     private val repository: TrackRepositoryPort

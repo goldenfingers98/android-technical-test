@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites
 
 import androidx.compose.runtime.Composable
@@ -9,9 +14,15 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListConte
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
+/**
+ * Navigation key for the favorites list screen.
+ */
 @Serializable
 data object FavoriteTracksDestination : NavKey
 
+/**
+ * Collects favorite-list state from its ViewModel and renders the shared list content.
+ */
 @Composable
 fun FavoriteTracksScreen(
     modifier: Modifier = Modifier,

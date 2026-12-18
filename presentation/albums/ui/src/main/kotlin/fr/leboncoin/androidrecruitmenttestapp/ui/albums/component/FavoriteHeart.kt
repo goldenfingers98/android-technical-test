@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.component
 
 import androidx.compose.material.icons.Icons
@@ -9,11 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.adevinta.spark.ExperimentalSparkApi
+import com.adevinta.spark.components.icons.Icon
 import com.adevinta.spark.components.icons.IconButton
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
-import com.adevinta.spark.components.icons.Icon
 
+/**
+ * Displays the current favorite state as an accessible toggle button.
+ * @param isFavorite Whether the item is currently favorite.
+ * @param onToggle Called when the user requests the opposite favorite state.
+ */
 @OptIn(ExperimentalSparkApi::class)
 @Composable
 fun FavoriteHeart(

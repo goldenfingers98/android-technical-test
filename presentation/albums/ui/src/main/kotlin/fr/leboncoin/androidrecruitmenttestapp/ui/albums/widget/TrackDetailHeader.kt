@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.widget
 
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +31,11 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.FavoriteHeart
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.TrackDetailUi
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Shows full-size artwork and identifying details with a favorite action.
+ * @param uiState Display-ready item details.
+ * @param onToggleFavorite Called when the favorite control is activated.
+ */
 @Composable
 fun TrackDetailHeader(
     modifier: Modifier = Modifier,

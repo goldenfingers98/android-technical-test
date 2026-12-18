@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.repository
 
 import androidx.paging.PagingData
@@ -68,7 +73,8 @@ class TrackRepositoryAdapterTest {
     }
 
     @Test
-    fun `refreshCatalog preserves retained favorites and deletes absent rows even if favorited`() = runTest {
+    fun `refreshCatalog preserves retained favorites and deletes absent rows even if favorite`() =
+        runTest {
         val local = FakeTrackLocalDataSource(
             initial = listOf(
                 track(1L, 1L, "Keep Fav", isFavorite = true),

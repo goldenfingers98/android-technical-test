@@ -94,7 +94,8 @@
 ### B-15: Stale/Absent Catalog Rows
 - **Original Location**: `data/src/main/java/fr/leboncoin/data/repository/AlbumRepository.kt`
 - **Cause**: Incremental upserts without deletion leave removed remote items in the local cache indefinitely.
-- **Solution**: `AlbumDao.replaceCatalogPreservingFavorites` runs in `@Transaction`, clearing absent rows (even if favorited) while preserving `isFavorite` for retained IDs.
+- **Solution**: `AlbumDao.replaceCatalogPreservingFavorites` runs in `@Transaction`, clearing absent
+  rows (even if favorite) while preserving `isFavorite` for retained IDs.
 
 ### B-16: Domain Modeling & Naming (`Album` vs `Track`)
 - **Original Location**: `data/src/main/java/fr/leboncoin/data/network/model/AlbumDto.kt`, `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/AlbumItem.kt`

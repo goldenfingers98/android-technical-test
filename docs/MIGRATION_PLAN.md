@@ -477,7 +477,11 @@ album_list_preferences
 - selected_filter: String // ALL or FAVORITES
 ```
 
-Favorites are local user-owned data for records that remain in the catalog. Reconciliation preserves `is_favorite` for IDs present in the latest successful full response. The remote catalog is authoritative: if an album disappears, delete its local row even when it was favorited. A failed or invalid refresh never triggers deletion. The All/Favorites filter selection is persisted in Room and restored after process recreation.
+Favorites are local user-owned data for records that remain in the catalog. Reconciliation preserves
+`is_favorite` for IDs present in the latest successful full response. The remote catalog is
+authoritative: if an album disappears, delete its local row even when it was favorite. A failed or
+invalid refresh never triggers deletion. The All/Favorites filter selection is persisted in Room and
+restored after process recreation.
 
 ### 2.7 Paging strategy
 
@@ -841,7 +845,7 @@ C-04.
    val thumbnailUrl: String
    val isFavorite: Boolean
    ```
-2. Use "Album ID" for `id` and "Album Grouping ID" for `albumGroupingId`.
+2. Use "Album ID" for `id` and "Album Grouping ID" for `albumId`.
 3. Define `AlbumRepositoryPort`:
    ```kotlin
    fun observeAlbums(): Flow<PagingData<Album>>
@@ -1046,7 +1050,8 @@ No use cases or UI.
 
 **Acceptance criteria**
 - Network failures never erase cached albums.
-- Repository tests prove favorites remain for retained IDs and absent IDs are deleted even when favorited.
+- Repository tests prove favorites remain for retained IDs and absent IDs are deleted even when
+  favorite.
 - Failed/invalid refreshes preserve the complete cached catalog.
 - No swallowed exception path exists.
 
@@ -1809,7 +1814,9 @@ JVM unit tests use JUnit 5; Android instrumentation uses JUnit 4. Room DAO/local
 2. **Image loader:** this plan assumes Coil 3 has compatible Ktor network support for the selected dependency versions. C-02 must validate the exact artifact naming/version compatibility.
 3. **Navigation 3 stability:** the REFERENCE catalog currently includes Navigation 3 artifacts that may be beta/RC. C-02 must use the compatible version available with TARGET's Compose/Kotlin stack and record it in `ARCHITECTURE.md`.
 4. **Target application ID:** this plan retains `fr.leboncoin.androidrecruitmenttestapp`. Change only if the owner explicitly requests a new identity.
-5. **Catalog deletion policy (decided):** a successful full network response is authoritative. Delete local rows absent from it, including previously favorited albums; failed/invalid refreshes preserve cache.
+5. **Catalog deletion policy (decided):** a successful full network response is authoritative.
+   Delete local rows absent from it, including previously favorite albums; failed/invalid refreshes
+   preserve cache.
 6. **Analytics (decided):** sealed events and `AnalyticsPort` live in domain core; application use cases emit them; `:app` selects exactly one infrastructure adapter using `BuildConfig.DEBUG` (DEBUG logger or release no-op).
 7. **Default branch (decided):** keep `master` as the review/`master` branch.
 8. **README naming:** TARGET currently has `../README.md`. C-19 should normalize it to `README.md` only if Git history/reviewer expectations permit.

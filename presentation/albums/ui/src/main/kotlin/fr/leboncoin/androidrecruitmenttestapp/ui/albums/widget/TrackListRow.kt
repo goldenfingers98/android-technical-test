@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 leboncoin. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.widget
 
 import androidx.compose.foundation.layout.Arrangement
@@ -20,9 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adevinta.spark.SparkTheme
 import com.adevinta.spark.components.card.Card
-import com.adevinta.spark.components.card.CardDefaults
 import com.adevinta.spark.components.text.Text
-import com.adevinta.spark.tokens.contentColorFor
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.FavoriteHeart
@@ -32,12 +35,27 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.TrackThumbnail
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListItemUi
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
+/**
+ * Defines click and favorite actions for one album-item row.
+ */
 @Stable
 interface TrackListRowEventHandler {
+    /**
+     * Requests opening the album item represented by this row.
+     */
     fun onClick()
+
+    /**
+     * Requests toggling the favorite state for this row’s item.
+     */
     fun onToggleFavorite()
 }
 
+/**
+ * Displays one clickable album-item row with artwork, identifiers, and favorite control.
+ * @param uiState Display-ready item fields.
+ * @param eventHandler Receives row click and favorite actions.
+ */
 @Composable
 fun TrackListRow(
     modifier: Modifier = Modifier,
