@@ -159,7 +159,7 @@ Do not leave template tests as evidence of coverage.
 
 ## Graphify usage
 
-This project has a knowledge graph at `graphify-out/`.
+This project has a knowledge graph at `graphify-out`.
 
 When `graphify-out/graph.json` exists:
 
@@ -190,7 +190,7 @@ When `graphify-out/graph.json` exists:
 
 ## Migration workflow
 
-- Follow `MIGRATION_PLAN.md` one chunk at a time.
+- Follow `docs/MIGRATION_PLAN.md` one chunk at a time.
 - Read the chunk inputs before editing.
 - Do not modify out-of-scope files.
 - Keep the build and required tests green before marking a chunk complete.
@@ -216,8 +216,8 @@ The migration is complete only when:
 - debug and release builds work;
 - the app does not systematically crash;
 - rotation, dark mode, locale, resize, and adaptive list-detail behavior are verified;
-- `ARCHITECTURE.md`, `ROADMAP.md`, and `BUG_AND_TRAP_LEDGER.md` are current;
-- the release gate in `MIGRATION_PLAN.md` is satisfied.
+- `docs/ARCHITECTURE.md`, `ROADMAP.md`, and `BUG_AND_TRAP_LEDGER.md` are current;
+- the release gate in `docs/MIGRATION_PLAN.md` is satisfied.
 
 ## Do and do not
 
@@ -254,19 +254,19 @@ Do not:
 
 Key documents:
 
-- `MIGRATION_PLAN.md`: approved execution order and scope.
-- `ARCHITECTURE.md`: implemented architecture and choice justification.
+- `docs/MIGRATION_PLAN.md`: approved execution order and scope.
+- `docs/ARCHITECTURE.md`: implemented architecture and choice justification.
 - `BUG_AND_TRAP_LEDGER.md`: verified bug/trap status and evidence.
-- `ROADMAP.md`: future work, not delivered functionality.
+- `docs/ROADMAP.md`: future work, not delivered functionality.
 - `README.md`: reviewer-facing setup and feature overview.
 - `AGENTS.md`: mandatory agent workflow and development rules.
 
 Conflict precedence:
 
 1. Explicit owner instruction.
-2. Approved `MIGRATION_PLAN.md`.
+2. Approved `docs/MIGRATION_PLAN.md`.
 3. `AGENTS.md`.
-4. `ARCHITECTURE.md`.
+4. `docs/ARCHITECTURE.md`.
 5. `BUG_AND_TRAP_LEDGER.md`.
 6. `README.md`.
-7. `ROADMAP.md`.
+7. `docs/ROADMAP.md`.

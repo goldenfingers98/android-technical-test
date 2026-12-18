@@ -1,6 +1,6 @@
 # MIGRATION_PLAN.md
 
-> Companion file: [`AGENTS.md`](AGENTS.md) holds the agent rules (architecture, coding, testing, Graphify, workflow, definition of done). It is delivered separately and is copied to the TARGET root in chunk C-01.
+> Companion file: [`../AGENTS.md`](../AGENTS.md) holds the agent rules (architecture, coding, testing, Graphify, workflow, definition of done). It is delivered separately and is copied to the TARGET root in chunk C-01.
 
 ## 1. Findings summary
 
@@ -151,7 +151,7 @@ The graph identifies fake repositories such as `FakeTagRepository`, plus domain 
 4. Refresh Graphify after code changes with `graphify update .`.
 5. Do not dismiss graph changes as churn.
 
-TARGET's `AGENTS.md` retains these rules and adds Android-specific architecture, testing, migration, and release-gate rules.
+TARGET's `../AGENTS.md` retains these rules and adds Android-specific architecture, testing, migration, and release-gate rules.
 
 ---
 
@@ -288,12 +288,12 @@ Current state:
 - Basic Compose template only.
 - Root package: `fr.leboncoin.androidrecruitmenttestapp`.
 - `minSdk = 24`, `compileSdk = 37`, `targetSdk = 37`.
-- Graphify exists at `graphify-out/`.
+- Graphify exists at `../graphify-out`.
 - Graphify hook was installed previously.
 - Existing graph represents only the starter template.
-- An untracked `Agent.md` exists with only Graphify guidance. The canonical file is `AGENTS.md` (matching REFERENCE); chunk C-01 replaces the ambiguous `Agent.md` with it.
+- An untracked `Agent.md` exists with only Graphify guidance. The canonical file is `../AGENTS.md` (matching REFERENCE); chunk C-01 replaces the ambiguous `Agent.md` with it.
 - Existing unrelated working-tree changes must be preserved and reviewed before migration work begins:
-  - `settings.gradle.kts`
+  - `../settings.gradle.kts`
   - `.idea/*`
   - Graphify cache/build-state files
 
@@ -549,7 +549,7 @@ Within SOURCE only:
 - `graphify-out/**`
 - `.gitattributes`
 - Git hooks under `.git/hooks/**`
-- `AGENTS.md` only if `graphify agents install` creates it.
+- `../AGENTS.md` only if `graphify agents install` creates it.
 
 **Step-by-step instructions**
 1. Verify SOURCE is the intended Git worktree and record `git status --short`; do not clean its existing changes.
@@ -563,9 +563,9 @@ Within SOURCE only:
    graphify hook status
    ```
 4. Verify:
-   - `graphify-out/graph.json`
-   - `graphify-out/graph.html`
-   - `graphify-out/GRAPH_REPORT.md`
+   - `../graphify-out/graph.json`
+   - `../graphify-out/graph.html`
+   - `../graphify-out/GRAPH_REPORT.md`
    - `.gitattributes` merge-driver entry
    - installed hook status.
 5. Query the SOURCE graph before later source inspection:
@@ -601,23 +601,23 @@ Graphify may not classify XML and Gradle details; raw reads remain appropriate t
 ### C-01 — Canonical TARGET AGENTS.md
 
 **Objective**
-Install the canonical root `AGENTS.md` early so every later agent follows the approved architecture, Graphify, testing, and migration workflow.
+Install the canonical root `../AGENTS.md` early so every later agent follows the approved architecture, Graphify, testing, and migration workflow.
 
 **Depends on**
 C-00.
 
 **Inputs to read**
 - TARGET `Agent.md`
-- REFERENCE `AGENTS.md`
-- The approved `AGENTS.md` delivered alongside this plan.
+- REFERENCE `../AGENTS.md`
+- The approved `../AGENTS.md` delivered alongside this plan.
 
 **Files to create/modify**
 - `/home/kaltoros/Desktop/Wevioo technical assesment/migrated/AGENTS.md`
-- Remove `/home/kaltoros/Desktop/Wevioo technical assesment/migrated/Agent.md` after confirming its useful Graphify content is already covered by `AGENTS.md`.
+- Remove `/home/kaltoros/Desktop/Wevioo technical assesment/migrated/Agent.md` after confirming its useful Graphify content is already covered by `../AGENTS.md`.
 
 **Step-by-step instructions**
-1. Copy the approved `AGENTS.md` verbatim to the TARGET root.
-2. Confirm the Graphify rules from the existing mixed-case file are covered; add any missing rule to `AGENTS.md` under "Graphify usage".
+1. Copy the approved `../AGENTS.md` verbatim to the TARGET root.
+2. Confirm the Graphify rules from the existing mixed-case file are covered; add any missing rule to `../AGENTS.md` under "Graphify usage".
 3. Remove the ambiguous `Agent.md` to avoid case-sensitivity duplication.
 4. Do not create nested agent files; REFERENCE has only a root instruction file.
 
@@ -625,7 +625,7 @@ C-00.
 Do not alter Gradle, app code, or Graphify outputs.
 
 **Acceptance criteria**
-- Exactly one root agent instruction file exists: `AGENTS.md`.
+- Exactly one root agent instruction file exists: `../AGENTS.md`.
 - It includes architecture, DI, test, Graphify, chunk workflow, documentation precedence, and release-gate rules.
 
 **Verification commands**
@@ -652,18 +652,18 @@ Establish a compatible Android/Kotlin/Koin/Ktor/Room/Paging/Nav3 dependency cata
 C-01.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
-- TARGET `gradle/libs.versions.toml`
-- TARGET `build.gradle.kts`, `settings.gradle.kts`, `app/build.gradle.kts`
-- REFERENCE `gradle/libs.versions.toml`
+- TARGET `../AGENTS.md`
+- TARGET `../gradle/libs.versions.toml`
+- TARGET `../build.gradle.kts`, `settings.gradle.kts`, `app/build.gradle.kts`
+- REFERENCE `../gradle/libs.versions.toml`
 - REFERENCE module build files for plugin application patterns.
 
 **Files to create/modify**
-- `gradle/libs.versions.toml`
-- `build.gradle.kts`
-- `settings.gradle.kts`
-- `gradle.properties`
-- `app/build.gradle.kts`
+- `../gradle/libs.versions.toml`
+- `../build.gradle.kts`
+- `../settings.gradle.kts`
+- `../gradle.properties`
+- `../app/build.gradle.kts`
 
 **Step-by-step instructions**
 1. Retain `compileSdk = 37`, `targetSdk = 37`, `minSdk = 24` centrally.
@@ -712,26 +712,26 @@ Create the approved modules and enforce an acyclic hexagonal dependency graph wh
 C-02.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
-- REFERENCE `settings.gradle.kts`
-- REFERENCE layer module `build.gradle.kts` files.
+- TARGET `../AGENTS.md`
+- REFERENCE `../settings.gradle.kts`
+- REFERENCE layer module `../build.gradle.kts` files.
 - Graphify query in REFERENCE: `"What modules depend on TaskRepositoryPort and TaskRepositoryAdapter?"`
 
 **Files to create/modify**
-- `settings.gradle.kts`
+- `../settings.gradle.kts`
 - Module build files for all modules listed in Section 2.2.
 - `consumer-rules.pro` in every Android library module.
 - `proguard-rules.pro` where the Android module build declares one.
 - Minimal module manifests for Android library modules requiring them.
 
 **Step-by-step instructions**
-1. Include all ten modules in `settings.gradle.kts`.
+1. Include all ten modules in `../settings.gradle.kts`.
 2. Create empty source roots and build files.
 3. Configure module dependencies exactly per Section 2.3.
 4. Add only required Android plugins to Android modules; pure Kotlin modules remain non-Android where feasible.
 5. Ensure every declared consumer ProGuard file exists.
 6. Preserve `:app` as the only Android application module.
-7. Add a short dependency graph comment to `settings.gradle.kts`.
+7. Add a short dependency graph comment to `../settings.gradle.kts`.
 
 **Out of scope**
 Do not implement networking, Room, UI, or business behavior.
@@ -765,7 +765,7 @@ Replace manual dependency wiring with generated Koin modules and a single Androi
 C-03.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE Koin module files listed in Section 1.1.
 - REFERENCE Graphify nodes `TaskMasterApplication`, `TasksDomainModule`, `TaskDataModule`, `LocalDataSourceModule`.
 
@@ -779,7 +779,7 @@ C-03.
   - `infrastructure/albums/local/.../AlbumsLocalModule.kt`
   - `infrastructure/albums/data/.../AlbumsDataModule.kt`
   - `presentation/albums/presenter/.../AlbumsPresenterModule.kt`
-- `app/src/main/AndroidManifest.xml`
+- `../app/src/main/AndroidManifest.xml`
 
 **Step-by-step instructions**
 1. Add `@Module` / `@ComponentScan` marker modules in each relevant layer.
@@ -820,7 +820,7 @@ Create framework-independent album vocabulary, repository ports, errors, and dom
 C-04.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE `TaskRepositoryPort.kt`
 - REFERENCE Graphify nodes `ResourceState`, `Task`, `TaskRepositoryPort`.
 
@@ -883,7 +883,7 @@ Implement the catalog network adapter with the required endpoint, validation, an
 C-05.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE Graphify query: `"AlbumApiService endpoint and AlbumDto data fields"`
 - SOURCE `data/.../AlbumApiService.kt`
 - REFERENCE version catalog Ktor/Kotlin serialization conventions.
@@ -943,7 +943,7 @@ Create Room storage for albums, favorites, freshness metadata, and Room-backed p
 C-05.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE `LocalDataSourceModule.kt`, `TaskDao.kt`
 - REFERENCE Graphify nodes `TasksDatabase`, `TagEntity`, `StableLazyPagingItems`.
 
@@ -1008,7 +1008,7 @@ Implement the Infrastructure repository adapter that refreshes the catalog into 
 C-06, C-07.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE `TaskRepositoryAdapter.kt`
 - REFERENCE Graphify nodes `TaskRepositoryAdapter`, `TaskRepositoryPort`.
 - C-07 Room tests.
@@ -1073,7 +1073,7 @@ Add application-layer orchestration with narrow use cases and deterministic fake
 C-05, C-08.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE `TasksUseCaseModule.kt`
 - REFERENCE Graphify nodes `ListAvailableTagsUseCase`, `GetTaskByIdUseCase`.
 
@@ -1124,7 +1124,7 @@ Implement the list ViewModel and presenter-owned stateful Screen composable, wit
 C-09.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE `AlbumsViewModel.kt`, `AlbumsScreen.kt`
 - REFERENCE Graphify nodes `AvailableTasksViewModel`, `ResourceState`, `StableLazyPagingItems`.
 - REFERENCE `TaskRepositoryPort.kt`.
@@ -1183,7 +1183,7 @@ Implement typed Album-ID detail lookup from local storage only, with favorite ac
 C-09, C-10.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE `DetailsActivity.kt`, `MainActivity.kt`
 - REFERENCE Graphify nodes `GetTaskByIdUseCase`, `TaskDetailsViewModel`, `DetailView`.
 
@@ -1235,10 +1235,10 @@ Create the stateless UI library and reusable composable hierarchy, with accessib
 C-10, C-11.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE `AlbumItem.kt`, `AlbumsScreen.kt`
 - REFERENCE Graphify nodes `StableLazyPagingItems`, `TaskListComponents`, `TaskCardItemView`.
-- REFERENCE `presentation/ui-kit` components as needed.
+- REFERENCE `../presentation/ui-kit` components as needed.
 
 **Files to create/modify**
 - `presentation/ui-kit/.../theme/AlbumsTheme.kt`
@@ -1301,7 +1301,7 @@ Wire one MainActivity, typed Navigation 3 destinations, and responsive single-pa
 C-11, C-12.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE `ListDetailScene.kt`
 - REFERENCE Graphify nodes `NavigationModule`, `ListDetailScene`, `Navigator`.
 - SOURCE manifest and `MainActivity.kt`.
@@ -1309,7 +1309,7 @@ C-11, C-12.
 **Files to create/modify**
 - `app/src/main/java/.../MainActivity.kt`
 - `app/src/main/java/.../AlbumsApp.kt`
-- `app/src/main/AndroidManifest.xml`
+- `../app/src/main/AndroidManifest.xml`
 - `app/src/main/java/.../navigation/AlbumDestinations.kt`
 - `app/src/main/java/.../navigation/AlbumsNavigationHost.kt`
 - `app/src/main/java/.../navigation/AlbumsListDetailScene.kt` using the Material 3 adaptive Navigation 3 list-detail scene strategy
@@ -1360,7 +1360,7 @@ Add explicit verification for rotation, night mode, locale, window resize, and f
 C-13.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - C-10 and C-11 ViewModel tests.
 - REFERENCE `ListDetailScene.kt`.
 
@@ -1415,7 +1415,7 @@ Harden paging/image/recomposition/startup behavior and document reproducible che
 C-13.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - REFERENCE Graphify nodes `StableLazyPagingItems`, `TaskShimmerView`.
 - C-12 list implementation.
 
@@ -1472,7 +1472,7 @@ Make release packaging safe and ensure logging/analytics satisfy privacy and lif
 C-06, C-13.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE `DataModule.kt`, `AnalyticsHelper.kt`
 - REFERENCE module `consumer-rules.pro` organization.
 
@@ -1533,7 +1533,7 @@ Document all architecture, pattern, library, performance, and rejected-alternati
 C-16.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - This plan Section 2.
 - REFERENCE graph report and relevant module files.
 - SOURCE README and bug ledger.
@@ -1588,7 +1588,7 @@ Carry the SOURCE ledger forward with verified migration status and document real
 C-17.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - SOURCE `BUGS.md`
 - `ARCHITECTURE.md`
 - SOURCE README.
@@ -1647,7 +1647,7 @@ Perform the formal acceptance gate, verify every rejection criterion, refresh Gr
 C-14, C-15, C-16, C-17, C-18.
 
 **Inputs to read**
-- TARGET `AGENTS.md`
+- TARGET `../AGENTS.md`
 - `ARCHITECTURE.md`
 - `BUG_AND_TRAP_LEDGER.md`
 - `ROADMAP.md`
@@ -1656,7 +1656,7 @@ C-14, C-15, C-16, C-17, C-18.
 
 **Files to create/modify**
 - Update `BUG_AND_TRAP_LEDGER.md` only with verified evidence.
-- Update `README.MD` or rename to canonical `README.md` if needed to point reviewers to architecture/roadmap/ledger and execution instructions.
+- Update `../README.md` or rename to canonical `README.md` if needed to point reviewers to architecture/roadmap/ledger and execution instructions.
 - `graphify-out/**` through `graphify update .`.
 
 **Step-by-step instructions**
@@ -1813,16 +1813,16 @@ JVM unit tests use JUnit 5; Android instrumentation uses JUnit 4. Room DAO/local
 5. **Catalog deletion policy (decided):** a successful full network response is authoritative. Delete local rows absent from it, including previously favorited albums; failed/invalid refreshes preserve cache.
 6. **Analytics (decided):** sealed events and `AnalyticsPort` live in domain core; application use cases emit them; `:app` selects exactly one infrastructure adapter using `BuildConfig.DEBUG` (DEBUG logger or release no-op).
 7. **Default branch (decided):** keep `master` as the review/`master` branch.
-8. **README naming:** TARGET currently has `README.MD`. C-19 should normalize it to `README.md` only if Git history/reviewer expectations permit.
+8. **README naming:** TARGET currently has `../README.md`. C-19 should normalize it to `README.md` only if Git history/reviewer expectations permit.
 9. **UI and presenter split (decided):** stateful Screen composables live in presenter; UI owns immutable state/action/event-handler models and stateless Content. Presenter depends on UI, never the reverse.
 10. **Localization (decided):** English and French are supported in this migration; RTL is a roadmap item.
-11. **Current unrelated working-tree changes:** implementation must not absorb existing `settings.gradle.kts`, `.idea`, or Graphify-cache changes without explicit review.
+11. **Current unrelated working-tree changes:** implementation must not absorb existing `../settings.gradle.kts`, `.idea`, or Graphify-cache changes without explicit review.
 
 ---
 
 ## 7. Execution protocol for the implementation agent
 
-1. Read `AGENTS.md` before every chunk.
+1. Read `../AGENTS.md` before every chunk.
 2. Execute exactly one approved chunk at a time.
 3. Read every listed input before modifying any file.
 4. Do not modify files outside the chunk's "Files to create/modify" list unless a build error proves a narrowly necessary update; report that deviation.
@@ -1844,9 +1844,9 @@ JVM unit tests use JUnit 5; Android instrumentation uses JUnit 4. Room DAO/local
 
 ---
 
-## 8. Appendix A: `AGENTS.md`
+## 8. Appendix A: `../AGENTS.md`
 
-The proposed agent guide is delivered as the standalone file [`AGENTS.md`](AGENTS.md) and is installed at the TARGET root by chunk C-01. It is not duplicated here.
+The proposed agent guide is delivered as the standalone file [`../AGENTS.md`](../AGENTS.md) and is installed at the TARGET root by chunk C-01. It is not duplicated here.
 
 ### Provenance
 
