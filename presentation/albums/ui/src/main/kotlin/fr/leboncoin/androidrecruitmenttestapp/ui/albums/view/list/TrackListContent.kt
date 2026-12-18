@@ -81,13 +81,13 @@ private fun AlbumFilterChips(
             selected = selectedFilter == AlbumFilter.All,
             onClick = { onFilterSelected(AlbumFilter.All) },
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-            label = { Text(text = stringResource(R.string.albums_filter_all)) }
+            label = { Text(text = stringResource(R.string.tracks_filter_all)) }
         )
         SegmentedButton(
             selected = selectedFilter == AlbumFilter.Favorites,
             onClick = { onFilterSelected(AlbumFilter.Favorites) },
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-            label = { Text(text = stringResource(R.string.albums_filter_favorites)) }
+            label = { Text(text = stringResource(R.string.tracks_filter_favorites)) }
         )
     }
 }
@@ -109,13 +109,13 @@ private fun StaleBanner(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = stringResource(R.string.albums_stale_banner),
+                text = stringResource(R.string.tracks_stale_banner),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f)
             )
             TextButton(onClick = onRetry) {
-                Text(text = stringResource(R.string.albums_retry))
+                Text(text = stringResource(R.string.tracks_retry))
             }
         }
     }
@@ -137,8 +137,8 @@ private fun TrackListBody(
             ErrorContent(
                 modifier = modifier,
                 uiState = ErrorContentUiState(
-                    message = stringResource(R.string.albums_error_refresh),
-                    retryLabel = stringResource(R.string.albums_retry)
+                    message = stringResource(R.string.tracks_error_refresh),
+                    retryLabel = stringResource(R.string.tracks_retry)
                 ),
                 onRetry = eventHandler::onRetry
             )
@@ -151,9 +151,9 @@ private fun TrackListBody(
                 modifier = modifier,
                 message = stringResource(
                     if (uiState.selectedFilter == AlbumFilter.Favorites) {
-                        R.string.albums_empty_favorites
+                        R.string.tracks_empty_favorites
                     } else {
-                        R.string.albums_empty
+                        R.string.tracks_empty
                     }
                 )
             )

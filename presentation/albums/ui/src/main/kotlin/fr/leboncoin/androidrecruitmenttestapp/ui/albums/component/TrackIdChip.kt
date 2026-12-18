@@ -23,7 +23,7 @@ fun TrackIdChip(
         color = MaterialTheme.colorScheme.secondaryContainer
     ) {
         Text(
-            text = stringResource(R.string.albums_item_id, trackId),
+            text = stringResource(R.string.track_id, trackId),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

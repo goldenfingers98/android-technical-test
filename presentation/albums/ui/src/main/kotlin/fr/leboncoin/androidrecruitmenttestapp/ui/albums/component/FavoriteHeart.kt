@@ -20,9 +20,9 @@ fun FavoriteHeart(
     onToggle: () -> Unit
 ) {
     val description = if (isFavorite) {
-        stringResource(R.string.albums_favorite_remove)
+        stringResource(R.string.tracks_favorite_remove)
     } else {
-        stringResource(R.string.albums_favorite_add)
+        stringResource(R.string.tracks_favorite_add)
     }
 
     IconButton(

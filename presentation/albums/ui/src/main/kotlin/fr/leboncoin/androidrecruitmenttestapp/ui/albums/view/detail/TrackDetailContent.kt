@@ -29,11 +29,11 @@ fun TrackDetailContent(
         TrackDetailUiState.Loading -> LoadingContent(modifier = modifier)
         TrackDetailUiState.NotFound -> EmptyContent(
             modifier = modifier,
-            message = stringResource(R.string.albums_detail_not_found)
+            message = stringResource(R.string.tracks_detail_not_found)
         )
         is TrackDetailUiState.Error -> EmptyContent(
             modifier = modifier,
-            message = stringResource(R.string.albums_detail_error_load)
+            message = stringResource(R.string.tracks_detail_error_load)
         )
         is TrackDetailUiState.Content -> {
             Column(
@@ -49,7 +49,7 @@ fun TrackDetailContent(
                 )
                 if (uiState.actionError == TrackDetailError.FavoriteUpdateFailed) {
                     Text(
-                        text = stringResource(R.string.albums_error_favorite),
+                        text = stringResource(R.string.tracks_error_favorite),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )

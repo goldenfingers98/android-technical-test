@@ -20,7 +20,6 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import kotlinx.serialization.Serializable
-import org.koin.compose.viewmodel.koinViewModel
 
 @Serializable
 data class TrackListDestination(
@@ -34,7 +33,7 @@ fun TrackListScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
-    val favoriteErrorMessage = stringResource(R.string.albums_error_favorite)
+    val favoriteErrorMessage = stringResource(R.string.tracks_error_favorite)
 
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->

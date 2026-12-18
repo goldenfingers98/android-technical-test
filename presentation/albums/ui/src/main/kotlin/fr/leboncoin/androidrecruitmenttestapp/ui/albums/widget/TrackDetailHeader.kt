@@ -42,7 +42,7 @@ fun TrackDetailHeader(
                 .data(uiState.imageUrl)
                 .crossfade(true)
                 .build(),
-            contentDescription = stringResource(R.string.albums_artwork_description, uiState.title),
+            contentDescription = stringResource(R.string.tracks_artwork_description, uiState.title),
             placeholder = placeholderPainter,
             error = placeholderPainter,
             contentScale = ContentScale.Crop,
@@ -65,12 +65,12 @@ fun TrackDetailHeader(
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = stringResource(R.string.albums_grouping_id, uiState.albumId),
+                    text = stringResource(R.string.track_album_id, uiState.albumId),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = stringResource(R.string.albums_item_id, uiState.id),
+                    text = stringResource(R.string.track_id, uiState.id),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

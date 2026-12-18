@@ -20,7 +20,7 @@ class ConfigurationChangeTest {
 
     @Test
     fun activityRecreationRetainsFilterControls() {
-        val allLabel = composeRule.activity.getString(AlbumsUiR.string.albums_filter_all)
+        val allLabel = composeRule.activity.getString(AlbumsUiR.string.tracks_filter_all)
         composeRule.onNodeWithText(allLabel).assertIsDisplayed()
 
         composeRule.activityRule.scenario.recreate()
@@ -55,9 +55,9 @@ class ConfigurationChangeTest {
             }
 
             val enAll = activity.createConfigurationContext(enConfig)
-                .getString(AlbumsUiR.string.albums_filter_all)
+                .getString(AlbumsUiR.string.tracks_filter_all)
             val frAll = activity.createConfigurationContext(frConfig)
-                .getString(AlbumsUiR.string.albums_filter_all)
+                .getString(AlbumsUiR.string.tracks_filter_all)
 
             assertEquals("All", enAll)
             assertEquals("Tous", frAll)

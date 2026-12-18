@@ -1,18 +1,18 @@
 <resources>
-    <string name="albums_filter_all">Tous</string>
-    <string name="albums_filter_favorites">Favoris</string>
-    <string name="albums_empty">Aucun album disponible</string>
-    <string name="albums_empty_favorites">Aucun album favori pour le moment</string>
-    <string name="albums_retry">Réessayer</string>
-    <string name="albums_stale_banner">Catalogue en cache affiché. Échec de l\'actualisation.</string>
-    <string name="albums_error_refresh">Impossible d\'actualiser le catalogue</string>
-    <string name="albums_error_favorite">Impossible de mettre à jour le favori</string>
-    <string name="albums_detail_not_found">Album introuvable</string>
-    <string name="albums_detail_placeholder">Sélectionnez un album pour voir les détails</string>
-    <string name="albums_detail_error_load">Impossible de charger les détails de l\'album</string>
-    <string name="albums_grouping_id">Album #%1$s</string>
-    <string name="albums_item_id">ID Piste : %1$s</string>
-    <string name="albums_favorite_add">Ajouter aux favoris</string>
-    <string name="albums_favorite_remove">Retirer des favoris</string>
-    <string name="albums_artwork_description">Illustration de %1$s</string>
+    <string name="tracks_filter_all">Tous</string>
+    <string name="tracks_filter_favorites">Favoris</string>
+    <string name="tracks_empty">Aucun titre disponible</string>
+    <string name="tracks_empty_favorites">Aucun titre favori pour le moment</string>
+    <string name="tracks_retry">Réessayer</string>
+    <string name="tracks_stale_banner">Catalogue en cache affiché. Échec de l\'actualisation.</string>
+    <string name="tracks_error_refresh">Impossible d\'actualiser le catalogue</string>
+    <string name="tracks_error_favorite">Impossible de mettre à jour le favori</string>
+    <string name="tracks_detail_not_found">Titre introuvable</string>
+    <string name="tracks_detail_placeholder">Sélectionnez un titre pour voir les détails</string>
+    <string name="tracks_detail_error_load">Impossible de charger les détails du titre</string>
+    <string name="track_album_id">Album #%1$s</string>
+    <string name="track_id">ID Piste : %1$s</string>
+    <string name="tracks_favorite_add">Ajouter aux favoris</string>
+    <string name="tracks_favorite_remove">Retirer des favoris</string>
+    <string name="tracks_artwork_description">Illustration de %1$s</string>
 </resources>

@@ -55,7 +55,7 @@ fun TrackListRow(
                     .aspectRatio(1f),
                 uiState = TrackThumbnailUi(
                     imageUrl = uiState.thumbnailUrl,
-                    contentDescription = stringResource(R.string.albums_artwork_description, uiState.title)
+                    contentDescription = stringResource(R.string.tracks_artwork_description, uiState.title)
                 )
             )
             TrackRowBody(

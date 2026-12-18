@@ -23,7 +23,7 @@ fun AlbumChip(
         color = MaterialTheme.colorScheme.secondaryContainer
     ) {
         Text(
-            text = stringResource(R.string.albums_grouping_id, albumId),
+            text = stringResource(R.string.track_album_id, albumId),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

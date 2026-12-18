@@ -55,7 +55,7 @@ fun NavigationHost(
                 metadata = ListDetailSceneStrategy.listPane(
                     detailPlaceholder = {
                         EmptyContent(
-                            message = stringResource(AlbumsUiR.string.albums_detail_placeholder)
+                            message = stringResource(AlbumsUiR.string.tracks_detail_placeholder)
                         )
                     }
                 )
@@ -67,7 +67,7 @@ fun NavigationHost(
                 metadata = ListDetailSceneStrategy.listPane(
                     detailPlaceholder = {
                         EmptyContent(
-                            message = stringResource(AlbumsUiR.string.albums_detail_placeholder)
+                            message = stringResource(AlbumsUiR.string.tracks_detail_placeholder)
                         )
                     }
                 )
