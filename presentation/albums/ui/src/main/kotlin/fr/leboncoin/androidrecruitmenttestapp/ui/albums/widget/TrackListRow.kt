@@ -2,6 +2,7 @@ package fr.leboncoin.androidrecruitmenttestapp.ui.albums.widget
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -9,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
@@ -20,6 +18,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.adevinta.spark.SparkTheme
+import com.adevinta.spark.components.card.Card
+import com.adevinta.spark.components.card.CardDefaults
+import com.adevinta.spark.components.text.Text
+import com.adevinta.spark.tokens.contentColorFor
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.FavoriteHeart
@@ -41,11 +44,13 @@ fun TrackListRow(
     uiState: TrackListItemUi,
     eventHandler: TrackListRowEventHandler
 ) {
-    Card(
+    Card.Flat(
         modifier = modifier
             .fillMaxWidth()
             .height(120.dp)
             .padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(0.dp),
+        colors = SparkTheme.colors.neutralContainer,
         onClick = eventHandler::onClick
     ) {
         Row {
@@ -55,7 +60,10 @@ fun TrackListRow(
                     .aspectRatio(1f),
                 uiState = TrackThumbnailUi(
                     imageUrl = uiState.thumbnailUrl,
-                    contentDescription = stringResource(R.string.tracks_artwork_description, uiState.title)
+                    contentDescription = stringResource(
+                        R.string.tracks_artwork_description,
+                        uiState.title
+                    )
                 )
             )
             TrackRowBody(
@@ -78,24 +86,44 @@ private fun TrackRowBody(
     Column(modifier = modifier) {
         Text(
             text = uiState.title,
-            style = MaterialTheme.typography.titleSmall,
+            style = SparkTheme.typography.headline2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
         Spacer(modifier = Modifier.weight(1f))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            AlbumChip(albumId = uiState.albumId)
-            TrackIdChip(trackId = uiState.idLabel)
-            Spacer(modifier = Modifier.weight(1f))
+            TrackChips(
+                modifier = Modifier.weight(1f),
+                uiState = uiState
+            )
             FavoriteHeart(
                 isFavorite = uiState.isFavorite,
                 onToggle = onToggleFavorite
             )
         }
+    }
+}
+
+@Composable
+private fun TrackChips(
+    modifier: Modifier = Modifier,
+    uiState: TrackListItemUi
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        AlbumChip(
+            modifier = Modifier.weight(1f, fill = false),
+            albumId = uiState.albumId
+        )
+        TrackIdChip(
+            modifier = Modifier.weight(1f, fill = false),
+            trackId = uiState.idLabel
+        )
     }
 }
 

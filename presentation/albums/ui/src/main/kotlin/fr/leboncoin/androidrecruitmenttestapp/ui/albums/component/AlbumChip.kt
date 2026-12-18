@@ -1,15 +1,11 @@
 package fr.leboncoin.androidrecruitmenttestapp.ui.albums.component
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
+import fr.leboncoin.androidrecruitmenttestapp.ui.kit.components.CustomChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
 @Composable
@@ -17,18 +13,10 @@ fun AlbumChip(
     modifier: Modifier = Modifier,
     albumId: String
 ) {
-    Surface(
+    CustomChip(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.secondaryContainer
-    ) {
-        Text(
-            text = stringResource(R.string.track_album_id, albumId),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-        )
-    }
+        text = stringResource(R.string.track_album_id, albumId),
+    )
 }
 
 @Preview(showBackground = true)

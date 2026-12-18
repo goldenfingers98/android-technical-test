@@ -3,16 +3,18 @@ package fr.leboncoin.androidrecruitmenttestapp.ui.albums.component
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.adevinta.spark.ExperimentalSparkApi
+import com.adevinta.spark.components.icons.IconButton
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
+import com.adevinta.spark.components.icons.Icon
 
+@OptIn(ExperimentalSparkApi::class)
 @Composable
 fun FavoriteHeart(
     modifier: Modifier = Modifier,

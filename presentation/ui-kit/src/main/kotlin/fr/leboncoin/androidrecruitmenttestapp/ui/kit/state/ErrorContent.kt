@@ -15,6 +15,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
+import com.adevinta.spark.components.text.Text
+import com.adevinta.spark.components.buttons.ButtonFilled
+import com.adevinta.spark.components.buttons.Button
+import com.adevinta.spark.components.buttons.Primary
 
 @Immutable
 data class ErrorContentUiState(
@@ -41,7 +45,7 @@ fun ErrorContent(
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center
         )
-        Button(onClick = onRetry) {
+        Button.Primary(onClick = onRetry) {
             Text(text = uiState.retryLabel)
         }
     }

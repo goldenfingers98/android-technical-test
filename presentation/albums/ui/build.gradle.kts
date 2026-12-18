@@ -28,5 +28,7 @@ dependencies {
     implementation(libs.navigation3.ui)
     implementation(libs.navigation3.viewmodel)
     implementation(libs.navigation3.adaptive)
+    implementation(platform(libs.spark.bom))
+    implementation(libs.spark)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

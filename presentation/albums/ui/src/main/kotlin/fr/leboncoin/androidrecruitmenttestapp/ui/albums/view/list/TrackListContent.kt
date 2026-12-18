@@ -11,14 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -32,6 +28,10 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import com.adevinta.spark.components.buttons.Button
+import com.adevinta.spark.components.buttons.Ghost
+import com.adevinta.spark.components.surface.Surface
+import com.adevinta.spark.components.text.Text
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.widget.TrackListRow
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.widget.TrackListRowEventHandler
@@ -41,6 +41,7 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.ErrorContentUiState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.LoadingContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 import kotlinx.coroutines.flow.flowOf
+import com.adevinta.spark.components.progress.CircularProgressIndicator
 
 @Composable
 fun TrackListContent(
@@ -114,7 +115,7 @@ private fun StaleBanner(
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = onRetry) {
+            Button.Ghost(onClick = onRetry) {
                 Text(text = stringResource(R.string.tracks_retry))
             }
         }
@@ -133,6 +134,7 @@ private fun TrackListBody(
         uiState.syncState is TrackListSyncState.Loading && pagedItems.itemCount == 0 -> {
             LoadingContent(modifier = modifier)
         }
+
         uiState.syncState is TrackListSyncState.Error && pagedItems.itemCount == 0 -> {
             ErrorContent(
                 modifier = modifier,
@@ -143,9 +145,11 @@ private fun TrackListBody(
                 onRetry = eventHandler::onRetry
             )
         }
+
         pagedItems.loadState.refresh is LoadState.Loading && pagedItems.itemCount == 0 -> {
             LoadingContent(modifier = modifier)
         }
+
         pagedItems.itemCount == 0 -> {
             EmptyContent(
                 modifier = modifier,
@@ -158,6 +162,7 @@ private fun TrackListBody(
                 )
             )
         }
+
         else -> {
             TrackList(
                 modifier = modifier,
@@ -219,7 +224,7 @@ private fun AppendLoadingItem(
             .padding(16.dp),
         contentAlignment = Alignment.Center
     ) {
-        CircularProgressIndicator()
+        CircularProgressIndicator(progress = { 0.5f })
     }
 }
 
