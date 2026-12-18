@@ -8,6 +8,7 @@
     <string name="albums_error_refresh">Impossible d\'actualiser le catalogue</string>
     <string name="albums_error_favorite">Impossible de mettre à jour le favori</string>
     <string name="albums_detail_not_found">Album introuvable</string>
+    <string name="albums_detail_placeholder">Sélectionnez un album pour voir les détails</string>
     <string name="albums_detail_error_load">Impossible de charger les détails de l\'album</string>
     <string name="albums_grouping_id">Album #%1$d</string>
     <string name="albums_item_id">ID Album : %1$d</string>

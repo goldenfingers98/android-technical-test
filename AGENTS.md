@@ -150,7 +150,8 @@ Do not leave template tests as evidence of coverage.
 
 - The feature presenter module owns stateful `AlbumListScreen` / `AlbumDetailScreen` composables. Each collects its ViewModel's `StateFlow<UiState>` and delegates rendering to the corresponding UI `Content` composable.
 - The UI module is stateless: it owns `@Immutable` UI state/item models and stable event-handler/action contracts; presenters map domain/application data into these models.
-- Keep public UI composables to at most three parameters: `modifier`, one immutable `uiState`, and one stable `eventHandler`. For a simple, fixed action that is not expected to scale, a single clearly named lambda (for example, `onClick`) is acceptable.
+- Keep UI composables to at most three parameters: `modifier`, one immutable `uiState`, and one stable `eventHandler`. For a simple, fixed action that is not expected to scale, a single clearly named lambda (for example, `onClick`) is acceptable.
+- UI composables should externalize one public composable per file, other should be internal or preferably private.
 - Organize `presentation:albums:ui` packages by `view`, `widget`, and `component`: views compose widgets; widgets compose components.
 - Every public composable in the UI module must have at least one `@Preview`.
 - UI-library previews are the preview strategy; Compose behavior/instrumentation tests belong in `:app` instrumentation tests.

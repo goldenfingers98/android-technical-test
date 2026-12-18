@@ -13,8 +13,8 @@ class ObserveAlbumsUseCase(
     private val service: AlbumServicePort,
     private val trackingService: TrackingServicePort
 ) {
-    operator fun invoke(): Flow<PagingData<Album>> {
+    operator fun invoke(filter: AlbumsFilter = AlbumsFilter.All): Flow<PagingData<Album>> {
         trackingService.track(AnalyticsEvent.CatalogViewed)
-        return service.observeAlbums()
+        return service.observeAlbums(favoritesOnly = filter == AlbumsFilter.Favorites)
     }
 }

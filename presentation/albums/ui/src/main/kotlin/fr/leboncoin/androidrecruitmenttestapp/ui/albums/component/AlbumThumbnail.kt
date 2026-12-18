@@ -7,9 +7,14 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
 @Immutable
@@ -23,9 +28,15 @@ fun AlbumThumbnail(
     modifier: Modifier = Modifier,
     uiState: AlbumThumbnailUi
 ) {
+    val placeholderPainter = painterResource(R.drawable.ic_album_placeholder)
     AsyncImage(
-        model = uiState.imageUrl,
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(uiState.imageUrl)
+            .crossfade(true)
+            .build(),
         contentDescription = uiState.contentDescription,
+        placeholder = placeholderPainter,
+        error = placeholderPainter,
         contentScale = ContentScale.Crop,
         modifier = modifier
             .size(64.dp)

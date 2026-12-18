@@ -124,7 +124,8 @@ class AlbumUseCasesTest {
         var refreshResult: Result<Unit> = Result.success(Unit)
         var observeAlbumCalls = 0
 
-        override fun observeAlbums(): Flow<PagingData<Album>> = flowOf(PagingData.from(albums.value))
+        override fun observeAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> =
+            flowOf(PagingData.from(if (favoritesOnly) albums.value.filter { it.isFavorite } else albums.value))
 
         override fun observeAlbum(albumId: Long): Flow<ResourceState<Album>> {
             observeAlbumCalls++

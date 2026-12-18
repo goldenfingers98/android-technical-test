@@ -153,12 +153,11 @@ class AlbumRepositoryAdapterTest {
 
         override fun fetchAlbums(): Flow<PagingData<Album>> = observePagedAlbums()
 
-        override fun observePagedAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> {
-            return albumsFlow.take(1).map { list ->
+        override fun observePagedAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> =
+            albumsFlow.take(1).map { list ->
                 val filtered = if (favoritesOnly) list.filter { it.isFavorite } else list
                 PagingData.from(filtered)
             }
-        }
 
         override fun observeAlbum(id: Long): Flow<Album?> {
             return albumsFlow.map { list -> list.find { it.id == id } }

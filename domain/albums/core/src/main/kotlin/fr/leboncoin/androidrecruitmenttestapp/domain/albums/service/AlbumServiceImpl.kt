@@ -14,7 +14,8 @@ class AlbumServiceImpl(
     private val repository: AlbumRepositoryPort
 ) : AlbumServicePort {
 
-    override fun observeAlbums(): Flow<PagingData<Album>> = repository.observeAlbums()
+    override fun observeAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> =
+        repository.observeAlbums(favoritesOnly)
 
     override fun observeAlbum(albumId: Long): Flow<ResourceState<Album>> {
         if (albumId <= 0L) {

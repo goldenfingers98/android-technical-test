@@ -6,6 +6,7 @@ import androidx.compose.runtime.Stable
 interface AlbumListEventHandler {
     fun onAlbumClick(albumId: Long)
     fun onToggleFavorite(albumId: Long, isFavorite: Boolean)
+    fun onFilterSelected(filter: AlbumFilter)
     fun onRefresh()
     fun onRetry()
 }

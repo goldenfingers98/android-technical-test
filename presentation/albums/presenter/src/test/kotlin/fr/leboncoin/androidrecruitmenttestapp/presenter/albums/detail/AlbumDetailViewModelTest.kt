@@ -144,7 +144,7 @@ class AlbumDetailViewModelTest {
         var refreshCalls = 0
         var favoriteResult: Result<Unit> = Result.success(Unit)
 
-        override fun observeAlbums(): Flow<PagingData<Album>> = emptyFlow()
+        override fun observeAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> = emptyFlow()
 
         override fun observeAlbum(albumId: Long): Flow<ResourceState<Album>> =
             albums.map { list ->

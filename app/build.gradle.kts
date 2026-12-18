@@ -73,6 +73,8 @@ dependencies {
     implementation(libs.navigation3.viewmodel)
     implementation(libs.navigation3.adaptive)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.ktor)
     testImplementation(libs.junit4)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -6,7 +6,7 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import kotlinx.coroutines.flow.Flow
 
 interface AlbumServicePort {
-    fun observeAlbums(): Flow<PagingData<Album>>
+    fun observeAlbums(favoritesOnly: Boolean = false): Flow<PagingData<Album>>
 
     fun observeAlbum(albumId: Long): Flow<ResourceState<Album>>
 

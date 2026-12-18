@@ -17,7 +17,8 @@ class AlbumRepositoryAdapter(
     private val remoteDataSource: AlbumRemoteDataSource
 ) : AlbumRepositoryPort {
 
-    override fun observeAlbums(): Flow<PagingData<Album>> = localDataSource.observePagedAlbums()
+    override fun observeAlbums(favoritesOnly: Boolean): Flow<PagingData<Album>> =
+        localDataSource.observePagedAlbums(favoritesOnly)
 
     override fun observeAlbum(albumId: Long): Flow<ResourceState<Album>> {
         return localDataSource.observeAlbum(albumId)

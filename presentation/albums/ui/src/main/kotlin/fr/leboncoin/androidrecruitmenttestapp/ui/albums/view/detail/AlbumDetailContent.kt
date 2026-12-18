@@ -27,36 +27,59 @@ fun AlbumDetailContent(
 ) {
     when (uiState) {
         AlbumDetailUiState.Loading -> LoadingContent(modifier = modifier)
+
         AlbumDetailUiState.NotFound -> EmptyContent(
             modifier = modifier,
             message = stringResource(R.string.albums_detail_not_found)
         )
+
         is AlbumDetailUiState.Error -> EmptyContent(
             modifier = modifier,
             message = stringResource(R.string.albums_detail_error_load)
         )
-        is AlbumDetailUiState.Content -> {
-            Column(
-                modifier = modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                AlbumDetailHeader(
-                    uiState = uiState.album,
-                    onToggleFavorite = { eventHandler.onToggleFavorite(!uiState.album.isFavorite) }
-                )
-                if (uiState.actionError == AlbumDetailError.FavoriteUpdateFailed) {
-                    Text(
-                        text = stringResource(R.string.albums_error_favorite),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
+
+        is AlbumDetailUiState.Content -> AlbumDetailBody(
+            modifier = modifier,
+            uiState = uiState,
+            eventHandler = eventHandler
+        )
+    }
+}
+
+@Composable
+private fun AlbumDetailBody(
+    modifier: Modifier = Modifier,
+    uiState: AlbumDetailUiState.Content,
+    eventHandler: AlbumDetailEventHandler
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        AlbumDetailHeader(
+            uiState = uiState.album,
+            onToggleFavorite = { eventHandler.onToggleFavorite(!uiState.album.isFavorite) }
+        )
+        uiState.actionError?.let { error ->
+            FavoriteActionError(error = error)
         }
     }
+}
+
+@Composable
+private fun FavoriteActionError(
+    modifier: Modifier = Modifier,
+    error: AlbumDetailError
+) {
+    Text(
+        modifier = modifier,
+        text = stringResource(error.messageResource),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.error
+    )
 }
 
 @Preview(showBackground = true)

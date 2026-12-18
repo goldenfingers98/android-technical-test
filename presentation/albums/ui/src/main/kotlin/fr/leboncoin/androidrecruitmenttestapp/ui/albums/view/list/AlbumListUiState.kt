@@ -14,6 +14,11 @@ sealed interface AlbumListSyncState {
     data class Error(val error: AlbumListError) : AlbumListSyncState
 }
 
+enum class AlbumFilter {
+    All,
+    Favorites
+}
+
 enum class AlbumListError {
     CatalogRefreshFailed,
     FavoriteUpdateFailed
@@ -22,5 +27,6 @@ enum class AlbumListError {
 @Immutable
 data class AlbumListUiState(
     val albums: Flow<PagingData<AlbumListItemUi>> = emptyFlow(),
+    val selectedFilter: AlbumFilter = AlbumFilter.All,
     val syncState: AlbumListSyncState = AlbumListSyncState.Idle
 )
