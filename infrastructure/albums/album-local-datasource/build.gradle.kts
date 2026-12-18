@@ -8,7 +8,10 @@ plugins {
 android {
     namespace = "fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local"
     compileSdk { version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 2 } }
-    defaultConfig { minSdk = libs.versions.minSdk.get().toInt() }
+    defaultConfig {
+        minSdk = libs.versions.minSdk.get().toInt()
+        consumerProguardFiles("consumer-rules.pro")
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
