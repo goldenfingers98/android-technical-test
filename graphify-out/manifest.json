@@ -1,8 +1,8 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1797598313.3146005,
-    "seen": 1797598428.105846,
-    "ast_hash": "02ed21a6b020f6c4ce420600c436f148",
+    "mtime": 1797598469.283,
+    "seen": 1797598497.5649836,
+    "ast_hash": "f7fcb4f30006dd6efb37bb41f7999eda",
     "semantic_hash": ""
   },
   "app/src/androidTest/java/fr/leboncoin/androidrecruitmenttestapp/ExampleInstrumentedTest.kt": {

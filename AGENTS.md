@@ -14,9 +14,9 @@ The app is offline-first: Room is the UI source of truth, catalog data persists 
 
 Use the vocabulary consistently:
 
-- **Album ID**: `id`
-- **Album Grouping ID**: `albumId`
-- Never call an album item a "track".
+- **Album ID**: `id` (displayed as `Album ID: <id>`)
+- **Album Grouping ID**: `albumId` (displayed as `Album #<albumGroupingId>`)
+- Never call an album item a "track"; refer to it as an album item.
 
 ## Architecture rules
 

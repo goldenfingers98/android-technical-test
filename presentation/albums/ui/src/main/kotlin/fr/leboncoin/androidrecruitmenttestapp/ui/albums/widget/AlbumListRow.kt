@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumGroupingChip
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumIdChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumThumbnail
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.AlbumThumbnailUi
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.component.FavoriteHeart
@@ -85,9 +86,11 @@ private fun AlbumRowBody(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             AlbumGroupingChip(albumGroupingId = uiState.albumGroupingId)
+            AlbumIdChip(albumId = uiState.id)
+            Spacer(modifier = Modifier.weight(1f))
             FavoriteHeart(
                 isFavorite = uiState.isFavorite,
                 onToggle = onToggleFavorite

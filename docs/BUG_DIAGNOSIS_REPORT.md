@@ -12,7 +12,7 @@
 | B-08 | HTTP logging inverted | Present (`data/.../DataModule.kt` `!BuildConfig.DEBUG`) | `if (BuildConfig.DEBUG)` around Ktor `Logging` | `HttpClientProvider.kt` | `http-client:assembleRelease` | Verified |
 | B-09 | Context-retaining fake analytics | Present (`app/.../utils/AnalyticsHelper.kt`) | `TrackingPort` + `DebugLoggingTrackingAdapter` / `NoOpTrackingAdapter` | `TrackingModule.kt` | `app:assembleDebug` | Implemented |
 | B-10 | Compose modifier reuse | Present (`app/.../ui/AlbumItem.kt` `modifier` on `Card` & `AsyncImage`) | External `modifier` consumed once at root composable | `AlbumListRow.kt`, `AlbumThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
-| B-11 | `"Track #"` terminology & User-Agent | Present (`app/.../ui/AlbumItem.kt` `"Track #${album.id}"`, `User-Agent`) | `"Album #<albumGroupingId>"` and `"Album ID: <id>"`, no custom User-Agent | `strings.xml`, `AlbumGroupingChip.kt`, `AlbumThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
+| B-11 | `"Track #"` terminology & User-Agent | Present (`app/.../ui/AlbumItem.kt` `"Track #${album.id}"`, `User-Agent`) | `"Album #<albumGroupingId>"` and `"Album ID: <id>"`, no custom User-Agent | `strings.xml`, `AlbumGroupingChip.kt`, `AlbumIdChip.kt`, `AlbumThumbnail.kt` | `albums:ui:compileDebugKotlin` | Verified |
 | B-12 | Unverified release minification | Unverified (`../app/build.gradle.kts`) | `isMinifyEnabled = true`, `isShrinkResources = true` | `../app/build.gradle.kts` | Pending online `assembleRelease` + device smoke test | Implemented |
 | B-13 | Missing `consumer-rules.pro` | Missing (`data/build.gradle.kts`) | `consumer-rules.pro` in Android library modules | `infrastructure/albums/*` | `app:assembleDebug` | Implemented |
 | B-14 | Unvalidated DTO fields | Present (`data/.../AlbumDto.kt`) | `require(...)` validation in `AlbumRemoteMapper` | `AlbumRemoteMapper.kt` | `AlbumRemoteMapperTest` | Verified |
@@ -73,7 +73,7 @@
 ### B-11: `"Track #"` Terminology & Custom `User-Agent`
 - **Original Location**: `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/AlbumItem.kt`
 - **Cause**: UI displayed `"Track #${album.id}"` and attached a custom `"User-Agent"` header to Coil requests.
-- **Solution**: Replaced with `"Album #<albumGroupingId>"` (`AlbumGroupingChip`) and `"Album ID: <id>"` (`AlbumDetailHeader`), and removed custom headers so Coil 3 uses `coil-network-ktor3` defaults.
+- **Solution**: Replaced with `"Album #<albumGroupingId>"` (`AlbumGroupingChip`) and `"Album ID: <id>"` (`AlbumIdChip` in `AlbumListRow`, and `AlbumDetailHeader`), and removed custom headers so Coil 3 uses `coil-network-ktor3` defaults.
 
 ### B-12: Unverified Release Minification
 - **Original Location**: `../app/build.gradle.kts`
