@@ -239,23 +239,23 @@ For this plan, **R-18** means the documented bonus requirement: a roadmap for fu
 
 The SOURCE ledger claims all bugs are fixed, but the code shows otherwise.
 
-| Ledger ID | Actual SOURCE verification | TARGET response |
-|---|---|---|
-| B-01 | Mostly fixed: endpoint is now GitHub Pages, though base URL lacks trailing slash. | Use Ktor base URL `https://leboncoin.github.io/` and endpoint path exactly as required. |
-| B-02 | Partially fixed: app is 36/35, data is 35. | Standardize all Android modules on compile/target SDK 37, min 24. |
-| B-03 | Not fixed: exception is swallowed in `AlbumsViewModel`. | Explicit loading, empty, error, retry, stale states. |
-| B-04 | Not fixed: `GlobalScope`, `MutableSharedFlow`, UI `LaunchedEffect` load. | `viewModelScope`, `StateFlow`, ViewModel-owned initial refresh. |
-| B-05 | Partially fixed: `DetailsActivity` launcher filter is commented, but the activity still exists. | Remove `DetailsActivity`; one `MainActivity`; typed Nav3 destinations. |
-| B-06 | Not fixed: detail is started with no Album ID. | Pass `albumId`; read only from Room-backed local observation. |
-| B-07 | Not fixed: only template test remains. | Replace with behavior tests, fakes, `runTest`, Turbine. |
-| B-08 | Not fixed: logging condition is inverted (`!BuildConfig.DEBUG`). | Ktor logging only in debug dependency graph. |
-| B-09 | Not fixed: `AnalyticsHelper` stores context and writes preferences. | Drop legacy helper; use a no-op event sink with no Activity reference. |
-| B-10 | Not fixed: caller modifier is reused on Card and image. | Root-only external modifier rule. |
-| B-11 | Not fixed: UI still renders `Track #id`. | Use Album Grouping ID and Album ID terminology only. |
-| B-12 | Not fixed: `data` declares missing `consumer-rules.pro`. | Create required rules in every Android library; shrink release and smoke test. |
-| B-13 | Not fixed: `AppDependenciesProvider`, global Logger, unchecked ViewModel factory cast. | Koin annotations/compiler plugin. |
-| B-14 | Not fixed: manual Coil User-Agent remains. | Coil backed by Ktor without custom header. |
-| B-15 | Not fixed: only template test. | Full layer-appropriate unit suite. |
+| Ledger ID | Actual SOURCE verification                                                                                                     | TARGET response                                                                         |
+|-----------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| B-01      | Mostly fixed: endpoint is now GitHub Pages, though base URL lacks trailing slash.                                              | Use Ktor base URL `https://leboncoin.github.io/` and endpoint path exactly as required. |
+| B-02      | Partially fixed: app is 36/35, data is 35.                                                                                     | Standardize all Android modules on compile/target SDK 37, min 24.                       |
+| B-03      | Not fixed: exception is swallowed in `AlbumsViewModel`.                                                                        | Explicit loading, empty, error, retry, stale states.                                    |
+| B-04      | Not fixed: `GlobalScope`, `MutableSharedFlow`, UI `LaunchedEffect` load.                                                       | `viewModelScope`, `StateFlow`, ViewModel-owned initial refresh.                         |
+| B-05      | Partially fixed: `DetailsActivity` launcher filter is commented, but the activity still exists.                                | Remove `DetailsActivity`; one `MainActivity`; typed Nav3 destinations.                  |
+| B-06      | Not fixed: detail is started with no Album ID.                                                                                 | Pass `albumId`; read only from Room-backed local observation.                           |
+| B-07      | Not fixed: only template test remains.                                                                                         | Replace with behavior tests, fakes, `runTest`, Turbine.                                 |
+| B-08      | Not fixed: logging condition is inverted (`!BuildConfig.DEBUG`).                                                               | Ktor logging only in debug dependency graph.                                            |
+| B-09      | Not fixed: `AnalyticsHelper` stores context and writes preferences.                                                            | Drop legacy helper; use a no-op event sink with no Activity reference.                  |
+| B-10      | Not fixed: caller modifier is reused on Card and image.                                                                        | Root-only external modifier rule.                                                       |
+| B-11      | Not fixed: Coil image requests add a custom `"User-Agent"` header.                                                             | Remove the app-defined header and use Coil's Ktor fetcher defaults.                     |
+| B-12      | Not fixed: ID label prefixes are hard-coded (`"Album #"` and `"Track #"`); `albumId` and `id` represent different identifiers. | Use resource-backed `"Album #<albumGroupingId>"` and `"Album ID: <id>"` labels.         |
+| B-13      | Not fixed: `data` declares missing `consumer-rules.pro`.                                                                       | Create required rules in every Android library; shrink release and smoke test.          |
+| B-14      | Not fixed: `AppDependenciesProvider`, global Logger, unchecked ViewModel factory cast.                                         | Koin annotations/compiler plugin.                                                       |
+| B-15      | Not fixed: only template test.                                                                                                 | Full layer-appropriate unit suite.                                                      |
 
 ---
 
@@ -699,7 +699,7 @@ Do not create feature modules or production classes yet.
 ```
 
 **Requirements covered**
-R-01, R-07, R-13; B-02, B-08, B-12, B-13, B-14.
+R-01, R-07, R-13; B-02, B-08, B-11, B-13, B-14.
 
 **Risks / notes**
 If a REFERENCE version cannot resolve against TARGET's AGP/Kotlin combination, pin the nearest compatible stable version and document the divergence in `ARCHITECTURE.md`.
@@ -752,7 +752,7 @@ Do not implement networking, Room, UI, or business behavior.
 ```
 
 **Requirements covered**
-R-10, R-12, R-13; B-02, B-12, B-13.
+R-10, R-12, R-13; B-02, B-13, B-14.
 
 **Risks / notes**
 This is the only intentionally broad Gradle chunk; it is foundational and must remain mechanical.
@@ -807,7 +807,7 @@ Do not implement real Ktor, Room, use cases, or screens.
 ```
 
 **Requirements covered**
-R-10, R-13; B-09, B-13.
+R-10, R-13; B-09, B-14.
 
 **Risks / notes**
 Use Koin's compiler diagnostics as a release blocker; do not bypass failed dependency resolution with service locators.
@@ -870,7 +870,7 @@ No Room, Ktor, ViewModels, or Compose.
 ```
 
 **Requirements covered**
-R-04, R-05, R-10, R-13, R-14; B-03, B-11, B-15.
+R-04, R-05, R-10, R-13, R-14; B-03, B-12, B-15.
 
 **Risks / notes**
 Keep `PagingData` exposure because it is a stated architecture constraint and matches REFERENCE.
@@ -930,7 +930,7 @@ No repository orchestration, Room, UI, or image composables.
 ```
 
 **Requirements covered**
-R-04, R-07, R-13; B-01, B-03, B-08, B-14, B-15.
+R-04, R-07, R-13; B-01, B-03, B-08, B-11, B-15.
 
 **Risks / notes**
 Ktor's Android engine may use OkHttp internally; that is acceptable. Retrofit is prohibited.
@@ -1289,7 +1289,7 @@ No stateful Screen composables, Navigation 3 wiring, or UI-library instrumentati
 ```
 
 **Requirements covered**
-R-04, R-05, R-06, R-13, R-14; B-03, B-10, B-11, B-14, B-15.
+R-04, R-05, R-06, R-13, R-14; B-03, B-10, B-11, B-12, B-15.
 
 **Risks / notes**
 Avoid passing raw domain models deep into widgets; UI-owned immutable models make the presentation boundary explicit.
@@ -1348,7 +1348,7 @@ No release/minification hardening or documentation.
 ```
 
 **Requirements covered**
-R-05, R-06, R-13, R-15, R-16; B-05, B-06, B-10, B-11, B-13, B-14.
+R-05, R-06, R-13, R-15, R-16; B-05, B-06, B-10, B-11, B-12, B-14.
 
 **Risks / notes**
 Test at least a compact phone and expanded/foldable or resizable emulator configuration.
@@ -1460,7 +1460,7 @@ Do not introduce baseline-profile tooling unless the owner expands scope; do not
 ```
 
 **Requirements covered**
-R-02, R-13; B-03, B-10, B-14.
+R-02, R-13; B-03, B-10, B-11.
 
 **Risks / notes**
 Performance claims must be supported by actual emulator/device observations in C-19.
@@ -1521,10 +1521,10 @@ No production analytics SDK integration.
 ```
 
 **Requirements covered**
-R-13, R-15; B-08, B-09, B-12, B-13.
+R-13, R-15; B-08, B-09, B-13, B-14.
 
 **Risks / notes**
-Release smoke test is mandatory; a successful build alone does not satisfy B-12.
+Release smoke test is mandatory; a successful build alone does not satisfy B-13.
 
 ---
 
@@ -1638,7 +1638,7 @@ grep -n "Future\|Phase\|Out of scope" ROADMAP.md
 R-04, R-09, R-11, R-17, R-18; B-01–B-15.
 
 **Risks / notes**
-Keep the ledger honest: B-12 is not Verified until a shrunk release manual smoke test passes.
+Keep the ledger honest: B-13 is not Verified until a shrunk release manual smoke test passes.
 
 ---
 
@@ -1749,23 +1749,23 @@ Never waive R-14, R-15, R-16, or R-17. A failure returns work to the relevant ea
 
 ### 4.2 Bug and trap ledger
 
-| Ledger ID | Chunks |
-|---|---|
-| B-01 | C-06, C-08, C-18, C-19 |
-| B-02 | C-02, C-03, C-19 |
-| B-03 | C-08, C-10, C-12, C-14, C-18 |
-| B-04 | C-10, C-14, C-18 |
-| B-05 | C-11, C-13, C-14, C-18 |
-| B-06 | C-07, C-09, C-11, C-13, C-18 |
-| B-07 | C-05, C-09–C-11, C-19 |
-| B-08 | C-06, C-16, C-18 |
-| B-09 | C-04, C-16, C-18 |
-| B-10 | C-12, C-13, C-18 |
-| B-11 | C-05, C-11–C-13, C-18 |
-| B-12 | C-03, C-16, C-19 |
-| B-13 | C-04, C-13, C-16 |
-| B-14 | C-06, C-12, C-13, C-15 |
-| B-15 | C-05–C-12, C-14, C-19 |
+| Ledger ID | Chunks                       |
+|-----------|------------------------------|
+| B-01      | C-06, C-08, C-18, C-19       |
+| B-02      | C-02, C-03, C-19             |
+| B-03      | C-08, C-10, C-12, C-14, C-18 |
+| B-04      | C-10, C-14, C-18             |
+| B-05      | C-11, C-13, C-14, C-18       |
+| B-06      | C-07, C-09, C-11, C-13, C-18 |
+| B-07      | C-05, C-09–C-11, C-19        |
+| B-08      | C-06, C-16, C-18             |
+| B-09      | C-04, C-16, C-18             |
+| B-10      | C-12, C-13, C-18             |
+| B-11      | C-02, C-06, C-12, C-13, C-15 |
+| B-12      | C-05, C-11–C-13, C-18        |
+| B-13      | C-03, C-16, C-19             |
+| B-14      | C-04, C-13, C-16             |
+| B-15      | C-05–C-12, C-14, C-19        |
 
 ### 4.3 Constraint mapping
 

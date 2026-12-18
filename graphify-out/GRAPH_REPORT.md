@@ -1,7 +1,6 @@
 # Graph Report - migrated  (2026-12-18)
 
 ## Corpus Check
-
 - 102 files · ~29,533 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 44 file(s) not represented in the graph (top: .xml 22, .pro 11, (none) 4)
@@ -9,14 +8,13 @@
   entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-
 - 1054 nodes · 1832 edges · 291 communities (19 shown, 272 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
 
-- Built from commit: `3155a2fe`
+- Built from commit: `866aa9ee`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -76,7 +74,6 @@
 - TrackIdChip.kt
 
 ## God Nodes (most connected - your core abstractions)
-
 1. `Track` - 75 edges
 2. `AlbumsTheme()` - 28 edges
 3. `ResourceState` - 27 edges
@@ -111,12 +108,10 @@
 ## Communities (291 total, 272 thin omitted)
 
 ### Community 1 - "TrackListViewModel.kt"
-
 Cohesion: 0.11
 Nodes (3): TrackListViewModel, FavoriteUpdateFailed, TrackListEffect
 
 ### Community 9 - ".createViewModel"
-
 Cohesion: 0.21
 Nodes (3): FakeAlbumRepository, FakeTrackingPort, TrackDetailViewModelTest
 
@@ -130,13 +125,11 @@ Cohesion: 0.07
 Nodes (6): TrackRemoteDataSourceImpl, TrackRemoteMapper, TrackResponseDto, TrackRemoteDataSourceImplTest, TrackRemoteMapperTest, provideHttpClient()
 
 ### Community 17 - "AnalyticsEvent"
-
 Cohesion: 0.05
 Nodes (21): DebugLoggingTrackingAdapter, NoOpTrackingAdapter, TrackingModule, ObserveTracksUseCase,
 ObserveTrackUseCase, RefreshTracksUseCase, SetTrackFavoriteUseCase, FakeTrackingPort (+13 more)
 
 ### Community 31 - "TrackDetailContent.kt"
-
 Cohesion: 0.20
 Nodes (3): TrackDetailContent (), TrackDetailContentPreview (), TrackDetailEventHandler
 
@@ -145,35 +138,29 @@ Cohesion: 0.19
 Nodes (4): FakeAlbumRepository, FakeNavigator, FakeTrackingPort, TrackListViewModelTest
 
 ### Community 54 - "TrackDetailUi"
-
 Cohesion: 0.24
 Nodes (4): TrackDetailPresenterMapper, TrackDetailUi, TrackDetailHeader (), TrackDetailHeaderPreview
 ()
 
 ### Community 67 - "TrackListContent.kt"
-
 Cohesion: 0.17
 Nodes (7): AlbumFilterChips (), AppendLoadingItem (), StaleBanner (), TrackList (), TrackListBody
 (), TrackListContent (), TrackListContentPreview ()
 
 ### Community 76 - "TrackDetailUiState"
-
 Cohesion: 0.27
 Nodes (8): Content, Error, Loading, NotFound, TrackDetailError, FavoriteUpdateFailed, LoadFailed,
 TrackDetailUiState
 
 ### Community 79 - "TrackDetailHeader.kt"
-
 Cohesion: 0.16
 Nodes (3): TrackThumbnail (), TrackThumbnailPreview (), TrackThumbnailUi
 
 ### Community 81 - "ErrorContent.kt"
-
 Cohesion: 0.38
 Nodes (3): ErrorContent (), ErrorContentPreview (), ErrorContentUiState
 
 ### Community 85 - "TrackListRow.kt"
-
 Cohesion: 0.15
 Nodes (7): TrackListItemUi, TrackChips (), TrackListRow (), TrackListRowEventHandler,
 TrackListRowPreview (), TrackListRowEventHandler, TrackRowBody ()
@@ -183,27 +170,22 @@ Cohesion: 0.20
 Nodes (10): Error, Idle, Loading, Refreshing, Stale, TrackListError, CatalogRefreshFailed, FavoriteUpdateFailed (+2 more)
 
 ### Community 104 - "ResourceState"
-
 Cohesion: 0.17
 Nodes (5): Error, Loading, NotFound, ResourceState, Success
 
 ### Community 111 - "Track"
-
 Cohesion: 0.15
 Nodes (3): TrackRepositoryPort, ResourceStateTest, Track
 
 ### Community 257 - "TrackServiceImpl"
-
 Cohesion: 0.32
 Nodes (3): TrackServiceImpl, FakeTrackRepository, TrackServiceImplTest
 
 ### Community 265 - "TrackListItemUi"
-
 Cohesion: 0.18
 Nodes (7): TracksFilter, All, Favorites, TrackListPresenterMapper, AlbumFilter, All, Favorites
 
 ### Community 269 - "AlbumsTheme"
-
 Cohesion: 0.19
 Nodes (3): CustomChip (), CustomChipPreview (), AlbumsTheme ()
 
@@ -224,7 +206,7 @@ _Questions this graph is uniquely positioned to answer:_
   `TrackListItemUi`, `.createViewModel`, `TrackLocalMapper`, `Track`,
   `TrackRemoteDataSourceImplTest.kt`, `AnalyticsEvent`, `TrackListViewModelTest.kt`,
   `TrackLocalDataSourceImpl`, `TrackDetailUi`?**
-  _High betweenness centrality (0.215) - this node is a cross-community bridge._
+  _High betweenness centrality (0.224) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Track` (e.g. with `.`track defaults to not favorite and can represent favorite`()` and `.`track identity uses id rather than albumId`()`) actually correct?**
   _`Track` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Success`, `CatalogRefreshed`, `CatalogViewed` to the rest of the system?**
@@ -234,7 +216,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Navigator` connect `Navigator` to `TrackListViewModel.kt`,
   `AlbumLocalDataSourceImplTest.kt`, `NavigatorImpl.kt`, `FavoriteTracksViewModel.kt`,
   `TrackListViewModelTest.kt`, `NavigationHost.kt`, `NavigationModule.kt`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `TrackServiceImpl` (e.g. with `.`observeTrack
   forwards positive id and returns repository flow`()` and `.`observeTrack rejects non-positive ids
   without calling repository`()`) actually correct?**
