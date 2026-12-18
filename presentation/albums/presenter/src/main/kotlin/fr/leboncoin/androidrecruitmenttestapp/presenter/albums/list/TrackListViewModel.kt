@@ -1,6 +1,5 @@
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
@@ -29,6 +28,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
 private const val KEY_SELECTED_FILTER = "selected_filter"
@@ -36,17 +36,13 @@ private const val STOP_TIMEOUT_MS = 5_000L
 
 @KoinViewModel
 class TrackListViewModel(
-    private val savedStateHandle: SavedStateHandle,
+    @InjectedParam initialFilter: AlbumFilter = AlbumFilter.All,
     observeAlbumsUseCase: ObserveTracksUseCase,
     private val refreshAlbumsUseCase: RefreshTracksUseCase,
     private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackListPresenterMapper,
     private val navigator: Navigator
 ) : ViewModel(), TrackListEventHandler {
-
-    private val initialFilter = savedStateHandle.get<String>(KEY_SELECTED_FILTER)
-        ?.let { runCatching { AlbumFilter.valueOf(it) }.getOrNull() }
-        ?: AlbumFilter.All
 
     private val selectedFilter = MutableStateFlow(initialFilter)
     private val syncState = MutableStateFlow<TrackListSyncState>(TrackListSyncState.Loading)
@@ -100,7 +96,6 @@ class TrackListViewModel(
     }
 
     override fun onFilterSelected(filter: AlbumFilter) {
-        savedStateHandle[KEY_SELECTED_FILTER] = filter.name
         selectedFilter.value = filter
     }
 

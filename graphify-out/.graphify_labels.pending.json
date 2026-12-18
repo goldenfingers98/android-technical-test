@@ -73,7 +73,7 @@
   "75": "StateFlow",
   "76": "ViewModel",
   "77": "Factory",
-  "78": "TrackIdChip.kt",
+  "78": "TrackListUiState",
   "79": "TrackDetailHeader.kt",
   "80": "Configuration",
   "81": "ErrorContent.kt",
@@ -92,7 +92,7 @@
   "94": "OptIn",
   "95": "Result",
   "96": "TrackDetailScreen.kt",
-  "97": "TrackDetailUi",
+  "97": "AlbumFilter",
   "98": "Flow",
   "99": "TrackLocalDataSourceImplTest.kt",
   "100": "After",
@@ -148,7 +148,7 @@
   "150": "Single",
   "151": "Test",
   "152": "Factory",
-  "153": "Flow",
+  "153": "FavoriteTracksViewModel.kt",
   "154": "HttpClient",
   "155": "Flow",
   "156": "PagingData",
@@ -248,5 +248,9 @@
   "250": "Preview",
   "251": "Serializable",
   "252": "SnapshotStateList",
-  "253": "StringRes"
+  "253": "StringRes",
+  "254": "TrackDetailUiState",
+  "255": "SetTrackFavoriteUseCase",
+  "256": "KoinApplication",
+  "257": "Flow"
 }

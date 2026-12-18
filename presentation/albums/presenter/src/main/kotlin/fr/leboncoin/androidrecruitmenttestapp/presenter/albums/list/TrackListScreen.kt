@@ -16,18 +16,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 
 @Serializable
-data object TrackListDestination : NavKey
+data class TrackListDestination(
+    val initialFilter: AlbumFilter = AlbumFilter.All
+) : NavKey
 
 @Composable
 fun TrackListScreen(
     modifier: Modifier = Modifier,
-    viewModel: TrackListViewModel = koinViewModel()
+    viewModel: TrackListViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }

@@ -24,6 +24,8 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.EmptyContent
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -57,8 +59,8 @@ fun NavigationHost(
                         )
                     }
                 )
-            ) {
-                TrackListScreen()
+            ) { key ->
+                TrackListScreen(viewModel = koinViewModel { parametersOf(key.initialFilter) })
             }
 
             entry<FavoriteTracksDestination>(

@@ -15,7 +15,7 @@ import org.koin.core.annotation.Single
 @Single(binds = [Navigator::class])
 class NavigatorImpl : Navigator {
 
-    override val backStack: SnapshotStateList<NavKey> = mutableStateListOf(TrackListDestination)
+    override val backStack: SnapshotStateList<NavKey> = mutableStateListOf(TrackListDestination())
 
     override val currentDestination: NavKey by derivedStateOf { backStack.last() }
 

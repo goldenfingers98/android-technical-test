@@ -2,7 +2,6 @@ package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.NavKey
 import androidx.paging.PagingData
 import app.cash.turbine.test
@@ -86,10 +85,9 @@ class TrackListViewModelTest {
     }
 
     @Test
-    fun `filter is restored from SavedStateHandle`() = runTest {
+    fun `initialFilter is applied when injected`() = runTest {
         val repository = FakeAlbumRepository()
-        val savedStateHandle = SavedStateHandle(mapOf("selected_filter" to AlbumFilter.Favorites.name))
-        val viewModel = createViewModel(repository, savedStateHandle = savedStateHandle)
+        val viewModel = createViewModel(repository, initialFilter = AlbumFilter.Favorites)
 
         viewModel.uiState.test {
             val state = awaitItem()
@@ -175,12 +173,12 @@ class TrackListViewModelTest {
     private fun createViewModel(
         repository: FakeAlbumRepository,
         tracking: FakeTrackingPort = FakeTrackingPort(),
-        savedStateHandle: SavedStateHandle = SavedStateHandle()
+        initialFilter: AlbumFilter = AlbumFilter.All
     ): TrackListViewModel {
         val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(tracking)
         return TrackListViewModel(
-            savedStateHandle = savedStateHandle,
+            initialFilter = initialFilter,
             observeAlbumsUseCase = ObserveTracksUseCase(service, trackingService),
             refreshAlbumsUseCase = RefreshTracksUseCase(service, trackingService),
             setAlbumFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
@@ -202,7 +200,7 @@ class TrackListViewModelTest {
     }
 
     private class FakeNavigator : Navigator {
-        override val backStack: SnapshotStateList<NavKey> = mutableStateListOf(TrackListDestination)
+        override val backStack: SnapshotStateList<NavKey> = mutableStateListOf(TrackListDestination())
         override val currentDestination: NavKey get() = backStack.last()
         override fun navigateTo(destination: NavKey) {
             backStack.add(destination)
