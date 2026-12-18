@@ -30,8 +30,7 @@ class AlbumLocalDataSourceImpl(
         return Pager(
             config = PagingConfig(
                 pageSize = PAGE_SIZE,
-                prefetchDistance = PREFETCH_DISTANCE,
-                enablePlaceholders = false
+                prefetchDistance = PREFETCH_DISTANCE
             ),
             pagingSourceFactory = {
                 if (favoritesOnly) {
