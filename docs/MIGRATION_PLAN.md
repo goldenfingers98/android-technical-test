@@ -7,9 +7,9 @@
 ### 1.1 Reference project findings: TaskMaster-KMP
 
 **Reference inspected:**
-- Graph: `/home/kaltoros/Desktop/TaskMaster-KMP/graphify-out/graph.json` and `GRAPH_REPORT.md`
-- Agent instructions: `/home/kaltoros/Desktop/TaskMaster-KMP/AGENTS.md`
-- Version catalog: `/home/kaltoros/Desktop/TaskMaster-KMP/gradle/libs.versions.toml`
+- Graph: `~/Desktop/TaskMaster-KMP/graphify-out/graph.json` and `GRAPH_REPORT.md`
+- Agent instructions: `~/Desktop/TaskMaster-KMP/AGENTS.md`
+- Version catalog: `~/Desktop/TaskMaster-KMP/gradle/libs.versions.toml`
 - Confirming files:
   - `domain/tasks/tasks-core/.../TaskRepositoryPort.kt`
   - `infrastructure/tasks/tasks-data/.../TaskRepositoryAdapter.kt`
@@ -124,10 +124,10 @@ TARGET will adopt this behavior with typed Navigation 3 keys:
 
 ```kotlin
 @Serializable
-data object AlbumListDestination
+data object TrackListDestination
 
 @Serializable
-data class AlbumDetailDestination(val albumId: Long)
+data class TrackDetailDestination(val trackId: Long)
 ```
 
 #### Testing style
@@ -143,7 +143,7 @@ The graph identifies fake repositories such as `FakeTagRepository`, plus domain 
 
 #### Reference agent guidance
 
-`/home/kaltoros/Desktop/TaskMaster-KMP/AGENTS.md` is focused on Graphify workflow:
+`~/Desktop/TaskMaster-KMP/AGENTS.md` is focused on Graphify workflow:
 
 1. Query Graphify before raw source searching.
 2. Use `graphify path` for relationships and `graphify explain` for a focused concept.
@@ -224,7 +224,7 @@ For this plan, **R-18** means the documented bonus requirement: a roadmap for fu
 | R-08 Git/`master` branch current | Partially satisfies | Source is Git-backed, but SOURCE working tree is dirty. TARGET must maintain its `master` branch. |
 | R-09 Architecture document | Partially satisfies | `BUGS.md` references absent docs; no verified `ARCHITECTURE.md` was found. |
 | R-10 Architecture | Does not satisfy | Two modules only; app depends directly on data implementation; no domain/application boundaries. |
-| R-11 Find/fix bugs | Does not satisfy | See B-01 through B-15 verification below. |
+| R-11 Find/fix bugs | Does not satisfy | See B-01 through B-17 verification below. |
 | R-12 Multi-modular | Partially satisfies | Has `:app` and `:data`, but not meaningful hexagonal modularization. |
 | R-13 Patterns, performance, DI, tests, justifications | Does not satisfy | Manual DI, no paging, no persistence, weak tests, no complete justification. |
 | R-14 Unit tests | Does not satisfy | Only `ExampleUnitTest.addition_isCorrect`. |
@@ -239,23 +239,25 @@ For this plan, **R-18** means the documented bonus requirement: a roadmap for fu
 
 The SOURCE ledger claims all bugs are fixed, but the code shows otherwise.
 
-| Ledger ID | Actual SOURCE verification                                                                                                     | TARGET response                                                                         |
-|-----------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| B-01      | Mostly fixed: endpoint is now GitHub Pages, though base URL lacks trailing slash.                                              | Use Ktor base URL `https://leboncoin.github.io/` and endpoint path exactly as required. |
-| B-02      | Partially fixed: app is 36/35, data is 35.                                                                                     | Standardize all Android modules on compile/target SDK 37, min 24.                       |
-| B-03      | Not fixed: exception is swallowed in `AlbumsViewModel`.                                                                        | Explicit loading, empty, error, retry, stale states.                                    |
-| B-04      | Not fixed: `GlobalScope`, `MutableSharedFlow`, UI `LaunchedEffect` load.                                                       | `viewModelScope`, `StateFlow`, ViewModel-owned initial refresh.                         |
-| B-05      | Partially fixed: `DetailsActivity` launcher filter is commented, but the activity still exists.                                | Remove `DetailsActivity`; one `MainActivity`; typed Nav3 destinations.                  |
-| B-06      | Not fixed: detail is started with no Album ID.                                                                                 | Pass `albumId`; read only from Room-backed local observation.                           |
-| B-07      | Not fixed: only template test remains.                                                                                         | Replace with behavior tests, fakes, `runTest`, Turbine.                                 |
-| B-08      | Not fixed: logging condition is inverted (`!BuildConfig.DEBUG`).                                                               | Ktor logging only in debug dependency graph.                                            |
-| B-09      | Not fixed: `AnalyticsHelper` stores context and writes preferences.                                                            | Drop legacy helper; use a no-op event sink with no Activity reference.                  |
-| B-10      | Not fixed: caller modifier is reused on Card and image.                                                                        | Root-only external modifier rule.                                                       |
-| B-11      | Not fixed: Coil image requests add a custom `"User-Agent"` header.                                                             | Remove the app-defined header and use Coil's Ktor fetcher defaults.                     |
-| B-12      | Not fixed: ID label prefixes are hard-coded (`"Album #"` and `"Track #"`); `albumId` and `id` represent different identifiers. | Use resource-backed `"Album #<albumGroupingId>"` and `"Album ID: <id>"` labels.         |
-| B-13      | Not fixed: `data` declares missing `consumer-rules.pro`.                                                                       | Create required rules in every Android library; shrink release and smoke test.          |
-| B-14      | Not fixed: `AppDependenciesProvider`, global Logger, unchecked ViewModel factory cast.                                         | Koin annotations/compiler plugin.                                                       |
-| B-15      | Not fixed: only template test.                                                                                                 | Full layer-appropriate unit suite.                                                      |
+| Ledger ID | Original SOURCE issue                                                                                                          | TARGET response                                                                         |
+|-----------|---------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| B-01      | Obsolete catalog endpoint and legacy Retrofit network layer.                                                                    | Use Ktor with the GitHub Pages catalog endpoint.                                         |
+| B-02      | `GlobalScope` allows work to outlive its ViewModel.                                                                             | Use `viewModelScope` and structured suspend calls.                                      |
+| B-03      | `LaunchedEffect` triggers initial loading from the composable.                                                                  | Start initial refresh in `TrackListViewModel.init`; observe Room as the UI source.       |
+| B-04      | Concurrent refreshes can race and update UI state out of order.                                                                 | Keep one `refreshJob` and cancel the previous refresh.                                  |
+| B-05      | Duplicate launcher/detail Activity setup.                                                                                      | Keep one `MainActivity` and use typed Navigation 3 `TrackDetailDestination`.            |
+| B-06      | Favorites are not persisted locally.                                                                                            | Persist `TrackEntity.isFavorite` and reconcile transactionally.                        |
+| B-07      | Exceptions are swallowed, hiding errors and cancellation.                                                                       | Expose explicit stale/error states and retryable UI behavior.                           |
+| B-08      | HTTP logging is enabled in the wrong build variant.                                                                             | Enable Ktor logging only in debug builds.                                                |
+| B-09      | Fake analytics retains context and writes preferences.                                                                          | Use tracking ports with debug logging and a release no-op adapter.                     |
+| B-10      | Caller modifiers are reused on nested composables.                                                                              | Consume each external modifier once at its public composable root.                      |
+| B-11      | Coil image requests add a custom `User-Agent`.                                                                                  | Use Coil's Ktor fetcher defaults without an app-defined header.                         |
+| B-12      | Hard-coded labels conflate the Album ID with the Album Grouping ID.                                                             | Use resource-backed labels that distinguish `id` from `albumId`.                         |
+| B-13      | Release shrinking is not verified.                                                                                              | Build and smoke-test the minified release app.                                          |
+| B-14      | Android libraries lack consumer ProGuard rules.                                                                                 | Provide `consumer-rules.pro` for Android library modules.                               |
+| B-15      | Remote DTO fields are not validated.                                                                                            | Reject invalid IDs and blank required fields in `TrackRemoteMapper`.                    |
+| B-16      | Removed catalog records remain in the local cache.                                                                              | Reconcile authoritative catalog results, including clearing all rows on an empty result. |
+| B-17      | Catalog records are modeled as albums rather than tracks.                                                                       | Model each catalog row as `Track`; retain `albumId` as its album grouping identifier.   |
 
 ---
 
@@ -268,7 +270,7 @@ The SOURCE ledger claims all bugs are fixed, but the code shows otherwise.
 | `DetailsActivity` placeholder image | Drop. |
 | Spark dependency | Drop unless a deliberate visual design decision later requires it; use Material 3 baseline. |
 | `AnalyticsHelper` and persisted fake analytics | Drop and replace with optional no-op `AnalyticsPort` only if event tracking is retained. |
-| `PhotoApp` manual dependency container | Rewrite as `AlbumsApplication` that starts Koin. |
+| `PhotoApp` manual dependency container | Rewrite as `AlbumsApp` that starts Koin. |
 | Template Android test and template unit test | Drop/replace with meaningful tests. |
 | Hard-coded UI dimensions and no accessibility semantics | Rewrite in presentation components. |
 | Direct network list with no cache reconciliation | Rewrite around Room source of truth. |
@@ -308,7 +310,7 @@ No implementation chunk may accidentally commit IDE files or unrelated local cha
 | Setting | Proposed value | Justification |
 |---|---:|---|
 | `minSdk` | 24 | Non-negotiable assignment requirement. |
-| `compileSdk` | 37 | TARGET template and REFERENCE version catalog use 37; standardizing avoids B-02-style module mismatch. |
+| `compileSdk` | 37 | TARGET template and REFERENCE version catalog use 37; standardize this setting across Android modules. |
 | `targetSdk` | 37 | Align target behavior with compiled platform and REFERENCE. Validate installed SDK and AGP/Kotlin compatibility in Chunk 2. |
 | Java/Kotlin target | Java 17 / Kotlin JVM 17 | Modern Android/AGP-compatible baseline; verify against the chosen AGP version during Chunk 2. |
 
@@ -326,9 +328,10 @@ If the installed stable Android SDK does not contain API 37, execution must stop
 
 :application:albums
 
-:infrastructure:albums:network
-:infrastructure:albums:local
-:infrastructure:albums:data
+:infrastructure:http-client
+:infrastructure:albums:album-remote-datasource
+:infrastructure:albums:album-local-datasource
+:infrastructure:albums:album-data
 
 :presentation:ui-kit
 :presentation:albums:presenter
@@ -340,12 +343,13 @@ This mirrors REFERENCE's layer-first / feature-second organization without intro
 | Module | Responsibility |
 |---|---|
 | `:app` | Android application, Koin startup, MainActivity, Nav3 host, manifest, build variants. |
-| `:domain:albums:model` | Immutable `Album`, IDs, domain errors/outcomes. |
+| `:domain:albums:model` | Immutable `Track`, identifiers, domain errors/outcomes. |
 | `:domain:albums:core` | Repository ports and domain services. |
-| `:application:albums` | Use cases: observe list, refresh, observe detail, toggle favorite. |
-| `:infrastructure:albums:network` | Ktor HTTP client, DTOs, endpoint adapter. |
-| `:infrastructure:albums:local` | Room database, entities, DAOs, paging source, local mappers. |
-| `:infrastructure:albums:data` | Repository adapter orchestrating network refresh and local source of truth. |
+| `:application:albums` | Use cases: observe all/favorite tracks, refresh, observe detail, toggle favorite. |
+| `:infrastructure:http-client` | Ktor HTTP client and configuration. |
+| `:infrastructure:albums:album-remote-datasource` | Catalog DTO, mapper, and remote data source. |
+| `:infrastructure:albums:album-local-datasource` | Room database, entities, DAOs, paging source, and local data source. |
+| `:infrastructure:albums:album-data` | Repository adapter orchestrating catalog refresh and local source of truth. |
 | `:presentation:ui-kit` | Shared Material 3 theme, reusable loading/error/empty states, adaptive navigation helpers. |
 | `:presentation:albums:presenter` | ViewModels, stateful `Screen` composables that collect ViewModels, domain-to-UI mappers, presenter DI. |
 | `:presentation:albums:ui` | Stateless `Content` composables, immutable UI state/item models, stable event-handler contracts, views/widgets/components and previews. |
@@ -358,31 +362,32 @@ app
  ├── presentation:albums:presenter
  ├── presentation:ui-kit
  ├── application:albums
- ├── infrastructure:albums:data
- ├── infrastructure:albums:local
- └── infrastructure:albums:network
+ ├── infrastructure:http-client
+ ├── infrastructure:albums:album-data
+ ├── infrastructure:albums:album-local-datasource
+ └── infrastructure:albums:album-remote-datasource
 
 presentation:albums:ui
- ├── presentation:albums:presenter
  └── presentation:ui-kit
 
 presentation:albums:presenter
+ ├── presentation:albums:ui
  ├── application:albums
  └── domain:albums:model
 
 application:albums
  └── domain:albums:core
 
-infrastructure:albums:data
+infrastructure:albums:album-data
  ├── domain:albums:core
- ├── domain:albums:model
- ├── infrastructure:albums:local
- └── infrastructure:albums:network
-
-infrastructure:albums:local
  └── domain:albums:model
 
-infrastructure:albums:network
+infrastructure:albums:album-local-datasource
+ ├── infrastructure:albums:album-data
+ └── domain:albums:model
+
+infrastructure:albums:album-remote-datasource
+ ├── infrastructure:albums:album-data
  └── domain:albums:model
 
 domain:albums:core
@@ -410,16 +415,18 @@ fr.leboncoin.androidrecruitmenttestapp
 Examples:
 
 ```text
-fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Album
-fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.AlbumRepositoryPort
-fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshAlbumsUseCase
-fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.network.AlbumCatalogApi
+fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
+fr.leboncoin.androidrecruitmenttestapp.domain.albums.ports.spi.TrackRepositoryPort
+fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshTracksUseCase
+fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.TrackRemoteDataSource
 fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.AlbumsDatabase
-fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.AlbumListViewModel
-fr.leboncoin.androidrecruitmenttestapp.ui.albums.detail.AlbumDetailScreen
+fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListViewModel
+fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.TrackDetailContent
 ```
 
 This adapts REFERENCE's `domain`, `application`, `infrastructure`, `presenter`, and `ui` package vocabulary.
+The Gradle module and package paths retain `albums` as the feature boundary; catalog item types use
+`Track` because each remote record is a track, and `albumId` identifies its album grouping.
 
 ### 2.5 Libraries
 
@@ -453,7 +460,7 @@ Ktor catalog request
        delete rows absent from successful full-catalog response
        update successfulRefreshEpochMillis
   -> Room invalidates PagingSource
-  -> Flow<PagingData<Album>> updates UI
+  -> Flow<PagingData<Track>> updates UI
 ```
 
 Database:
@@ -480,12 +487,13 @@ album_list_preferences
 Favorites are local user-owned data for records that remain in the catalog. Reconciliation preserves
 `is_favorite` for IDs present in the latest successful full response. The remote catalog is
 authoritative: if an album disappears, delete its local row even when it was favorite. A failed or
-invalid refresh never triggers deletion. The All/Favorites filter selection is persisted in Room and
-restored after process recreation.
+invalid refresh never triggers deletion. A successful empty catalog response clears every local row,
+including favorites. The All/Favorites filter selection is persisted in Room and restored after
+process recreation.
 
 ### 2.7 Paging strategy
 
-Use a **Room DAO `PagingSource<Int, AlbumEntity>`**, wrapped by `Pager`, mapped to `Flow<PagingData<Album>>`.
+Use a **Room DAO `PagingSource<Int, TrackEntity>`**, wrapped by `Pager`, mapped to `Flow<PagingData<Track>>`.
 
 Do **not** use `RemoteMediator` because:
 
@@ -497,29 +505,29 @@ Do **not** use `RemoteMediator` because:
 The list ViewModel owns a separate refresh state:
 
 ```kotlin
-data class AlbumListUiState(
-    val albums: Flow<PagingData<AlbumListItemUi>>,
+data class TrackListUiState(
+    val tracks: Flow<PagingData<TrackListItemUi>>,
     val refresh: RefreshUiState,
     val lastUpdated: Instant?,
 )
 ```
 
-The paging flow remains a property inside `AlbumListUiState`; the presenter-owned stateful Screen collects the ViewModel state and passes it to stateless UI Content. Initial refresh starts once in `init`, never in a recomposing screen effect.
+The paging flow remains a property inside `TrackListUiState`; the presenter-owned stateful Screen collects the ViewModel state and passes it to stateless UI Content. Initial refresh starts once in `init`, never in a recomposing screen effect.
 
 ### 2.8 Source-to-target mapping
 
 | SOURCE component | TARGET location/layer | Action |
 |---|---|---|
-| `AlbumDto` | `infrastructure:albums:network/.../AlbumResponseDto.kt` | Rewrite as network-only DTO. |
-| `AlbumRepository` | `domain:albums:core/AlbumRepositoryPort.kt` and `infrastructure:albums:data/AlbumRepositoryAdapter.kt` | Rewrite. |
-| `AlbumApiService` | `infrastructure:albums:network/AlbumCatalogApi.kt` | Rewrite with Ktor. |
+| `AlbumDto` | `infrastructure:albums:album-remote-datasource/.../TrackResponseDto.kt` | Rewrite as network-only DTO. |
+| `AlbumRepository` | `domain:albums:core/TrackRepositoryPort.kt` and `infrastructure:albums:album-data/TrackRepositoryAdapter.kt` | Rewrite. |
+| `AlbumApiService` | `infrastructure:albums:album-remote-datasource/TrackRemoteDataSourceImpl.kt` | Rewrite with Ktor. |
 | `DataDependencies` | Koin modules in all layers | Drop. |
 | `AppDependenciesProvider` | Koin compiler-generated graph | Drop. |
-| `PhotoApp` | `AlbumsApplication` | Rewrite; starts Koin. |
-| `AlbumsViewModel` | `AlbumListViewModel` | Rewrite. |
-| `AlbumsScreen` | `AlbumListScreen` | Rewrite for paging/load states/favorites/adaptive layout. |
-| `AlbumItem` | `AlbumListItem` | Rewrite; correct vocabulary and modifier behavior. |
-| `DetailsActivity` | `AlbumDetailScreen` + `AlbumDetailViewModel` | Drop Activity; rewrite as Nav3 destination. |
+| `PhotoApp` | `AlbumsApp` | Rewrite; starts Koin. |
+| `AlbumsViewModel` | `TrackListViewModel` | Rewrite. |
+| `AlbumsScreen` | `TrackListScreen` | Rewrite for paging/load states/favorites/adaptive layout. |
+| `AlbumItem` | `TrackListRow` | Rewrite; correct vocabulary and modifier behavior. |
+| `DetailsActivity` | `TrackDetailScreen` + `TrackDetailViewModel` | Drop Activity; rewrite as Nav3 destination. |
 | `AnalyticsHelper` | optional `AnalyticsPort` + no-op adapter | Drop legacy implementation; add only if needed. |
 | Retrofit/OkHttp logging | Ktor client module | Rewrite. |
 | Spark | Material 3 ui-kit | Drop. |
@@ -542,8 +550,8 @@ Install Graphify integration in SOURCE and generate its first persistent code gr
 None.
 
 **Inputs to read**
-- `/home/kaltoros/Desktop/TaskMaster-KMP/AGENTS.md`
-- `/home/kaltoros/Desktop/TaskMaster-KMP/graphify-out/GRAPH_REPORT.md`
+- `~/Desktop/TaskMaster-KMP/AGENTS.md`
+- `~/Desktop/TaskMaster-KMP/graphify-out/GRAPH_REPORT.md`
 - `/home/kaltoros/Desktop/Wevioo technical assesment/android-technical-test/README.md`
 - `/home/kaltoros/Desktop/Wevioo technical assesment/android-technical-test/BUGS.md`
 
@@ -594,7 +602,7 @@ test -s graphify-out/GRAPH_REPORT.md
 ```
 
 **Requirements covered**
-Migration prerequisite; supports R-04, R-10, R-11, R-12, R-13; supports all B-01–B-15 verification.
+Migration prerequisite; supports R-04, R-10, R-11, R-12, R-13; supports all B-01–B-17 verification.
 
 **Risks / notes**
 Graphify may not classify XML and Gradle details; raw reads remain appropriate to confirm those details.
@@ -639,7 +647,7 @@ grep -n "Graphify\|Koin\|Room\|Navigation 3\|Definition of done" AGENTS.md
 ```
 
 **Requirements covered**
-R-08, R-09, R-10, R-13, R-17; B-03, B-04, B-07–B-15.
+R-08, R-09, R-10, R-13, R-17; B-01–B-17.
 
 **Risks / notes**
 This file becomes binding guidance for all later chunks.
@@ -699,7 +707,7 @@ Do not create feature modules or production classes yet.
 ```
 
 **Requirements covered**
-R-01, R-07, R-13; B-02, B-08, B-11, B-13, B-14.
+R-01, R-07, R-13; B-13, B-14.
 
 **Risks / notes**
 If a REFERENCE version cannot resolve against TARGET's AGP/Kotlin combination, pin the nearest compatible stable version and document the divergence in `ARCHITECTURE.md`.
@@ -752,7 +760,7 @@ Do not implement networking, Room, UI, or business behavior.
 ```
 
 **Requirements covered**
-R-10, R-12, R-13; B-02, B-13, B-14.
+R-10, R-12, R-13; B-09, B-13, B-14.
 
 **Risks / notes**
 This is the only intentionally broad Gradle chunk; it is foundational and must remain mechanical.
@@ -773,22 +781,22 @@ C-03.
 - REFERENCE Graphify nodes `TaskMasterApplication`, `TasksDomainModule`, `TaskDataModule`, `LocalDataSourceModule`.
 
 **Files to create/modify**
-- `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/AlbumsApplication.kt`
+- `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/AlbumsApp.kt`
 - `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/di/AppModule.kt`
 - Layer module marker files:
   - `domain/albums/core/.../AlbumsDomainModule.kt`
-  - `application/albums/.../AlbumsUseCaseModule.kt`
-  - `infrastructure/albums/network/.../AlbumsNetworkModule.kt`
-  - `infrastructure/albums/local/.../AlbumsLocalModule.kt`
-  - `infrastructure/albums/data/.../AlbumsDataModule.kt`
+  - `application/albums/.../TracksUseCaseModule.kt`
+  - `infrastructure/http-client/.../HttpClientModule.kt`
+  - `infrastructure/albums/album-local-datasource/.../AlbumsLocalModule.kt`
+  - `infrastructure/albums/album-data/.../AlbumsDataModule.kt`
   - `presentation/albums/presenter/.../AlbumsPresenterModule.kt`
 - `../app/src/main/AndroidManifest.xml`
 
 **Step-by-step instructions**
 1. Add `@Module` / `@ComponentScan` marker modules in each relevant layer.
-2. Start Koin exactly once from `AlbumsApplication.onCreate`.
+2. Start Koin exactly once from `AlbumsApp.onCreate`.
 3. Register generated module sets and explicit Android providers.
-4. Replace manifest application class with `AlbumsApplication`.
+4. Replace manifest application class with `AlbumsApp`.
 5. Delete legacy `PhotoApp.kt` and `di/AppDependenciesProvider.kt` if present in TARGET.
 6. Do not use `ViewModelProvider.Factory`, unchecked casts, static providers, or global loggers.
 
@@ -807,7 +815,7 @@ Do not implement real Ktor, Room, use cases, or screens.
 ```
 
 **Requirements covered**
-R-10, R-13; B-09, B-14.
+R-10, R-13; B-09.
 
 **Risks / notes**
 Use Koin's compiler diagnostics as a release blocker; do not bypass failed dependency resolution with service locators.
@@ -817,7 +825,7 @@ Use Koin's compiler diagnostics as a release blocker; do not bypass failed depen
 ### C-05 — Domain album model, ports, and domain tests
 
 **Objective**
-Create framework-independent album vocabulary, repository ports, errors, and domain test infrastructure.
+Create framework-independent track vocabulary, repository ports, errors, and domain test infrastructure.
 
 **Depends on**
 C-04.
@@ -828,30 +836,30 @@ C-04.
 - REFERENCE Graphify nodes `ResourceState`, `Task`, `TaskRepositoryPort`.
 
 **Files to create/modify**
-- `domain/albums/model/src/main/.../Album.kt`
-- `domain/albums/model/src/main/.../AlbumId.kt` if value classes are chosen
-- `domain/albums/core/src/main/.../AlbumRepositoryPort.kt`
+- `domain/albums/model/src/main/.../Track.kt`
+- `domain/albums/model/src/main/.../TrackId.kt` if value classes are chosen
+- `domain/albums/core/src/main/.../TrackRepositoryPort.kt`
 - `domain/albums/core/src/main/.../CatalogRefreshResult.kt`
-- `domain/albums/core/src/main/.../AlbumLookupResult.kt`
+- `domain/albums/core/src/main/.../TrackLookupResult.kt`
 - Domain tests under corresponding `src/test`.
 
 **Step-by-step instructions**
-1. Define immutable domain `Album` with:
+1. Define immutable domain `Track` with:
    ```kotlin
    val id: Long
-   val albumGroupingId: Long
+   val albumId: Long
    val title: String
    val imageUrl: String
    val thumbnailUrl: String
    val isFavorite: Boolean
    ```
 2. Use "Album ID" for `id` and "Album Grouping ID" for `albumId`.
-3. Define `AlbumRepositoryPort`:
+3. Define `TrackRepositoryPort`:
    ```kotlin
    fun observeTracks(): Flow<PagingData<Track>>
    fun observeTrack(trackId: Long): Flow<Track?>
    suspend fun refreshCatalog(): CatalogRefreshResult
-   suspend fun setFavorite(albumId: Long, isFavorite: Boolean): Result<Unit>
+   suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit>
    ```
 4. Define explicit failures/results; no nullable exception-swallowing control flow.
 5. Add pure domain tests for identities/results and invalid input behavior.
@@ -861,7 +869,7 @@ No Room, Ktor, ViewModels, or Compose.
 
 **Acceptance criteria**
 - No Android imports in domain.
-- Domain names contain no "track."
+- Domain names use `Track` for catalog records; `albumId` remains the album grouping ID.
 - Unit tests cover domain results and identity semantics.
 
 **Verification commands**
@@ -870,7 +878,7 @@ No Room, Ktor, ViewModels, or Compose.
 ```
 
 **Requirements covered**
-R-04, R-05, R-10, R-13, R-14; B-03, B-12, B-15.
+R-04, R-05, R-10, R-13, R-14; B-07, B-12, B-15, B-17.
 
 **Risks / notes**
 Keep `PagingData` exposure because it is a stated architecture constraint and matches REFERENCE.
@@ -880,7 +888,7 @@ Keep `PagingData` exposure because it is a stated architecture constraint and ma
 ### C-06 — Ktor catalog client and mapper tests
 
 **Objective**
-Implement the catalog network adapter with the required endpoint, validation, and debug-only Ktor logging.
+Implement the track catalog network adapter with the required endpoint, validation, and debug-only Ktor logging.
 
 **Depends on**
 C-05.
@@ -892,11 +900,11 @@ C-05.
 - REFERENCE version catalog Ktor/Kotlin serialization conventions.
 
 **Files to create/modify**
-- `infrastructure/albums/network/.../AlbumResponseDto.kt`
-- `infrastructure/albums/network/.../AlbumCatalogApi.kt`
-- `infrastructure/albums/network/.../KtorHttpClientFactory.kt`
-- `infrastructure/albums/network/.../AlbumNetworkMapper.kt`
-- Tests under `infrastructure/albums/network/src/test`.
+- `infrastructure/albums/album-remote-datasource/.../TrackResponseDto.kt`
+- `infrastructure/albums/album-remote-datasource/.../TrackRemoteDataSourceImpl.kt`
+- `infrastructure/http-client/.../HttpClientProvider.kt`
+- `infrastructure/albums/album-remote-datasource/.../TrackRemoteMapper.kt`
+- Tests under `infrastructure/albums/album-remote-datasource/src/test`.
 
 **Step-by-step instructions**
 1. Set base URL to:
@@ -926,11 +934,11 @@ No repository orchestration, Room, UI, or image composables.
 
 **Verification commands**
 ```bash
-./gradlew :infrastructure:albums:network:test
+./gradlew :infrastructure:albums:album-remote-datasource:test
 ```
 
 **Requirements covered**
-R-04, R-07, R-13; B-01, B-03, B-08, B-11, B-15.
+R-04, R-07, R-13; B-01, B-08, B-11, B-15, B-17.
 
 **Risks / notes**
 Ktor's Android engine may use OkHttp internally; that is acceptable. Retrofit is prohibited.
@@ -940,7 +948,7 @@ Ktor's Android engine may use OkHttp internally; that is acceptable. Retrofit is
 ### C-07 — Room local source of truth and persistence tests
 
 **Objective**
-Create Room storage for albums, favorites, freshness metadata, and Room-backed paging.
+Create Room storage for tracks, favorites, freshness metadata, and Room-backed paging.
 
 **Depends on**
 C-05.
@@ -951,15 +959,15 @@ C-05.
 - REFERENCE Graphify nodes `TasksDatabase`, `TagEntity`, `StableLazyPagingItems`.
 
 **Files to create/modify**
-- `infrastructure/albums/local/.../AlbumsDatabase.kt`
-- `.../AlbumEntity.kt`
+- `infrastructure/albums/album-local-datasource/.../AlbumsDatabase.kt`
+- `.../TrackEntity.kt`
 - `.../CatalogMetadataEntity.kt`
-- `.../AlbumDao.kt`
+- `.../TrackDao.kt`
 - `.../CatalogMetadataDao.kt`
-- `.../AlbumListPreferencesEntity.kt`
-- `.../AlbumListPreferencesDao.kt`
-- `.../AlbumLocalDataSource.kt`
-- `.../AlbumLocalMapper.kt`
+- `.../CatalogMetadataEntity.kt` (persisted All/Favorites filter)
+- `.../CatalogMetadataDao.kt`
+- `.../TrackLocalDataSource.kt`
+- `.../TrackLocalMapper.kt`
 - `.../AlbumsLocalModule.kt`
 - Room tests.
 
@@ -971,7 +979,7 @@ C-05.
    fun observePagedFavoriteTracks(): Flow<PagingData<Track>>
    fun observeTrack(trackId: Long): Flow<Track?>
    suspend fun setFavorite(id: Long, isFavorite: Boolean)
-   suspend fun replaceCatalogPreservingFavorites(items: List<Album>)
+   suspend fun replaceCatalogPreservingFavorites(tracks: List<Track>)
    suspend fun lastSuccessfulRefresh(): Instant?
    ```
 3. Use Room `@Transaction` for reconciliation.
@@ -992,11 +1000,11 @@ No remote refresh call, ViewModel, navigation, or Compose UI.
 
 **Verification commands**
 ```bash
-./gradlew :infrastructure:albums:local:test
+./gradlew :infrastructure:albums:album-local-datasource:test
 ```
 
 **Requirements covered**
-R-02, R-05, R-10, R-13, R-14; B-03, B-06, B-15.
+R-02, R-05, R-10, R-13, R-14; B-03, B-06, B-14, B-16.
 
 **Risks / notes**
 Do not store favorites separately unless a future schema needs it; a boolean is sufficient and simplifies transactional reconciliation.
@@ -1018,15 +1026,15 @@ C-06, C-07.
 - C-07 Room tests.
 
 **Files to create/modify**
-- `infrastructure/albums/data/.../AlbumRepositoryAdapter.kt`
-- `infrastructure/albums/data/.../AlbumsDataModule.kt`
-- `infrastructure/albums/data/src/test/.../AlbumRepositoryAdapterTest.kt`
+- `infrastructure/albums/album-data/.../TrackRepositoryAdapter.kt`
+- `infrastructure/albums/album-data/.../AlbumsDataModule.kt`
+- `infrastructure/albums/album-data/src/test/.../TrackRepositoryAdapterTest.kt`
 - Fakes in the same test source set.
 
 **Step-by-step instructions**
-1. Bind adapter to `AlbumRepositoryPort` with:
+1. Bind adapter to `TrackRepositoryPort` with:
    ```kotlin
-   @Single(binds = [AlbumRepositoryPort::class])
+   @Single(binds = [TrackRepositoryPort::class])
    ```
 2. Delegate observes to local data source.
 3. On `refreshCatalog()`:
@@ -1050,7 +1058,7 @@ C-06, C-07.
 No use cases or UI.
 
 **Acceptance criteria**
-- Network failures never erase cached albums.
+- Network failures never erase cached tracks.
 - Repository tests prove favorites remain for retained IDs and absent IDs are deleted even when
   favorite.
 - Failed/invalid refreshes preserve the complete cached catalog.
@@ -1058,11 +1066,11 @@ No use cases or UI.
 
 **Verification commands**
 ```bash
-./gradlew :infrastructure:albums:data:test
+./gradlew :infrastructure:albums:album-data:test
 ```
 
 **Requirements covered**
-R-02, R-04, R-05, R-13, R-14; B-03, B-15.
+R-02, R-04, R-05, R-13, R-14; B-01, B-07, B-16.
 
 **Risks / notes**
 The stale indicator belongs to presentation, but stale/cache availability facts must be exposed by repository outcomes.
@@ -1115,7 +1123,7 @@ No Android `ViewModel` or Compose code.
 ```
 
 **Requirements covered**
-R-04, R-05, R-06, R-10, R-13, R-14; B-06, B-07, B-15.
+R-04, R-05, R-06, R-10, R-13, R-14; B-06, B-07, B-09, B-15.
 
 **Risks / notes**
 Avoid "god use cases"; application orchestration must remain readable and testable.
@@ -1125,7 +1133,7 @@ Avoid "god use cases"; application orchestration must remain readable and testab
 ### C-10 — List presenter, state model, and lifecycle tests
 
 **Objective**
-Implement the list ViewModel and presenter-owned stateful Screen composable, with paging, persisted filter state, refresh/retry, explicit stale/error states, and tests.
+Implement the track-list ViewModel and presenter-owned stateful Screen composable, with paging, persisted filter state, refresh/retry, explicit stale/error states, and tests.
 
 **Depends on**
 C-09.
@@ -1137,24 +1145,24 @@ C-09.
 - REFERENCE `TaskRepositoryPort.kt`.
 
 **Files to create/modify**
-- `presentation/albums/presenter/.../list/AlbumListViewModel.kt`
-- `presentation/albums/presenter/.../list/AlbumListScreen.kt`
-- `presentation/albums/presenter/.../list/AlbumListPresenterMapper.kt`
-- `presentation/albums/ui/.../view/list/AlbumListUiState.kt`
-- `presentation/albums/ui/.../view/list/AlbumListEventHandler.kt`
-- `presentation/albums/ui/.../view/list/AlbumListItemUi.kt`
+- `presentation/albums/presenter/.../list/TrackListViewModel.kt`
+- `presentation/albums/presenter/.../list/TrackListScreen.kt`
+- `presentation/albums/presenter/.../list/TrackListPresenterMapper.kt`
+- `presentation/albums/ui/.../view/list/TrackListUiState.kt`
+- `presentation/albums/ui/.../view/list/TrackListEventHandler.kt`
+- `presentation/albums/ui/.../view/list/TrackListItemUi.kt`
 - `.../AlbumsPresenterModule.kt`
 - Tests and `FakeTrackRepository`.
 
 **Step-by-step instructions**
-1. Expose exactly one public `StateFlow<AlbumListUiState>` from the ViewModel.
+1. Expose exactly one public `StateFlow<TrackListUiState>` from the ViewModel.
 2. Start initial refresh once in `init` using `viewModelScope`.
-3. Expose paging flow cached with `cachedIn(viewModelScope)` and keep it inside `AlbumListUiState`.
-4. Keep `AlbumListUiState`, item UI models, and stable UI event/action contracts in `:presentation:albums:ui`; presenter maps domain/application data into these UI-owned models.
+3. Expose paging flow cached with `cachedIn(viewModelScope)` and keep it inside `TrackListUiState`.
+4. Keep `TrackListUiState`, item UI models, and stable UI event/action contracts in `:presentation:albums:ui`; presenter maps domain/application data into these UI-owned models.
 5. Include the persisted All/Favorites selection in the UI state and observe/update it through the application/domain boundary backed by Room.
 6. Represent initial loading, refreshing, content, empty, recoverable error with retry, and stale cached content with a visible stale indicator.
-7. Add ViewModel actions for retry, favorite toggle, album selection, and filter selection.
-8. Implement the stateful `AlbumListScreen` in the presenter module. It collects the ViewModel state and delegates rendering to stateless `AlbumListContent` in the UI module.
+7. Add ViewModel actions for retry, favorite toggle, track selection, and filter selection.
+8. Implement the stateful `TrackListScreen` in the presenter module. It collects the ViewModel state and delegates rendering to stateless `TrackListContent` in the UI module.
 9. Do not use `GlobalScope`, replay-less `SharedFlow`, or Compose-triggered initial loads.
 10. Test with JUnit 5, `runTest`, and Turbine: initial refresh once; retry; empty vs error; stale cache; favorite success/failure; filter restoration/update; and no duplicate refresh after collector recreation.
 
@@ -1163,7 +1171,7 @@ No stateless list Content implementation or Navigation 3 host; those are handled
 
 **Acceptance criteria**
 - State survives collector recreation.
-- Paging flow is part of `AlbumListUiState`.
+- Paging flow is part of `TrackListUiState`.
 - Filter selection is sourced from Room and survives process recreation.
 - No duplicate initial load is caused by recomposition.
 - Every error is represented to UI.
@@ -1174,7 +1182,7 @@ No stateless list Content implementation or Navigation 3 host; those are handled
 ```
 
 **Requirements covered**
-R-04, R-05, R-13, R-14, R-16; B-03, B-04, B-07, B-15.
+R-04, R-05, R-13, R-14, R-16; B-02, B-03, B-04, B-07.
 
 **Risks / notes**
 A paging `LoadState` handles page-level rendering; ViewModel refresh state handles catalog sync and stale messaging.
@@ -1184,7 +1192,7 @@ A paging `LoadState` handles page-level rendering; ViewModel refresh state handl
 ### C-11 — Detail presenter and cache-backed detail tests
 
 **Objective**
-Implement typed Album-ID detail lookup from local storage only, with favorite actions and NotFound state.
+Implement typed Track-ID detail lookup from local storage only, with favorite actions and NotFound state.
 
 **Depends on**
 C-09, C-10.
@@ -1195,19 +1203,19 @@ C-09, C-10.
 - REFERENCE Graphify nodes `GetTaskByIdUseCase`, `TaskDetailsViewModel`, `DetailView`.
 
 **Files to create/modify**
-- `presentation/albums/presenter/.../detail/AlbumDetailViewModel.kt`
-- `presentation/albums/presenter/.../detail/AlbumDetailScreen.kt`
-- `presentation/albums/presenter/.../detail/AlbumDetailPresenterMapper.kt`
-- `presentation/albums/ui/.../view/detail/AlbumDetailUiState.kt`
-- `presentation/albums/ui/.../view/detail/AlbumDetailEventHandler.kt`
+- `presentation/albums/presenter/.../detail/TrackDetailViewModel.kt`
+- `presentation/albums/presenter/.../detail/TrackDetailScreen.kt`
+- `presentation/albums/presenter/.../detail/TrackDetailPresenterMapper.kt`
+- `presentation/albums/ui/.../view/detail/TrackDetailUiState.kt`
+- `presentation/albums/ui/.../view/detail/TrackDetailEventHandler.kt`
 - Detail presenter tests.
 
 **Step-by-step instructions**
 1. Keep Navigation 3 destination keys and entry providers in `:app`; the presenter must not own navigation wiring.
-2. The app's detail entry provider resolves `AlbumDetailViewModel` through Koin and passes the key's `albumId` using `parametersOf(key.albumId)`.
+2. The app's detail entry provider resolves `TrackDetailViewModel` through Koin and passes the key's `trackId` using `parametersOf(key.trackId)`.
 3. Observe `ObserveTrackUseCase(trackId)` only; do not call catalog refresh.
-4. Keep `AlbumDetailUiState` and its stable event-handler contract in `:presentation:albums:ui`; presenter maps domain data into that model.
-5. Render explicit Loading, Content, NotFound, and Error states through the presenter-owned stateful `AlbumDetailScreen`.
+4. Keep `TrackDetailUiState` and its stable event-handler contract in `:presentation:albums:ui`; presenter maps domain data into that model.
+5. Render explicit Loading, Content, NotFound, and Error states through the presenter-owned stateful `TrackDetailScreen`.
 6. Favorite toggles use the same application use case as list so Room invalidation updates both screens.
 7. Test valid ID content, missing ID NotFound, favorite synchronization, favorite failure, and absence of any network dependency.
 
@@ -1215,8 +1223,8 @@ C-09, C-10.
 No stateless detail Content implementation or Navigation 3 host.
 
 **Acceptance criteria**
-- Detail navigation always receives Album ID.
-- The app entry provider passes the key's Album ID through Koin `parametersOf`.
+- Detail navigation always receives Track ID.
+- The app entry provider passes the key's Track ID through Koin `parametersOf`.
 - Missing records never produce a blank screen.
 - No `DetailsActivity` exists in TARGET.
 
@@ -1226,7 +1234,7 @@ No stateless detail Content implementation or Navigation 3 host.
 ```
 
 **Requirements covered**
-R-05, R-06, R-14, R-16; B-05, B-06, B-15.
+R-05, R-06, R-14, R-16; B-02, B-05, B-06, B-07.
 
 **Risks / notes**
 Use one `MainActivity`; destination keys replace string routes and Intent extras.
@@ -1252,11 +1260,11 @@ C-10, C-11.
 - `presentation/ui-kit/.../state/LoadingContent.kt`
 - `presentation/ui-kit/.../state/ErrorContent.kt`
 - `presentation/ui-kit/.../state/EmptyContent.kt`
-- `presentation/albums/ui/.../view/list/AlbumListContent.kt`
-- `presentation/albums/ui/.../view/detail/AlbumDetailContent.kt`
-- `presentation/albums/ui/.../widget/AlbumListRow.kt`
-- `presentation/albums/ui/.../widget/AlbumDetailHeader.kt`
-- `presentation/albums/ui/.../component/AlbumThumbnail.kt`
+- `presentation/albums/ui/.../view/list/TrackListContent.kt`
+- `presentation/albums/ui/.../view/detail/TrackDetailContent.kt`
+- `presentation/albums/ui/.../widget/TrackListRow.kt`
+- `presentation/albums/ui/.../widget/TrackDetailHeader.kt`
+- `presentation/albums/ui/.../component/TrackThumbnail.kt`
 - `presentation/albums/ui/.../component/FavoriteHeart.kt`
 - UI-owned immutable state/item/action/event-handler models.
 - Compose previews for every public composable.
@@ -1266,9 +1274,9 @@ C-10, C-11.
 2. Organize UI packages as `view`, `widget`, and `component`: views compose widgets; widgets compose components.
 3. Keep public composables to at most three parameters: `modifier`, immutable `uiState`, and stable `eventHandler`. For a simple, fixed, well-defined action that is not expected to scale, one lambda (for example, a button's `onClick`) is acceptable.
 4. Add at least one `@Preview` for every public composable.
-5. Use simple album rows containing thumbnail, title, `Album #<albumGroupingId>`, and favorite heart.
+5. Use simple track rows containing thumbnail, title, `Album #<albumGroupingId>`, and favorite heart.
 6. Include an All / Favorites filter control, with selection supplied by persisted UI state.
-7. Use stable Lazy list keys based on Album ID.
+7. Use stable Lazy list keys based on Track ID.
 8. Render initial loading, paging append loading/error, empty, catalog refresh error/retry, stale cached banner, and favorite control.
 9. Use Coil 3 with its Ktor network fetcher for images; retain normal memory/disk caching and do not add custom headers.
 10. Use the external `modifier` once at each public composable root; use independent internal modifiers for child layout.
@@ -1292,7 +1300,7 @@ No stateful Screen composables, Navigation 3 wiring, or UI-library instrumentati
 ```
 
 **Requirements covered**
-R-04, R-05, R-06, R-13, R-14; B-03, B-10, B-11, B-12, B-15.
+R-04, R-05, R-06, R-13, R-14; B-10, B-11, B-12, B-17.
 
 **Risks / notes**
 Avoid passing raw domain models deep into widgets; UI-owned immutable models make the presentation boundary explicit.
@@ -1317,7 +1325,7 @@ C-11, C-12.
 - `app/src/main/java/.../MainActivity.kt`
 - `app/src/main/java/.../AlbumsApp.kt`
 - `../app/src/main/AndroidManifest.xml`
-- `app/src/main/java/.../navigation/AlbumDestinations.kt`
+- `app/src/main/java/.../navigation/TrackDestinations.kt`
 - `app/src/main/java/.../navigation/AlbumsNavigationHost.kt`
 - `app/src/main/java/.../navigation/AlbumsListDetailScene.kt` using the Material 3 adaptive Navigation 3 list-detail scene strategy
 - App instrumentation/navigation tests.
@@ -1326,8 +1334,8 @@ C-11, C-12.
 1. Delete legacy starter `Greeting` UI and remove legacy detail Activity references.
 2. Keep exactly one launcher activity: `MainActivity`.
 3. Keep every Navigation 3 destination key, entry provider, back-stack setup, and adaptive scene wiring in `:app`.
-4. Define typed destinations carrying Album ID; do not pass DTOs or full Album objects through navigation.
-5. In the detail entry provider, resolve `AlbumDetailViewModel` with Koin and inject `key.albumId` via `parametersOf(key.albumId)`.
+4. Define typed destinations carrying Track ID; do not pass DTOs or full Track objects through navigation.
+5. In the detail entry provider, resolve `TrackDetailViewModel` with Koin and inject `key.trackId` via `parametersOf(key.trackId)`.
 6. Use the Material 3 adaptive Navigation 3 list-detail scene strategy.
 7. On compact windows, navigate from list to detail and show back navigation on detail.
 8. On expanded windows, keep list visible in the list pane and selected detail visible in the detail pane; suppress redundant detail back navigation.
@@ -1340,7 +1348,7 @@ No release/minification hardening or documentation.
 **Acceptance criteria**
 - Only one launcher entry exists.
 - List and detail favorites stay consistent through Room observation.
-- Compact and expanded layouts work with typed Album ID destination.
+- Compact and expanded layouts work with typed Track ID destination.
 - All Navigation 3 keys, entry providers, and adaptive list-detail wiring exist only in `:app`.
 - Rotation/window resize does not lose selection or crash.
 
@@ -1351,7 +1359,7 @@ No release/minification hardening or documentation.
 ```
 
 **Requirements covered**
-R-05, R-06, R-13, R-15, R-16; B-05, B-06, B-10, B-11, B-12, B-14.
+R-05, R-06, R-13, R-15, R-16; B-05, B-10, B-11, B-12, B-17.
 
 **Risks / notes**
 Test at least a compact phone and expanded/foldable or resizable emulator configuration.
@@ -1406,7 +1414,7 @@ No new production feature behavior unless a test reveals an actual state-restora
 ```
 
 **Requirements covered**
-R-14, R-15, R-16; B-03, B-04, B-05, B-06.
+R-14, R-15, R-16; B-02, B-03, B-04, B-05, B-06, B-07.
 
 **Risks / notes**
 If emulator matrix cannot simulate fold state, document the exact manual fold/unfold verification in the release gate.
@@ -1427,8 +1435,8 @@ C-13.
 - C-12 list implementation.
 
 **Files to create/modify**
-- `presentation/albums/ui/.../list/AlbumListScreen.kt`
-- `presentation/albums/ui/.../list/AlbumListItem.kt`
+- `presentation/albums/presenter/.../list/TrackListScreen.kt`
+- `presentation/albums/ui/.../view/list/TrackListItemUi.kt`
 - `ARCHITECTURE.md` is not modified here; evidence will later be recorded in C-17.
 
 **Step-by-step instructions**
@@ -1486,12 +1494,10 @@ C-06, C-13.
 **Files to create/modify**
 - `app/proguard-rules.pro`
 - Every Android library module's `consumer-rules.pro`
-- `infrastructure/albums/network/.../KtorHttpClientFactory.kt`
-- `domain/albums/core/.../AnalyticsPort.kt`
-- `domain/albums/core/.../AlbumAnalyticsEvent.kt` (sealed event interface)
-- `infrastructure/albums/data/.../NoOpAnalyticsAdapter.kt`
-- `infrastructure/albums/data/.../DebugLoggingAnalyticsAdapter.kt`
-- `app/.../di/AppModule.kt` (select exactly one adapter binding based on `BuildConfig.DEBUG`)
+- `infrastructure/http-client/.../HttpClientProvider.kt`
+- `domain/tracking/core/.../TrackingPort.kt`
+- `domain/tracking/model/.../AnalyticsEvent.kt` (sealed event interface)
+- `app/.../tracking/TrackingModule.kt` (select exactly one adapter based on `BuildConfig.DEBUG`)
 - Release smoke checklist test/document fragment.
 
 **Step-by-step instructions**
@@ -1564,7 +1570,7 @@ C-16.
    - release rules/logging/privacy;
    - tests and performance strategy.
 2. For each major selection, list the rejected alternative and why.
-3. Explicitly map B-01 through B-15 to the final design.
+3. Explicitly map B-01 through B-17 to the final design.
 4. Record SDK decisions and compatibility verification.
 
 **Out of scope**
@@ -1581,7 +1587,7 @@ grep -n "RemoteMediator\|Koin\|Ktor\|Room\|Navigation 3\|Rejected" ARCHITECTURE.
 ```
 
 **Requirements covered**
-R-09, R-10, R-11, R-13, R-17; B-01–B-15.
+R-09, R-10, R-11, R-13, R-17; B-01–B-17.
 
 **Risks / notes**
 Document only verified decisions; do not claim tests or smoke results not yet executed.
@@ -1607,7 +1613,7 @@ C-17.
 - `ROADMAP.md`
 
 **Step-by-step instructions**
-1. In `BUG_AND_TRAP_LEDGER.md`, list B-01–B-15.
+1. In `BUG_AND_TRAP_LEDGER.md`, list B-01–B-17.
 2. For each entry record:
    - SOURCE observed status;
    - TARGET correction;
@@ -1640,7 +1646,7 @@ grep -n "Future\|Phase\|Out of scope" ROADMAP.md
 ```
 
 **Requirements covered**
-R-04, R-09, R-11, R-17, R-18; B-01–B-15.
+R-04, R-09, R-11, R-17, R-18; B-01–B-17.
 
 **Risks / notes**
 B-13 is Verified; see `docs/BUG_DIAGNOSIS_REPORT.md` for the release build and emulator smoke-test
@@ -1721,7 +1727,7 @@ git status --short
 ```
 
 **Requirements covered**
-R-01–R-18; B-01–B-15; all constraints.
+R-01–R-18; B-01–B-17; all constraints.
 
 **Risks / notes**
 Never waive R-14, R-15, R-16, or R-17. A failure returns work to the relevant earlier chunk.
@@ -1758,20 +1764,22 @@ Never waive R-14, R-15, R-16, or R-17. A failure returns work to the relevant ea
 | Ledger ID | Chunks                       |
 |-----------|------------------------------|
 | B-01      | C-06, C-08, C-18, C-19       |
-| B-02      | C-02, C-03, C-19             |
-| B-03      | C-08, C-10, C-12, C-14, C-18 |
+| B-02      | C-10, C-11, C-14, C-19       |
+| B-03      | C-10, C-13, C-14, C-18       |
 | B-04      | C-10, C-14, C-18             |
 | B-05      | C-11, C-13, C-14, C-18       |
 | B-06      | C-07, C-09, C-11, C-13, C-18 |
-| B-07      | C-05, C-09–C-11, C-19        |
+| B-07      | C-08–C-11, C-14, C-19        |
 | B-08      | C-06, C-16, C-18             |
-| B-09      | C-04, C-16, C-18             |
+| B-09      | C-04, C-09, C-16, C-18       |
 | B-10      | C-12, C-13, C-18             |
 | B-11      | C-02, C-06, C-12, C-13, C-15 |
 | B-12      | C-05, C-11–C-13, C-18        |
 | B-13      | C-03, C-16, C-19             |
-| B-14      | C-04, C-13, C-16             |
-| B-15      | C-05–C-12, C-14, C-19        |
+| B-14      | C-04, C-07, C-16             |
+| B-15      | C-05, C-06, C-09, C-19       |
+| B-16      | C-07, C-08, C-19             |
+| B-17      | C-05, C-10–C-13, C-18        |
 
 ### 4.3 Constraint mapping
 
@@ -1810,7 +1818,7 @@ Never waive R-14, R-15, R-16, or R-17. A failure returns work to the relevant ea
 | UI library | stateless rendering API and reusable visual hierarchy | Compose previews only | Every public composable has at least one preview. |
 | App instrumentation | labels, retry, favorite/filter behavior, navigation, activity recreation, dark mode, English/French locale, adaptive behavior, release smoke | JUnit 4 / AndroidX test / emulator | Critical user-visible behavior and rejection criteria. |
 
-JVM unit tests use JUnit 5; Android instrumentation uses JUnit 4. Room DAO/local-source tests use `BundledSQLiteDriver` and run without an emulator. Kover generates the coverage report. Meaningful coverage of every production branch associated with B-01 through B-15 remains mandatory; coverage percentage is not a substitute for behavior tests, and failures must be tied to use cases and observable states.
+JVM unit tests use JUnit 5; Android instrumentation uses JUnit 4. Room DAO/local-source tests use `BundledSQLiteDriver` and run without an emulator. Kover generates the coverage report. Meaningful coverage of every production branch associated with B-01 through B-17 remains mandatory; coverage percentage is not a substitute for behavior tests, and failures must be tied to use cases and observable states.
 
 ---
 

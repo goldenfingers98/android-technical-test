@@ -67,7 +67,7 @@ private fun ErrorContentPreview() {
     AlbumsTheme {
         ErrorContent(
             uiState = ErrorContentUiState(
-                message = "Unable to load albums",
+                message = "Unable to refresh catalog",
                 retryLabel = "Retry"
             ),
             onRetry = {}

@@ -46,6 +46,6 @@ fun EmptyContent(
 @Composable
 private fun EmptyContentPreview() {
     AlbumsTheme {
-        EmptyContent(message = "No albums available")
+        EmptyContent(message = "No tracks available")
     }
 }

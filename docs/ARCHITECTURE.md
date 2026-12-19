@@ -4,6 +4,9 @@
 
 This repository implements the Leboncoin Albums technical test as a native Android application using **Hexagonal Architecture** with feature-oriented modules. Dependencies flow strictly inward toward `domain`:
 
+Gradle module and package paths retain `albums` as the feature boundary; catalog records are named
+`Track` because each remote row represents a track, with `albumId` identifying its album grouping.
+
 ```text
 app -> presentation, application, infrastructure
 presentation:albums:presenter -> presentation:albums:ui, presentation:ui-kit, application:albums, domain
@@ -75,7 +78,8 @@ infrastructure:albums:album-remote-datasource -> infrastructure:albums:album-dat
 - **B-14**: Android library modules provide `consumer-rules.pro`.
 - **B-15**: `TrackRemoteMapper` validates IDs and required text fields from the response.
 - **B-16**: `TrackDao.replaceCatalogPreservingFavorites` reconciles the full catalog, deleting
-  absent rows and preserving favorites for retained IDs.
+  absent rows and preserving favorites for retained IDs. The remote catalog is authoritative: a
+  successful empty response clears the local cache, favorites included.
 - **B-17**: The catalog item is modeled as `Track(id, albumId, ...)`, with matching Track-named UI
   and presenter types.
 

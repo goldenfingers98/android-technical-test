@@ -277,10 +277,10 @@
     "semantic_hash": "d4b1d7077edbabed8565615b962aa0b5"
   },
   "domain/tracking/model/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/tracking/model/AnalyticsEvent.kt": {
-    "mtime": 1797614454.896,
-    "seen": 1797680485.4029386,
-    "ast_hash": "11153924935c9f4af66a0a80c6b77782",
-    "semantic_hash": "11153924935c9f4af66a0a80c6b77782"
+    "mtime": 1797684691.9721296,
+    "seen": 1797684859.1542938,
+    "ast_hash": "8cbdc8f452f8ed66b8a875212511b60b",
+    "semantic_hash": ""
   },
   "presentation/albums/ui/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/albums/component/FavoriteHeart.kt": {
     "mtime": 1797614462.483,
@@ -391,9 +391,9 @@
     "semantic_hash": "eb5a9ab38bc186bcd29ee5a8588dddda"
   },
   "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/ObserveTracksUseCase.kt": {
-    "mtime": 1797682976.060826,
-    "seen": 1797683167.3000035,
-    "ast_hash": "1734d832f10aa590143880eff737ff78",
+    "mtime": 1797684692.0021293,
+    "seen": 1797684859.1542115,
+    "ast_hash": "d9782b9f1b530735a027ab879840dae1",
     "semantic_hash": ""
   },
   "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/RefreshTracksUseCase.kt": {
@@ -408,12 +408,6 @@
     "ast_hash": "370a4fe6da8333322413583df9ec2019",
     "semantic_hash": "370a4fe6da8333322413583df9ec2019"
   },
-  "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/TracksFilter.kt": {
-    "mtime": 1797613205.0633445,
-    "seen": 1797680485.4021113,
-    "ast_hash": "00f0d7ac8164660278e3d306271a8d6a",
-    "semantic_hash": "00f0d7ac8164660278e3d306271a8d6a"
-  },
   "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/TracksUseCaseModule.kt": {
     "mtime": 1797614462.48,
     "seen": 1797680485.4021468,
@@ -421,9 +415,9 @@
     "semantic_hash": "db819f9fa60f387805b6fbb214cd2dd8"
   },
   "application/albums/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/TrackUseCasesTest.kt": {
-    "mtime": 1797682930.36796,
-    "seen": 1797683167.3000119,
-    "ast_hash": "85576a8e9819cdab74ee492b9348f813",
+    "mtime": 1797684736.3309495,
+    "seen": 1797684859.1542246,
+    "ast_hash": "3a65cc973bd0d94f760e3cc97d2630fd",
     "semantic_hash": ""
   },
   "domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/api/TrackServicePort.kt": {
@@ -571,16 +565,16 @@
     "semantic_hash": "671b851538a0cc354ff2f42362d065a9"
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksViewModel.kt": {
-    "mtime": 1797614462.509,
-    "seen": 1797680485.4043577,
-    "ast_hash": "2403b6edc5d74295d6bf532459539ff4",
-    "semantic_hash": "2403b6edc5d74295d6bf532459539ff4"
+    "mtime": 1797684736.2489498,
+    "seen": 1797684859.1544151,
+    "ast_hash": "d6cee783f2ad536a014c6172cf2a454d",
+    "semantic_hash": ""
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListPresenterMapper.kt": {
-    "mtime": 1797613205.0540016,
-    "seen": 1797680485.4043975,
-    "ast_hash": "ee4f0859d58bec42ff90b234177e4533",
-    "semantic_hash": "ee4f0859d58bec42ff90b234177e4533"
+    "mtime": 1797684736.2719498,
+    "seen": 1797684859.154424,
+    "ast_hash": "eebfc56f7a3f12757d8b9ce2046bf37f",
+    "semantic_hash": ""
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListScreen.kt": {
     "mtime": 1797613205.0541039,
@@ -589,21 +583,21 @@
     "semantic_hash": "8c9ac48baa38301b6eca6c30395a9b67"
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListViewModel.kt": {
-    "mtime": 1797614088.26,
-    "seen": 1797680485.4044828,
-    "ast_hash": "45bfc39183c54365932fd078d1f7846f",
-    "semantic_hash": "45bfc39183c54365932fd078d1f7846f"
+    "mtime": 1797684736.2149498,
+    "seen": 1797684859.1544318,
+    "ast_hash": "bd5910767a85a2a0219f5bbecd0aa860",
+    "semantic_hash": ""
   },
   "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/detail/TrackDetailViewModelTest.kt": {
-    "mtime": 1797682905.5300303,
-    "seen": 1797683167.3000953,
-    "ast_hash": "172f3e58d3563602744df707b693c212",
+    "mtime": 1797684843.8515122,
+    "seen": 1797684859.154435,
+    "ast_hash": "9219ba60e3a9e4c7e402f15ab27ad4a8",
     "semantic_hash": ""
   },
   "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListViewModelTest.kt": {
-    "mtime": 1797683045.7006123,
-    "seen": 1797683167.3000965,
-    "ast_hash": "936d815fe416cb690a1af2bb6afdbb07",
+    "mtime": 1797684843.8155122,
+    "seen": 1797684859.1544409,
+    "ast_hash": "4bebb412035e3341ebdeb9156016a593",
     "semantic_hash": ""
   },
   "presentation/albums/ui/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/albums/component/AlbumChip.kt": {
@@ -707,5 +701,29 @@
     "seen": 1797680485.402871,
     "ast_hash": "de89824b44784ca15957fee476d04e8e",
     "semantic_hash": "de89824b44784ca15957fee476d04e8e"
+  },
+  "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/ObserveFavoriteTracksUseCase.kt": {
+    "mtime": 1797684692.0391293,
+    "seen": 1797684859.1541994,
+    "ast_hash": "97268d3514c340af1723a0a07f367153",
+    "semantic_hash": ""
+  },
+  "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksViewModelTest.kt": {
+    "mtime": 1797684812.4046404,
+    "seen": 1797684859.1544375,
+    "ast_hash": "481db5ec20cebed51fdeff093a0e0411",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-19-separate-track-observation-use-cases.md": {
+    "mtime": 1797684574.5686252,
+    "seen": 1797684859.1545632,
+    "ast_hash": "400bdb597efe7bebea4627990d7dd40a",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-19-separate-track-observation-use-cases-design.md": {
+    "mtime": 1797684441.476185,
+    "seen": 1797684859.1545658,
+    "ast_hash": "c5e19a0f14fc2686627a735038988aea",
+    "semantic_hash": ""
   }
 }
