@@ -1524,7 +1524,9 @@ No production analytics SDK integration.
 R-13, R-15; B-08, B-09, B-13, B-14.
 
 **Risks / notes**
-Release smoke test is mandatory; a successful build alone does not satisfy B-13.
+Release gate evidence (2026-12-19): `:app:assembleRelease` succeeded, and the shrunk APK launched on
+Android Emulator (`sdk_gphone64_x86_64`, API 36), loaded the catalog, and retained a favorite after
+force-stop and relaunch.
 
 ---
 
@@ -1638,7 +1640,8 @@ grep -n "Future\|Phase\|Out of scope" ROADMAP.md
 R-04, R-09, R-11, R-17, R-18; B-01–B-15.
 
 **Risks / notes**
-Keep the ledger honest: B-13 is not Verified until a shrunk release manual smoke test passes.
+B-13 is Verified; see `docs/BUG_DIAGNOSIS_REPORT.md` for the release build and emulator smoke-test
+evidence.
 
 ---
 
