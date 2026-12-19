@@ -49,7 +49,7 @@ infrastructure:albums:album-remote-datasource -> infrastructure:albums:album-dat
 | **Images**               | Coil 3 + `coil-network-ktor3` with `ic_album_placeholder`                                                                                   | Custom `User-Agent` headers / Glide                                             | Shares the Ktor stack, respects default caching, and avoids server-side User-Agent blocking.                                                                               |
 | **Analytics / Tracking** | `:domain:tracking` (`TrackingPort`, `TrackingServicePort`) + `BuildConfig.DEBUG` switch in `TrackingModule`                                 | `SharedPreferences`-backed fake analytics / Context-retaining `AnalyticsHelper` | Zero Context/Activity retention; `DebugLoggingTrackingAdapter` in debug, `NoOpTrackingAdapter` in release.                                                                 |
 
-## 3. Bug & Trap Mapping (B-01 through B-15)
+## 3. Bug & Trap Mapping (B-01 through B-17)
 
 - **B-01**: Replaced Retrofit/custom interceptor with Ktor in `:infrastructure:http-client` and
   `TrackRemoteDataSourceImpl`.
@@ -62,12 +62,19 @@ infrastructure:albums:album-remote-datasource -> infrastructure:albums:album-dat
   detail.
 - **B-07**: Explicit `TrackListSyncState` (`Loading`, `Refreshing`, `Idle`, `Stale`, `Error`) and
   `TrackListEffect` (`FavoriteUpdateFailed`).
-- **B-08**: Ktor `Logging` and `DebugLoggingTrackingAdapter` are gated on `BuildConfig.DEBUG`.
-- **B-09**: `TrackingModule` uses `NoOpTrackingAdapter` in release with zero Context/SharedPreferences retention.
-- **B-10 / B-11**: Removed custom `User-Agent` headers and `"Track #"` labels; UI uses `"Album #<albumGroupingId>"` and `"Album ID: <id>"`.
-- **B-12 / B-13**: Release minification enabled in `:app`; `consumer-rules.pro` present in Android library modules.
-- **B-14 / B-15**: Ktor DTO validation (`TrackRemoteMapper`) and Room transactional reconciliation
-  (`TrackDao.replaceCatalogPreservingFavorites`).
+- **B-08**: Ktor `Logging` is gated on `BuildConfig.DEBUG`.
+- **B-09**: `TrackingModule` uses `NoOpTrackingAdapter` in release, with no Context or
+  `SharedPreferences` retention.
+- **B-10**: Public composables consume the caller's `modifier` once at the root.
+- **B-11**: Coil image requests use the Ktor fetcher without a custom `User-Agent`.
+- **B-12**: UI uses resource-backed `"Album #<albumGroupingId>"` and `"Album ID: <id>"` labels.
+- **B-13**: Release minification and resource shrinking are enabled in `:app`.
+- **B-14**: Android library modules provide `consumer-rules.pro`.
+- **B-15**: `TrackRemoteMapper` validates IDs and required text fields from the response.
+- **B-16**: `TrackDao.replaceCatalogPreservingFavorites` reconciles the full catalog, deleting
+  absent rows and preserving favorites for retained IDs.
+- **B-17**: The catalog item is modeled as `Track(id, albumId, ...)`, with matching Track-named UI
+  and presenter types.
 
 ## 4. SDK & Testing Strategy
 - `compileSdk = 37`, `targetSdk = 37`, `minSdk = 24`, JVM toolchain `17`.
