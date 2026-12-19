@@ -13,17 +13,19 @@ import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveFavorite
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListPresenterMapper
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListError
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEventHandler
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListSyncState
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListUiState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 
@@ -51,6 +53,9 @@ class FavoriteTracksViewModel(
     )
     val uiState: StateFlow<TrackListUiState> = _uiState.asStateFlow()
 
+    private val _effects = Channel<TrackListEffect>(Channel.BUFFERED)
+    val effects: Flow<TrackListEffect> = _effects.receiveAsFlow()
+
     override fun onTrackClick(trackId: Long) {
         navigator.navigateTo(TrackDetailDestination(trackId))
     }
@@ -64,7 +69,7 @@ class FavoriteTracksViewModel(
     override fun onToggleFavorite(trackId: Long, isFavorite: Boolean) {
         viewModelScope.launch {
             if (setTrackFavoriteUseCase(trackId, isFavorite).isFailure) {
-                _uiState.update { it.copy(syncState = TrackListSyncState.Error(TrackListError.FavoriteUpdateFailed)) }
+                _effects.send(TrackListEffect.FavoriteUpdateFailed)
             }
         }
     }

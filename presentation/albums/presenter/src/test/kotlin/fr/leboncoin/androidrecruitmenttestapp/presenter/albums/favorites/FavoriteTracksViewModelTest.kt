@@ -19,6 +19,8 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEve
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.service.TrackingServiceImpl
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListPresenterMapper
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListSyncState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +29,7 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -63,6 +66,30 @@ class FavoriteTracksViewModelTest {
         assertEquals(1, repository.observeFavoriteTracksCalls)
     }
 
+    @Test
+    fun `favorite update failure leaves sync state unchanged`() = runTest {
+        val repository = FakeTrackRepository().apply {
+            setFavoriteResult = Result.failure(IllegalStateException("Database unavailable"))
+        }
+        val service = TrackServiceImpl(repository)
+        val trackingService = TrackingServiceImpl(FakeTrackingPort())
+        val viewModel = FavoriteTracksViewModel(
+            observeFavoriteTracksUseCase = ObserveFavoriteTracksUseCase(service, trackingService),
+            setTrackFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
+            mapper = TrackListPresenterMapper(),
+            navigator = FakeNavigator()
+        )
+
+        viewModel.effects.test {
+            viewModel.onToggleFavorite(trackId = 42L, isFavorite = false)
+            advanceUntilIdle()
+
+            assertEquals(TrackListEffect.FavoriteUpdateFailed, awaitItem())
+            assertEquals(TrackListSyncState.Idle, viewModel.uiState.value.syncState)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
     class MainDispatcherRule(
         private val dispatcher: TestDispatcher = StandardTestDispatcher()
     ) : TestWatcher() {
@@ -85,6 +112,7 @@ class FavoriteTracksViewModelTest {
     private class FakeTrackRepository : TrackRepositoryPort {
         var observeTracksCalls = 0
         var observeFavoriteTracksCalls = 0
+        var setFavoriteResult: Result<Unit> = Result.success(Unit)
 
         override fun observeTracks(): Flow<PagingData<Track>> {
             observeTracksCalls++
@@ -101,7 +129,7 @@ class FavoriteTracksViewModelTest {
         override suspend fun refreshCatalog(): Result<Unit> = Result.success(Unit)
 
         override suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit> =
-            Result.success(Unit)
+            setFavoriteResult
     }
 
     private class FakeTrackingPort : TrackingPort {

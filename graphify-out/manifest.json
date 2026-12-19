@@ -355,9 +355,9 @@
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE.md": {
-    "mtime": 1797686370.291109,
-    "seen": 1797686985.8818834,
-    "ast_hash": "f24669bd8b498be26b4fecda85472efd",
+    "mtime": 1797719070.848,
+    "seen": 1797719385.421166,
+    "ast_hash": "67380aa49767fd3d9aad254d086e817d",
     "semantic_hash": ""
   },
   "docs/BUG_DIAGNOSIS_REPORT.md": {
@@ -559,15 +559,15 @@
     "semantic_hash": ""
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksScreen.kt": {
-    "mtime": 1797613205.054642,
-    "seen": 1797680485.4043167,
-    "ast_hash": "671b851538a0cc354ff2f42362d065a9",
-    "semantic_hash": "671b851538a0cc354ff2f42362d065a9"
+    "mtime": 1797719381.0177886,
+    "seen": 1797719385.4211128,
+    "ast_hash": "168322c3262264695df7619ebc9df301",
+    "semantic_hash": ""
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksViewModel.kt": {
-    "mtime": 1797686028.269,
-    "seen": 1797686030.9275422,
-    "ast_hash": "087795157c02e3fe7253942901d06689",
+    "mtime": 1797719354.3545392,
+    "seen": 1797719385.421115,
+    "ast_hash": "418647b3a0e0ca92cf47fcaf0511d04f",
     "semantic_hash": ""
   },
   "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListPresenterMapper.kt": {
@@ -709,9 +709,9 @@
     "semantic_hash": ""
   },
   "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksViewModelTest.kt": {
-    "mtime": 1797706451.042,
-    "seen": 1797707092.325802,
-    "ast_hash": "aa5ca7caf71721581975b5109d30f51c",
+    "mtime": 1797719348.5154846,
+    "seen": 1797719385.4211223,
+    "ast_hash": "1270868a047d96e48e9df1bfd217e944",
     "semantic_hash": ""
   }
 }
