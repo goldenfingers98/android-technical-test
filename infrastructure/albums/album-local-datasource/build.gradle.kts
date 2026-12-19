@@ -21,6 +21,10 @@ android {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+}
+
 room { schemaDirectory("$projectDir/schemas") }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
@@ -39,10 +43,12 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
     testImplementation(libs.room.testing)
-    testImplementation("androidx.sqlite:sqlite-bundled-jvm:2.7.1")
+    testImplementation(libs.androidx.sqlite.bundled.jvm)
     testImplementation(libs.androidx.paging.testing)
     testImplementation(kotlin("test"))
-    testImplementation(libs.junit4)
+    testImplementation(libs.junit.jupiter.api)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
 }

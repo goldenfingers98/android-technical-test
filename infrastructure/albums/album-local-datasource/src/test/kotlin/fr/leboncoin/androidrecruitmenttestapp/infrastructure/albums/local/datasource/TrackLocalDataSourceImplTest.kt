@@ -14,9 +14,9 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.AlbumsDatabase
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.mapper.TrackLocalMapper
 import kotlinx.coroutines.test.runTest
-import org.junit.After
-import org.junit.Before
-import org.junit.Test
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -29,14 +29,14 @@ class TrackLocalDataSourceImplTest {
     private lateinit var database: AlbumsDatabase
     private lateinit var dataSource: TrackLocalDataSourceImpl
 
-    @Before
+    @BeforeEach
     fun setUp() {
         dbFile = File.createTempFile("albums-test-", ".db")
         database = openDatabase(dbFile)
         dataSource = createDataSource(database)
     }
 
-    @After
+    @AfterEach
     fun tearDown() {
         database.close()
         dbFile.delete()
@@ -89,6 +89,23 @@ class TrackLocalDataSourceImplTest {
             cancelAndIgnoreRemainingEvents()
         }
     }
+
+    @Test
+    fun `replaceCatalogPreservingFavorites with empty catalog deletes all rows including favorites`() =
+        runTest {
+            dataSource.replaceCatalogPreservingFavorites(
+                listOf(
+                    album(id = 1L, groupingId = 1L, title = "Favorite"),
+                    album(id = 2L, groupingId = 1L, title = "Not Favorite")
+                )
+            )
+            dataSource.setFavorite(id = 1L, isFavorite = true)
+
+            dataSource.replaceCatalogPreservingFavorites(emptyList())
+
+            val snapshot = dataSource.observePagedAlbums(favoritesOnly = false).asSnapshot()
+            assertTrue(snapshot.isEmpty())
+        }
 
     @Test
     fun `favorites and refresh metadata survive database reopen`() = runTest {

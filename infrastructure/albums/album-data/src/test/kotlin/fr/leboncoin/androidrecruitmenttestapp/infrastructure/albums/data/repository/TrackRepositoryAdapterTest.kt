@@ -44,6 +44,24 @@ class TrackRepositoryAdapterTest {
     }
 
     @Test
+    fun `refreshCatalog with empty successful response clears local cache`() = runTest {
+        val local = FakeTrackLocalDataSource(
+            initial = listOf(
+                track(1L, 1L, "Favorite", isFavorite = true),
+                track(2L, 1L, "Not Favorite")
+            )
+        )
+        val remote = FakeTrackRemoteDataSource { emptyList() }
+        val repository = TrackRepositoryAdapter(local, remote)
+
+        val result = repository.refreshCatalog()
+
+        assertTrue(result.isSuccess)
+        val snapshot = repository.observeTracks().asSnapshot()
+        assertTrue(snapshot.isEmpty())
+    }
+
+    @Test
     fun `refreshCatalog failure with stale cache preserves cached rows`() = runTest {
         val local = FakeTrackLocalDataSource(
             initial = listOf(track(1L, 1L, "Cached", isFavorite = true))
