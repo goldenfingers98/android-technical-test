@@ -13,6 +13,7 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasou
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.remote.TrackRemoteDataSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import org.koin.core.annotation.Single
@@ -35,10 +36,11 @@ class TrackRepositoryAdapter(
                 if (track != null) {
                     ResourceState.Success(track)
                 } else {
-                    ResourceState.Error(NoSuchElementException("Track $trackId not found"))
+                    ResourceState.NotFound
                 }
             }
             .onStart { emit(ResourceState.Loading) }
+            .catch { emit(ResourceState.Error(it)) }
     }
 
     override suspend fun refreshCatalog(): Result<Unit> = runCatching {

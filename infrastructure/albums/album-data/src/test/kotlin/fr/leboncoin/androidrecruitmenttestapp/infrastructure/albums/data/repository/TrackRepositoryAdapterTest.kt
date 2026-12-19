@@ -113,7 +113,7 @@ class TrackRepositoryAdapterTest {
     }
 
     @Test
-    fun `observeTrack emits Loading then Success or Error`() = runTest {
+    fun `observeTrack emits Loading then Success`() = runTest {
         val local = FakeTrackLocalDataSource(initial = listOf(track(5L, 1L, "Five")))
         val remote = FakeTrackRemoteDataSource { emptyList() }
         val repository = TrackRepositoryAdapter(local, remote)
@@ -124,10 +124,34 @@ class TrackRepositoryAdapterTest {
             assertTrue(state is ResourceState.Success && state.data.title == "Five")
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `observeTrack emits NotFound when local row is missing`() = runTest {
+        val repository = TrackRepositoryAdapter(
+            FakeTrackLocalDataSource(),
+            FakeTrackRemoteDataSource { emptyList() }
+        )
 
         repository.observeTrack(99L).test {
             assertEquals(ResourceState.Loading, awaitItem())
-            assertTrue(awaitItem() is ResourceState.Error)
+            assertEquals(ResourceState.NotFound, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `observeTrack emits Error when local data source flow fails`() = runTest {
+        val failure = IOException("Database unavailable")
+        val repository = TrackRepositoryAdapter(
+            FakeTrackLocalDataSource(observeTrackFailure = failure),
+            FakeTrackRemoteDataSource { emptyList() }
+        )
+
+        repository.observeTrack(5L).test {
+            assertEquals(ResourceState.Loading, awaitItem())
+            val state = awaitItem()
+            assertTrue(state is ResourceState.Error && state.error === failure)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -152,7 +176,8 @@ class TrackRepositoryAdapterTest {
     }
 
     private class FakeTrackLocalDataSource(
-        initial: List<Track> = emptyList()
+        initial: List<Track> = emptyList(),
+        private val observeTrackFailure: Throwable? = null
     ) : TrackLocalDataSource {
         private val albumsFlow = MutableStateFlow(initial)
         private var lastRefreshMs: Long? = null
@@ -166,6 +191,9 @@ class TrackRepositoryAdapterTest {
             }
 
         override fun observeAlbum(id: Long): Flow<Track?> {
+            observeTrackFailure?.let { failure ->
+                return flow { throw failure }
+            }
             return albumsFlow.map { list -> list.find { it.id == id } }
         }
 
