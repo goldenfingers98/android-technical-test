@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
 import androidx.paging.map
+import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveFavoriteTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
@@ -44,7 +45,8 @@ private const val STOP_TIMEOUT_MS = 5_000L
 @KoinViewModel
 class TrackListViewModel(
     @InjectedParam initialFilter: AlbumFilter = AlbumFilter.All,
-    observeAlbumsUseCase: ObserveTracksUseCase,
+    observeTracksUseCase: ObserveTracksUseCase,
+    observeFavoriteTracksUseCase: ObserveFavoriteTracksUseCase,
     private val refreshAlbumsUseCase: RefreshTracksUseCase,
     private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackListPresenterMapper,
@@ -61,7 +63,12 @@ class TrackListViewModel(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val pagingFlow = selectedFilter
-        .flatMapLatest { filter -> observeAlbumsUseCase(mapper.toAlbumsFilter(filter)) }
+        .flatMapLatest { filter ->
+            when (filter) {
+                AlbumFilter.All -> observeTracksUseCase()
+                AlbumFilter.Favorites -> observeFavoriteTracksUseCase()
+            }
+        }
         .map { pagingData -> pagingData.map(mapper::toUi) }
         .cachedIn(viewModelScope)
 

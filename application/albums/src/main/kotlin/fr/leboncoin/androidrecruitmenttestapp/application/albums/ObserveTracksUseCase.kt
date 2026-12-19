@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Factory
 
 /**
- * Observes the paged album-item catalog and records that the catalog was viewed.
+ * Observes the complete paged track catalog and records that it was viewed.
  */
 @Factory
 class ObserveTracksUseCase(
@@ -22,14 +22,10 @@ class ObserveTracksUseCase(
     private val trackingService: TrackingServicePort
 ) {
     /**
-     * Returns catalog pages for the selected filter and emits a catalog-viewed analytics event.
-     * @param filter Selects all album items or favorites only.
+     * Returns pages for all tracks and emits a catalog-viewed analytics event.
      */
-    operator fun invoke(filter: TracksFilter = TracksFilter.All): Flow<PagingData<Track>> {
+    operator fun invoke(): Flow<PagingData<Track>> {
         trackingService.track(AnalyticsEvent.CatalogViewed)
-        return when (filter) {
-            TracksFilter.All -> service.observeTracks()
-            TracksFilter.Favorites -> service.observeFavoriteTracks()
-        }
+        return service.observeTracks()
     }
 }

@@ -10,6 +10,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.navigation3.runtime.NavKey
 import androidx.paging.PagingData
 import app.cash.turbine.test
+import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveFavoriteTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
@@ -191,7 +192,8 @@ class TrackListViewModelTest {
         val trackingService = TrackingServiceImpl(tracking)
         return TrackListViewModel(
             initialFilter = initialFilter,
-            observeAlbumsUseCase = ObserveTracksUseCase(service, trackingService),
+            observeTracksUseCase = ObserveTracksUseCase(service, trackingService),
+            observeFavoriteTracksUseCase = ObserveFavoriteTracksUseCase(service, trackingService),
             refreshAlbumsUseCase = RefreshTracksUseCase(service, trackingService),
             setAlbumFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
             mapper = TrackListPresenterMapper(),
@@ -251,9 +253,9 @@ class TrackListViewModelTest {
             return onRefresh?.invoke() ?: refreshResult
         }
 
-        override suspend fun setFavorite(albumId: Long, isFavorite: Boolean): Result<Unit> {
+        override suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit> {
             tracks.value = tracks.value.map {
-                if (it.id == albumId) it.copy(isFavorite = isFavorite) else it
+                if (it.id == trackId) it.copy(isFavorite = isFavorite) else it
             }
             return Result.success(Unit)
         }

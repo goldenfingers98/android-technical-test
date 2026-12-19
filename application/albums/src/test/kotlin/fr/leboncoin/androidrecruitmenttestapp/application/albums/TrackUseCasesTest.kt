@@ -28,33 +28,42 @@ import kotlin.test.assertTrue
 class TrackUseCasesTest {
 
     @Test
-    fun `ObserveTracksUseCase delegates to service and tracks CatalogViewed`() = runTest {
+    fun `ObserveTracksUseCase delegates to all tracks and tracks CatalogViewed`() = runTest {
         val repository = FakeTrackRepository()
         val trackingPort = FakeTrackingPort()
         val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(trackingPort)
         val useCase = ObserveTracksUseCase(service, trackingService)
 
-        useCase(TracksFilter.All).test {
+        useCase().test {
             awaitItem()
             awaitComplete()
         }
         assertEquals(1, repository.observeTracksCalls)
         assertEquals(0, repository.observeFavoriteTracksCalls)
 
-        useCase(TracksFilter.Favorites).test {
+        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.CatalogViewed), trackingPort.events)
+    }
+
+    @Test
+    fun `ObserveFavoriteTracksUseCase delegates to favorites and tracks FavoriteCatalogViewed`() =
+        runTest {
+            val repository = FakeTrackRepository()
+            val trackingPort = FakeTrackingPort()
+            val service = TrackServiceImpl(repository)
+            val trackingService = TrackingServiceImpl(trackingPort)
+            val useCase = ObserveFavoriteTracksUseCase(service, trackingService)
+
+            useCase().test {
             awaitItem()
             awaitComplete()
         }
-        assertEquals(1, repository.observeTracksCalls)
+            assertEquals(0, repository.observeTracksCalls)
         assertEquals(1, repository.observeFavoriteTracksCalls)
-        assertEquals(
-            listOf<AnalyticsEvent>(
-                AnalyticsEvent.CatalogViewed,
-                AnalyticsEvent.CatalogViewed
-            ),
-            trackingPort.events
-        )
+            assertEquals(
+                listOf<AnalyticsEvent>(AnalyticsEvent.FavoriteCatalogViewed),
+                trackingPort.events
+            )
     }
 
     @Test
@@ -172,9 +181,9 @@ class TrackUseCasesTest {
 
         override suspend fun refreshCatalog(): Result<Unit> = refreshResult
 
-        override suspend fun setFavorite(albumId: Long, isFavorite: Boolean): Result<Unit> {
+        override suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit> {
             albums.value = albums.value.map {
-                if (it.id == albumId) it.copy(isFavorite = isFavorite) else it
+                if (it.id == trackId) it.copy(isFavorite = isFavorite) else it
             }
             return Result.success(Unit)
         }

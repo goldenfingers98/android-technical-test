@@ -5,14 +5,12 @@
  */
 package fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list
 
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TracksFilter
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListItemUi
 import org.koin.core.annotation.Factory
 
 /**
- * Maps domain album items and UI filters into presentation models.
+ * Maps domain tracks into list-row presentation models.
  */
 @Factory
 class TrackListPresenterMapper {
@@ -28,13 +26,4 @@ class TrackListPresenterMapper {
         thumbnailUrl = track.thumbnailUrl,
         isFavorite = track.isFavorite
     )
-
-    /**
-     * Converts the list-screen filter into its application-layer equivalent.
-     * @param filter Filter selected in the UI.
-     */
-    fun toAlbumsFilter(filter: AlbumFilter): TracksFilter = when (filter) {
-        AlbumFilter.All -> TracksFilter.All
-        AlbumFilter.Favorites -> TracksFilter.Favorites
-    }
 }

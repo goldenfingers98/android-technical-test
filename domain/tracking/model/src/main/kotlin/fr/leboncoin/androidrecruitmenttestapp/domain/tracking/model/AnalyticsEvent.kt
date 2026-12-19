@@ -15,6 +15,11 @@ sealed interface AnalyticsEvent {
     data object CatalogViewed : AnalyticsEvent
 
     /**
+     * Records that the favorites catalog was opened for observation.
+     */
+    data object FavoriteCatalogViewed : AnalyticsEvent
+
+    /**
      * Records a successful catalog refresh.
      */
     data object CatalogRefreshed : AnalyticsEvent

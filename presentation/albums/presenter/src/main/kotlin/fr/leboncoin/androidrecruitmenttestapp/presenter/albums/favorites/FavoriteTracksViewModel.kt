@@ -9,9 +9,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
 import androidx.paging.map
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveTracksUseCase
+import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveFavoriteTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
-import fr.leboncoin.androidrecruitmenttestapp.application.albums.TracksFilter
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListPresenterMapper
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
@@ -33,13 +32,13 @@ import org.koin.core.annotation.KoinViewModel
  */
 @KoinViewModel
 class FavoriteTracksViewModel(
-    observeAlbumsUseCase: ObserveTracksUseCase,
+    observeFavoriteTracksUseCase: ObserveFavoriteTracksUseCase,
     private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackListPresenterMapper,
     private val navigator: Navigator
 ) : ViewModel(), TrackListEventHandler {
 
-    private val pagingFlow = observeAlbumsUseCase(TracksFilter.Favorites)
+    private val pagingFlow = observeFavoriteTracksUseCase()
         .map { pagingData -> pagingData.map(mapper::toUi) }
         .cachedIn(viewModelScope)
 
