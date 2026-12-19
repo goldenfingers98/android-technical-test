@@ -21,8 +21,6 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailScreen
-import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites.FavoriteTracksDestination
-import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.favorites.FavoriteTracksScreen
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListScreen
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
@@ -69,18 +67,6 @@ fun NavigationHost(
                 )
             ) { key ->
                 TrackListScreen(viewModel = koinViewModel { parametersOf(key.initialFilter) })
-            }
-
-            entry<FavoriteTracksDestination>(
-                metadata = ListDetailSceneStrategy.listPane(
-                    detailPlaceholder = {
-                        EmptyContent(
-                            message = stringResource(AlbumsUiR.string.tracks_detail_placeholder)
-                        )
-                    }
-                )
-            ) {
-                FavoriteTracksScreen()
             }
 
             entry<TrackDetailDestination>(
