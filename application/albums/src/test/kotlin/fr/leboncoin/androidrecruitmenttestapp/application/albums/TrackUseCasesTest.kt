@@ -85,6 +85,17 @@ class TrackUseCasesTest {
     }
 
     @Test
+    fun `RefreshTracksUseCase returns success when tracking port throws`() = runTest {
+        val repository = FakeTrackRepository()
+        val useCase = RefreshTracksUseCase(
+            TrackServiceImpl(repository),
+            TrackingServiceImpl(ThrowingTrackingPort())
+        )
+
+        assertTrue(useCase().isSuccess)
+    }
+
+    @Test
     fun `ObserveTrackUseCase returns Error for non-positive id without calling repository`() = runTest {
         val repository = FakeTrackRepository()
         val service = TrackServiceImpl(repository)
@@ -151,6 +162,27 @@ class TrackUseCasesTest {
         assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.FavoriteToggled(7L, true)), trackingPort.events)
     }
 
+    @Test
+    fun `SetTrackFavoriteUseCase returns success when tracking port throws`() = runTest {
+        val track = Track(
+            id = 7L,
+            albumId = 1L,
+            title = "Seven",
+            imageUrl = "https://example.com/7.png",
+            thumbnailUrl = "https://example.com/thumb/7.png"
+        )
+        val repository = FakeTrackRepository(initial = listOf(track))
+        val useCase = SetTrackFavoriteUseCase(
+            TrackServiceImpl(repository),
+            TrackingServiceImpl(ThrowingTrackingPort())
+        )
+
+        val result = useCase(7L, true)
+
+        assertTrue(result.isSuccess)
+        assertEquals(true, repository.tracks.value.single().isFavorite)
+    }
+
     private class FakeTrackRepository(
         initial: List<Track> = emptyList()
     ) : TrackRepositoryPort {
@@ -193,6 +225,12 @@ class TrackUseCasesTest {
         val events = mutableListOf<AnalyticsEvent>()
         override fun track(event: AnalyticsEvent) {
             events.add(event)
+        }
+    }
+
+    private class ThrowingTrackingPort : TrackingPort {
+        override fun track(event: AnalyticsEvent) {
+            throw IllegalStateException("Analytics unavailable")
         }
     }
 }

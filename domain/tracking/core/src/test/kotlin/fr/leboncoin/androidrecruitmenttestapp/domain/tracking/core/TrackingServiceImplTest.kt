@@ -28,6 +28,19 @@ class TrackingServiceImplTest {
         assertEquals(events, trackingPort.events)
     }
 
+    @Test
+    fun `track ignores non-fatal tracking port failures`() {
+        val service = TrackingServiceImpl(ThrowingTrackingPort())
+
+        service.track(AnalyticsEvent.CatalogViewed)
+    }
+
+    private class ThrowingTrackingPort : TrackingPort {
+        override fun track(event: AnalyticsEvent) {
+            throw IllegalStateException("Analytics unavailable")
+        }
+    }
+
     private class CapturingTrackingPort : TrackingPort {
         val events = mutableListOf<AnalyticsEvent>()
 

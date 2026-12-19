@@ -17,7 +17,15 @@ import org.koin.core.annotation.Single
 class TrackingServiceImpl(
     private val trackingPort: TrackingPort
 ) : TrackingServicePort {
+    /**
+     * Ignores analytics failures so they cannot affect user flows.
+     */
     override fun track(event: AnalyticsEvent) {
-        trackingPort.track(event)
+        try {
+            trackingPort.track(event)
+        } catch (_: Exception) {
+            // Analytics is best-effort and must not interrupt the business operation.
+            // we need to inject a logger and log the error
+        }
     }
 }

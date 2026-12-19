@@ -1,1 +1,17 @@
-{"ambiguous_scale": "", "code_only": true, "epoch": "v0.9.108-s45-gbf3ae162f32c", "excludes": [], "follow_symlinks": false, "full_clean": false, "gitignore": true, "graph_mtime_ns": 1797686985780805855, "graph_size": 1577934, "html_present": true, "no_cluster": false, "rcfile": "", "scan_digest": "fffda94ece7beca2c1749485d7778206", "scan_root": "/home/kaltoros/Desktop/Wevioo technical assesment/migrated", "viz_node_limit": ""}
+{
+  "ambiguous_scale": "",
+  "code_only": true,
+  "epoch": "v0.9.108-s45-gbf3ae162f32c",
+  "excludes": [],
+  "follow_symlinks": false,
+  "full_clean": false,
+  "gitignore": true,
+  "graph_mtime_ns": 1797707092244655273,
+  "graph_size": 1596932,
+  "html_present": true,
+  "no_cluster": false,
+  "rcfile": "",
+  "scan_digest": "fffda94ece7beca2c1749485d7778206",
+  "scan_root": "/home/kaltoros/Desktop/Wevioo technical assesment/migrated",
+  "viz_node_limit": ""
+}
