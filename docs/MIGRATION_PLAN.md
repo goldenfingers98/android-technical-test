@@ -967,7 +967,8 @@ C-05.
 1. Create `albums` and `catalog_metadata` tables per Section 2.6.
 2. Implement:
    ```kotlin
-   fun observePagedAlbums(): Flow<PagingData<Album>>
+   fun observePagedTracks(): Flow<PagingData<Track>>
+   fun observePagedFavoriteTracks(): Flow<PagingData<Track>>
    fun observeAlbum(id: Long): Flow<Album?>
    suspend fun setFavorite(id: Long, isFavorite: Boolean)
    suspend fun replaceCatalogPreservingFavorites(items: List<Album>)

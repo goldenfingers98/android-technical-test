@@ -27,8 +27,11 @@ class TrackRepositoryAdapter(
     private val remoteDataSource: TrackRemoteDataSource
 ) : TrackRepositoryPort {
 
-    override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> =
-        localDataSource.observePagedAlbums(favoritesOnly)
+    override fun observeTracks(): Flow<PagingData<Track>> =
+        localDataSource.observePagedTracks()
+
+    override fun observeFavoriteTracks(): Flow<PagingData<Track>> =
+        localDataSource.observePagedFavoriteTracks()
 
     override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {
         return localDataSource.observeAlbum(trackId)

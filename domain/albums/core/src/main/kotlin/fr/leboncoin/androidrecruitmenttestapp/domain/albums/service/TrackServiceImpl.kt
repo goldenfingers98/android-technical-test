@@ -22,8 +22,11 @@ class TrackServiceImpl(
     private val repository: TrackRepositoryPort
 ) : TrackServicePort {
 
-    override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> =
-        repository.observeTracks(favoritesOnly)
+    override fun observeTracks(): Flow<PagingData<Track>> =
+        repository.observeTracks()
+
+    override fun observeFavoriteTracks(): Flow<PagingData<Track>> =
+        repository.observeFavoriteTracks()
 
     override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {
         if (trackId <= 0L) {

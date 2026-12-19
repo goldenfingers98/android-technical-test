@@ -6,12 +6,12 @@
   "follow_symlinks": false,
   "full_clean": false,
   "gitignore": true,
-  "graph_mtime_ns": 1797680746597205216,
-  "graph_size": 1508441,
+  "graph_mtime_ns": 1797683317032689034,
+  "graph_size": 1491804,
   "html_present": true,
   "no_cluster": false,
   "rcfile": "",
-  "scan_digest": "ece6d42635b5eba418765f90675a176c",
+  "scan_digest": "bca34a94a712fc0124a9a1d2389932bf",
   "scan_root": "/home/kaltoros/Desktop/Wevioo technical assesment/migrated",
   "viz_node_limit": ""
 }

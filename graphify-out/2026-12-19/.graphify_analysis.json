@@ -82,10 +82,6 @@
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_faketrackingport_track"
     ],
     "1": [
-      "assertfalse",
-      "assertnotequals",
-      "assertnotnull",
-      "asserttrue",
       "cancellationexception",
       "catch",
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_resourcestatetest",
@@ -94,11 +90,7 @@
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_resourcestatetest_resourcestatetest_track_lookup_can_represent_loading_success_error_and_not_found",
       "domain_albums_model_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_track",
       "domain_albums_model_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_track_track",
-      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest",
-      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_kt_test",
-      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest",
-      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest_track_defaults_to_not_favorite_and_can_represent_favorite",
-      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest_track_identity_uses_id_rather_than_albumid",
+      "flow",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_local_tracklocaldatasource",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_local_tracklocaldatasource_kt_flow",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_local_tracklocaldatasource_kt_pagingdata",
@@ -120,14 +112,11 @@
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_flow",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_pagingdata",
-      "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_result",
-      "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_single",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter_observetrack",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter_observetracks",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter_refreshcatalog",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter_setfavorite",
-      "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketracklocaldatasource",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketracklocaldatasource_fetchalbums",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketracklocaldatasource_lastsuccessfulrefreshepochms",
@@ -139,8 +128,6 @@
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketrackremotedatasource",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketrackremotedatasource_fetchalbums",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketrackremotedatasource_fetchcatalog",
-      "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_kt_flow",
-      "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_kt_pagingdata",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_kt_test",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_observetrack_emits_error_when_local_data_source_flow_fails",
@@ -151,12 +138,76 @@
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_refreshcatalog_mapping_failure_does_not_corrupt_existing_cache",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_refreshcatalog_populates_local_cache_and_records_refresh_timestamp",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_refreshcatalog_preserves_retained_favorites_and_deletes_absent_rows_even_if_favorite",
+      "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_refreshcatalog_with_empty_successful_response_clears_local_cache",
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_trackrepositoryadaptertest_track",
-      "ioexception",
       "onstart",
-      "take"
+      "pagingdata",
+      "result",
+      "single"
     ],
     "2": [
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_composable",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_modifier",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_optin",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_navigationhost",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_configuration",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_module",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_single",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_navigationmodule",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_navigationmodule_providenavigator",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_navkey",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_single",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_snapshotstatelist",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_stable",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl_goback",
+      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl_navigateto",
+      "collectasstate",
+      "derivedstateof",
+      "entryprovider",
+      "experimentalmaterial3adaptiveapi",
+      "fadein",
+      "fadeout",
+      "getvalue",
+      "koininject",
+      "koinviewmodel",
+      "listdetailscenestrategy",
+      "mutablestatelistof",
+      "navdisplay",
+      "navkey",
+      "parametersof",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_composable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_modifier",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_navkey",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_serializable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_trackdetaildestination",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_trackdetailscreen",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_favoritetracksdestination",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_favoritetracksscreen",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_composable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_modifier",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_navkey",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_serializable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksviewmodel_favoritetracksviewmodel_ontrackclick",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodel_tracklistviewmodel_ontrackclick",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_navkey",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_snapshotstatelist",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_stable",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator_goback",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator_navigateto",
+      "rememberlistdetailscenestrategy",
+      "remembersaveablestateholdernaventrydecorator",
+      "rememberviewmodelstorenaventrydecorator",
+      "togetherwith"
+    ],
+    "3": [
       "assertfailswith",
       "body",
       "contentnegotiation",
@@ -212,7 +263,7 @@
       "respond",
       "serverresponseexception"
     ],
-    "3": [
+    "4": [
       "aspectratio",
       "card",
       "fillmaxheight",
@@ -241,7 +292,7 @@
       "spacer",
       "textoverflow"
     ],
-    "4": [
+    "5": [
       "collectaslazypagingitems",
       "ghost",
       "itemcontenttype",
@@ -250,7 +301,6 @@
       "lazyliststate",
       "lazypagingitems",
       "loadstate",
-      "pagingdata",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_albumfilterchips",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_appendloadingitem",
@@ -268,7 +318,32 @@
       "segmentedbuttondefaults",
       "singlechoicesegmentedbuttonrow"
     ],
-    "5": [
+    "6": [
+      "aftereach",
+      "assertnull",
+      "assnapshot",
+      "beforeeach",
+      "bundledsqlitedriver",
+      "file",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_kt_test",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_album",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_createdatasource",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_favorites_and_refresh_metadata_survive_database_reopen",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_observealbum_emits_matching_album_and_null_for_missing_id",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_observepagedalbums_returns_deterministic_groupingid_then_id_ordering",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l148",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l148_getapplicationcontext",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l148_getdatabasepath",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_replacecatalogpreservingfavorites_preserves_retained_favorites_and_deletes_absent_rows",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_replacecatalogpreservingfavorites_with_empty_catalog_deletes_all_rows_including_favorites",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_setup",
+      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_teardown",
+      "room"
+    ],
+    "7": [
       "channel",
       "combine",
       "flatmaplatest",
@@ -293,31 +368,7 @@
       "sharingstarted",
       "statein"
     ],
-    "6": [
-      "assertnull",
-      "assnapshot",
-      "bundledsqlitedriver",
-      "file",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_kt_after",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_kt_before",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_kt_test",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_album",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_createdatasource",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_favorites_and_refresh_metadata_survive_database_reopen",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_observealbum_emits_matching_album_and_null_for_missing_id",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_observepagedalbums_returns_deterministic_groupingid_then_id_ordering",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l132",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l132_getapplicationcontext",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_opendatabase_object_contextwrapper_l132_getdatabasepath",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_replacecatalogpreservingfavorites_preserves_retained_favorites_and_deletes_absent_rows",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_setup",
-      "infrastructure_albums_album_local_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpltest_tracklocaldatasourceimpltest_teardown",
-      "room"
-    ],
-    "7": [
+    "8": [
       "asstateflow",
       "injectedparam",
       "launchin",
@@ -341,7 +392,7 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailuistate_trackdetailuistate",
       "update"
     ],
-    "8": [
+    "9": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository",
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_refreshcatalog",
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_setfavorite",
@@ -365,88 +416,11 @@
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_tracklistviewmodeltest_refresh_success_emits_idle_and_refresh_failure_emits_stale",
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_tracklistviewmodeltest_two_rapid_refresh_calls_cancel_the_first_and_only_latest_determines_final_state"
     ],
-    "9": [
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_observetrack",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_observetracks",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_refreshcatalog",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_setfavorite",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_faketrackingport",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_after",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_before",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_flow",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_optin",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_pagingdata",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_result",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_test",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_createviewmodel",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_missing_trackid_emits_notfound",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_ontogglefavorite_updates_state_and_emits_analytics_or_sets_actionerror_on_failure",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_setup",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_teardown",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_valid_trackid_emits_content_without_calling_refreshcatalog"
-    ],
     "10": [
-      "advanceuntilidle",
-      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest",
-      "assertequals",
       "assertis",
       "assertsame",
-      "completabledeferred",
-      "dispatchers",
-      "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest",
-      "flowof",
-      "map",
-      "mutablestateflow",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_experimentalcoroutinesapi",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest",
-      "resetmain",
-      "runtest",
-      "setmain",
-      "standardtestdispatcher"
-    ],
-    "11": [
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_composable",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_modifier",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_kt_optin",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationhost_navigationhost",
-      "entryprovider",
-      "experimentalmaterial3adaptiveapi",
-      "fadein",
-      "fadeout",
-      "koininject",
-      "listdetailscenestrategy",
-      "navdisplay",
-      "navkey",
-      "rememberlistdetailscenestrategy",
-      "remembersaveablestateholdernaventrydecorator",
-      "rememberviewmodelstorenaventrydecorator",
-      "togetherwith"
-    ],
-    "12": [
-      "crossfade",
-      "imagerequest",
-      "painterresource",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_kt_factory",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_trackdetailpresentermapper",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_trackdetailpresentermapper_toui",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui_kt_immutable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui_trackdetailui",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_composable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_modifier",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_preview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_trackdetailheader",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_trackdetailheaderpreview",
-      "roundedcornershape"
-    ],
-    "13": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl",
+      "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest",
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_faketrackrepository",
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_faketrackrepository_observetrack",
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_faketrackrepository_observetracks",
@@ -464,7 +438,48 @@
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_trackserviceimpltest_setfavorite_forwards_id_and_state_and_returns_repository_result",
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_trackserviceimpltest_setfavorite_rejects_non_positive_ids_without_calling_repository"
     ],
-    "14": [
+    "11": [
+      "advanceuntilidle",
+      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest",
+      "assertequals",
+      "assertnotnull",
+      "asserttrue",
+      "completabledeferred",
+      "dispatchers",
+      "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest",
+      "ioexception",
+      "map",
+      "mutablestateflow",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest",
+      "resetmain",
+      "resourcestate",
+      "runtest",
+      "setmain",
+      "standardtestdispatcher",
+      "take"
+    ],
+    "12": [
+      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_faketrackrepository_observetrack",
+      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_faketrackrepository_observetracks",
+      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_kt_flow",
+      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_kt_pagingdata",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_error",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_loading",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_notfound",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_resourcestate",
+      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_success",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_observetrack",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_observetracks",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_flow",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_pagingdata",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_observetrack",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_observetracks",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_flow",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_pagingdata"
+    ],
+    "13": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_trackdao",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_trackdao_kt_dao",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_trackdao_kt_flow",
@@ -483,7 +498,62 @@
       "pagingsource",
       "transaction"
     ],
+    "14": [
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_refreshcatalog",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_fakealbumrepository_setfavorite",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_faketrackingport",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_after",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_before",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_experimentalcoroutinesapi",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_optin",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_result",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_test",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_createviewmodel",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_missing_trackid_emits_notfound",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_ontogglefavorite_updates_state_and_emits_analytics_or_sets_actionerror_on_failure",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_setup",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_teardown",
+      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_trackdetailviewmodeltest_valid_trackid_emits_content_without_calling_refreshcatalog"
+    ],
     "15": [
+      "arrangement",
+      "column",
+      "dp",
+      "materialtheme",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_composable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_modifier",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_preview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_trackdetaileventhandler",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontent",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview_object_trackdetaileventhandler_l86",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview_object_trackdetaileventhandler_l86_ontogglefavorite",
+      "rememberscrollstate",
+      "text",
+      "verticalscroll"
+    ],
+    "16": [
+      "darksparkcolors",
+      "issystemindarktheme",
+      "lightsparkcolors",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_customchip",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_customchippreview",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_composable",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_modifier",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_preview",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme_albumstheme",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme_kt_composable",
+      "sparkshapes",
+      "sparktheme",
+      "sparktypography",
+      "surface"
+    ],
+    "17": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_albumsapp",
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_albumsapp_albumsapp",
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_mainactivity",
@@ -500,7 +570,41 @@
       "scaffold",
       "setcontent"
     ],
-    "16": [
+    "18": [
+      "asyncimage",
+      "contentscale",
+      "crossfade",
+      "imagerequest",
+      "painterresource",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_composable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_immutable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_modifier",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_preview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnail",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnailpreview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnailui",
+      "roundedcornershape",
+      "size"
+    ],
+    "19": [
+      "clip",
+      "localcontext",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_kt_factory",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_trackdetailpresentermapper",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailpresentermapper_trackdetailpresentermapper_toui",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui_kt_immutable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailui_trackdetailui",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_composable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_modifier",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_kt_preview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_trackdetailheader",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_trackdetailheader_trackdetailheaderpreview"
+    ],
+    "20": [
       "context",
       "database",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_albumslocalmodule",
@@ -517,7 +621,7 @@
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_albumsdatabase_albumsdatabase_trackdao",
       "roomdatabase"
     ],
-    "17": [
+    "21": [
       "emptyflow",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate_error",
@@ -534,24 +638,7 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate_tracklistsyncstate",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate_tracklistuistate"
     ],
-    "18": [
-      "experimentalsparkapi",
-      "favorite",
-      "favoriteborder",
-      "icon",
-      "iconbutton",
-      "icons",
-      "materialtheme",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_favoriteheart",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_favoriteheartunselectedpreview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_composable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_modifier",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_optin",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_preview",
-      "r"
-    ],
-    "19": [
+    "22": [
       "androidjunit4",
       "app_src_androidtest_java_fr_leboncoin_androidrecruitmenttestapp_configurationchangetest",
       "app_src_androidtest_java_fr_leboncoin_androidrecruitmenttestapp_configurationchangetest_configurationchangetest",
@@ -567,7 +654,7 @@
       "onnodewithtext",
       "runwith"
     ],
-    "20": [
+    "23": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksfilter",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksfilter_tracksfilter",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksfilter_tracksfilter_all",
@@ -583,38 +670,22 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate_albumfilter_all",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistuistate_albumfilter_favorites"
     ],
-    "21": [
-      "arrangement",
-      "column",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_composable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_modifier",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_preview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_kt_trackdetaileventhandler",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontent",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview_object_trackdetaileventhandler_l86",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetailcontent_trackdetailcontentpreview_object_trackdetaileventhandler_l86_ontogglefavorite",
-      "rememberscrollstate",
-      "text",
-      "verticalscroll"
+    "24": [
+      "experimentalsparkapi",
+      "favorite",
+      "favoriteborder",
+      "icon",
+      "iconbutton",
+      "icons",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_favoriteheart",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_favoriteheartunselectedpreview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_composable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_modifier",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_optin",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_favoriteheart_kt_preview"
     ],
-    "22": [
-      "asyncimage",
-      "clip",
-      "contentscale",
-      "localcontext",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_composable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_immutable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_modifier",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_kt_preview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnail",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnailpreview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackthumbnail_trackthumbnailui",
-      "size"
-    ],
-    "23": [
+    "25": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpl",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpl_kt_flow",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpl_kt_pagingdata",
@@ -629,7 +700,7 @@
       "pager",
       "pagingconfig"
     ],
-    "24": [
+    "26": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_tracklocaldatasourceimpl_tracklocaldatasourceimpl_markrefreshsuccess",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_albumsdatabase_albumsdatabase_catalogmetadatadao",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_catalogmetadatadao",
@@ -644,7 +715,21 @@
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_entity_catalogmetadataentity_kt_entity",
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_entity_catalogmetadataentity_kt_primarykey"
     ],
-    "25": [
+    "27": [
+      "alignment",
+      "launchedeffect",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_composable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_modifier",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_navkey",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_serializable",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_tracklistdestination",
+      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_tracklistscreen",
+      "remember",
+      "snackbarhost",
+      "snackbarhoststate"
+    ],
+    "28": [
       "cachedin",
       "launch",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksviewmodel",
@@ -657,46 +742,6 @@
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksviewmodel_kt_tracklisteventhandler",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksviewmodel_kt_viewmodel",
       "viewmodelscope"
-    ],
-    "26": [
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl",
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_flow",
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_pagingdata",
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_single",
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_observetrack",
-      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_observetracks",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_error",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_loading",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_notfound",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_resourcestate",
-      "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_success"
-    ],
-    "27": [
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_navkey",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_single",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_snapshotstatelist",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_kt_stable",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl_goback",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigatorimpl_navigatorimpl_navigateto",
-      "derivedstateof",
-      "getvalue",
-      "mutablestatelistof"
-    ],
-    "28": [
-      "launchedeffect",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_composable",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_modifier",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_navkey",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_kt_serializable",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_tracklistdestination",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistscreen_tracklistscreen",
-      "remember",
-      "snackbarhost",
-      "snackbarhoststate"
     ],
     "29": [
       "button",
@@ -723,18 +768,6 @@
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_mapper_tracklocalmapper_tracklocalmapper_toentity"
     ],
     "31": [
-      "parametersof",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_composable",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_modifier",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_navkey",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_kt_serializable",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_trackdetaildestination",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailscreen_trackdetailscreen",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksviewmodel_favoritetracksviewmodel_ontrackclick",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodel_tracklistviewmodel_ontrackclick"
-    ],
-    "32": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_tracklist_object_tracklistroweventhandler_l207",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_tracklist_object_tracklistroweventhandler_l207_onclick",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_tracklist_object_tracklistroweventhandler_l207_ontogglefavorite",
@@ -746,18 +779,7 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklistcontent_tracklistcontentpreview_object_tracklisteventhandler_l269_ontrackclick",
       "tracklistroweventhandler"
     ],
-    "33": [
-      "collectasstate",
-      "koinviewmodel",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_favoritetracksdestination",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_favoritetracksscreen",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_composable",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_modifier",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_navkey",
-      "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritetracksscreen_kt_serializable"
-    ],
-    "34": [
+    "32": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_kt_flow",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_kt_pagingdata",
@@ -768,28 +790,7 @@
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_trackrepositoryport_refreshcatalog",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_trackrepositoryport_setfavorite"
     ],
-    "35": [
-      "dp",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_customchip",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_customchippreview",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_composable",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_modifier",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_components_chip_kt_preview",
-      "sparktheme",
-      "surface"
-    ],
-    "36": [
-      "alignment",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_emptycontent",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_emptycontentpreview",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_composable",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_modifier",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_preview",
-      "textalign"
-    ],
-    "37": [
+    "33": [
       "box",
       "circularprogressindicator",
       "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_loadingcontent",
@@ -799,17 +800,7 @@
       "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_loadingcontent_loadingcontent",
       "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_loadingcontent_loadingcontentpreview"
     ],
-    "38": [
-      "darksparkcolors",
-      "issystemindarktheme",
-      "lightsparkcolors",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme_albumstheme",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_theme_albumstheme_kt_composable",
-      "sparkshapes",
-      "sparktypography"
-    ],
-    "39": [
+    "34": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklisteventhandler",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklisteventhandler_kt_stable",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklisteventhandler_tracklisteventhandler",
@@ -819,7 +810,25 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklisteventhandler_tracklisteventhandler_ontogglefavorite",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_tracklisteventhandler_tracklisteventhandler_ontrackclick"
     ],
-    "40": [
+    "35": [
+      "assertfalse",
+      "assertnotequals",
+      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest",
+      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_kt_test",
+      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest",
+      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest_track_defaults_to_not_favorite_and_can_represent_favorite",
+      "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_tracktest_tracktest_track_identity_uses_id_rather_than_albumid"
+    ],
+    "36": [
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl",
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_flow",
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_pagingdata",
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_single",
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_observetrack",
+      "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_observetracks",
+      "flowof"
+    ],
+    "37": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumchip",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumchip_albumchip",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumchip_albumchippreview",
@@ -828,24 +837,25 @@
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumchip_kt_preview",
       "stringresource"
     ],
-    "41": [
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_navkey",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_snapshotstatelist",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_kt_stable",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator_goback",
-      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator_navigateto"
+    "38": [
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_composable",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_modifier",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_preview",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_trackidchip",
+      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_trackidchippreview",
+      "r"
     ],
-    "42": [
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_configuration",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_module",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_kt_single",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_navigationmodule",
-      "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_navigationmodule_navigationmodule_providenavigator"
+    "39": [
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_emptycontent",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_emptycontentpreview",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_composable",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_modifier",
+      "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_state_emptycontent_kt_preview",
+      "textalign"
     ],
-    "43": [
+    "40": [
       "description",
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_maindispatcherrule",
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_maindispatcherrule_finished",
@@ -853,853 +863,830 @@
       "testdispatcher",
       "testwatcher"
     ],
-    "44": [
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_composable",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_modifier",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_kt_preview",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_trackidchip",
-      "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_trackidchip_trackidchippreview"
-    ],
-    "45": [
+    "41": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksusecasemodule",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksusecasemodule_kt_componentscan",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksusecasemodule_kt_configuration",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksusecasemodule_kt_module",
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_tracksusecasemodule_tracksusecasemodule"
     ],
-    "46": [
+    "42": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_albumsdomainmodule",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_albumsdomainmodule_albumsdomainmodule",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_albumsdomainmodule_kt_componentscan",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_albumsdomainmodule_kt_configuration",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_albumsdomainmodule_kt_module"
     ],
-    "47": [
+    "43": [
       "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_trackingdomainmodule",
       "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_trackingdomainmodule_kt_componentscan",
       "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_trackingdomainmodule_kt_configuration",
       "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_trackingdomainmodule_kt_module",
       "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_trackingdomainmodule_trackingdomainmodule"
     ],
-    "48": [
+    "44": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_albumsdatamodule",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_componentscan",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_configuration",
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_module"
     ],
-    "49": [
+    "45": [
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_albumremotemodule",
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_albumremotemodule_albumremotemodule",
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_albumremotemodule_kt_componentscan",
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_albumremotemodule_kt_configuration",
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_albumremotemodule_kt_module"
     ],
-    "50": [
+    "46": [
       "infrastructure_http_client_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_http_httpclientmodule",
       "infrastructure_http_client_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_http_httpclientmodule_httpclientmodule",
       "infrastructure_http_client_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_http_httpclientmodule_kt_componentscan",
       "infrastructure_http_client_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_http_httpclientmodule_kt_configuration",
       "infrastructure_http_client_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_http_httpclientmodule_kt_module"
     ],
-    "51": [
+    "47": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_albumspresentermodule",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_albumspresentermodule_albumspresentermodule",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_albumspresentermodule_kt_componentscan",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_albumspresentermodule_kt_configuration",
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_albumspresentermodule_kt_module"
     ],
-    "52": [
-      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_faketrackrepository_observetrack",
-      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_faketrackrepository_observetracks",
-      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_kt_flow",
-      "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_kt_pagingdata"
-    ],
-    "53": [
+    "48": [
       "gradlew",
       "gradlew__entry",
       "gradlew_die",
       "gradlew_warn"
     ],
-    "54": [
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_observetrack",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_fakealbumrepository_observetracks",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_flow",
-      "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_pagingdata"
-    ],
-    "55": [
+    "49": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetaileventhandler",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetaileventhandler_kt_stable",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetaileventhandler_trackdetaileventhandler",
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_trackdetaileventhandler_trackdetaileventhandler_ontogglefavorite"
     ],
-    "56": [
+    "50": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_result",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_refreshcatalog",
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_trackserviceimpl_setfavorite"
     ],
-    "57": [
+    "51": [
       "after"
     ],
-    "58": [
+    "52": [
       "albumdetaileventhandler"
     ],
-    "59": [
+    "53": [
       "albumlisteventhandler"
     ],
-    "60": [
+    "54": [
       "albumlistroweventhandler"
     ],
-    "61": [
+    "55": [
       "app_build_gradle"
     ],
-    "62": [
+    "56": [
       "app_src_androidtest_java_fr_leboncoin_androidrecruitmenttestapp_exampleinstrumentedtest_kt_test"
     ],
-    "63": [
+    "57": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_di_appmodule_kt_componentscan"
     ],
-    "64": [
+    "58": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_di_appmodule_kt_configuration"
     ],
-    "65": [
+    "59": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_di_appmodule_kt_module"
     ],
-    "66": [
+    "60": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_di_appmodule_kt_single"
     ],
-    "67": [
+    "61": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_mainactivity_kt_composable"
     ],
-    "68": [
+    "62": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_albumsnavigationhost_kt_composable"
     ],
-    "69": [
+    "63": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_albumsnavigationhost_kt_modifier"
     ],
-    "70": [
+    "64": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_navigation_albumsnavigationhost_kt_optin"
     ],
-    "71": [
+    "65": [
       "app_src_main_java_fr_leboncoin_androidrecruitmenttestapp_ui_theme_theme_kt_composable"
     ],
-    "72": [
+    "66": [
       "app_src_test_java_fr_leboncoin_androidrecruitmenttestapp_exampleunittest_kt_test"
     ],
-    "73": [
+    "67": [
       "application"
     ],
-    "74": [
+    "68": [
       "application_albums_build_gradle"
     ],
-    "75": [
+    "69": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumsusecasemodule_kt_componentscan"
     ],
-    "76": [
+    "70": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumsusecasemodule_kt_configuration"
     ],
-    "77": [
+    "71": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumsusecasemodule_kt_module"
     ],
-    "78": [
+    "72": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumsusecase_kt_factory"
     ],
-    "79": [
+    "73": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumsusecase_kt_flow"
     ],
-    "80": [
+    "74": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumsusecase_kt_pagingdata"
     ],
-    "81": [
+    "75": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumusecase_kt_factory"
     ],
-    "82": [
+    "76": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumusecase_kt_flow"
     ],
-    "83": [
+    "77": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observealbumusecase_kt_resourcestate"
     ],
-    "84": [
+    "78": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_observetrackusecase_kt_resourcestate"
     ],
-    "85": [
+    "79": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_refreshalbumsusecase_kt_factory"
     ],
-    "86": [
+    "80": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_refreshalbumsusecase_kt_result"
     ],
-    "87": [
+    "81": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_setalbumfavoriteusecase_kt_factory"
     ],
-    "88": [
+    "82": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_setalbumfavoriteusecase_kt_result"
     ],
-    "89": [
+    "83": [
       "application_albums_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackalbumanalyticseventusecase_kt_factory"
     ],
-    "90": [
+    "84": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumusecasestest_kt_flow"
     ],
-    "91": [
+    "85": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumusecasestest_kt_pagingdata"
     ],
-    "92": [
+    "86": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumusecasestest_kt_resourcestate"
     ],
-    "93": [
+    "87": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumusecasestest_kt_result"
     ],
-    "94": [
+    "88": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_albumusecasestest_kt_test"
     ],
-    "95": [
+    "89": [
       "application_albums_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_application_albums_trackusecasestest_kt_resourcestate"
     ],
-    "96": [
+    "90": [
       "before"
     ],
-    "97": [
+    "91": [
       "build_gradle"
     ],
-    "98": [
+    "92": [
       "componentscan"
     ],
-    "99": [
+    "93": [
       "composable"
     ],
-    "100": [
+    "94": [
       "dao"
     ],
-    "101": [
+    "95": [
       "domain_albums_core_build_gradle"
     ],
-    "102": [
+    "96": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_albumsdomainmodule_kt_componentscan"
     ],
-    "103": [
+    "97": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_albumsdomainmodule_kt_configuration"
     ],
-    "104": [
+    "98": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_albumsdomainmodule_kt_module"
     ],
-    "105": [
+    "99": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_api_albumserviceport_kt_flow"
     ],
-    "106": [
+    "100": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_api_albumserviceport_kt_pagingdata"
     ],
-    "107": [
+    "101": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_api_albumserviceport_kt_resourcestate"
     ],
-    "108": [
+    "102": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_api_albumserviceport_kt_result"
     ],
-    "109": [
+    "103": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_api_trackserviceport_kt_resourcestate"
     ],
-    "110": [
+    "104": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_albumrepositoryport_kt_flow"
     ],
-    "111": [
+    "105": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_albumrepositoryport_kt_pagingdata"
     ],
-    "112": [
+    "106": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_albumrepositoryport_kt_resourcestate"
     ],
-    "113": [
+    "107": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_albumrepositoryport_kt_result"
     ],
-    "114": [
+    "108": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_kt_resourcestate"
     ],
-    "115": [
+    "109": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_albumserviceimpl_kt_flow"
     ],
-    "116": [
+    "110": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_albumserviceimpl_kt_pagingdata"
     ],
-    "117": [
+    "111": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_albumserviceimpl_kt_resourcestate"
     ],
-    "118": [
+    "112": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_albumserviceimpl_kt_result"
     ],
-    "119": [
+    "113": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_albumserviceimpl_kt_single"
     ],
-    "120": [
+    "114": [
       "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_service_trackserviceimpl_kt_resourcestate"
     ],
-    "121": [
+    "115": [
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_albumlookupresulttest_kt_test"
     ],
-    "122": [
+    "116": [
       "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_catalogrefreshresulttest_kt_test"
     ],
-    "123": [
+    "117": [
       "domain_albums_model_build_gradle"
     ],
-    "124": [
+    "118": [
       "domain_albums_model_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_model_albumtest_kt_test"
     ],
-    "125": [
+    "119": [
       "domain_common_build_gradle"
     ],
-    "126": [
+    "120": [
       "domain_tracking_core_build_gradle"
     ],
-    "127": [
+    "121": [
       "domain_tracking_model_build_gradle"
     ],
-    "128": [
+    "122": [
       "entity"
     ],
-    "129": [
+    "123": [
       "experimentalcoroutinesapi"
     ],
-    "130": [
+    "124": [
       "factory"
     ],
-    "131": [
+    "125": [
       "fakealbumrepository"
     ],
-    "132": [
+    "126": [
       "fakeanalyticsport"
     ],
-    "133": [
+    "127": [
       "faketrackingport"
     ],
-    "134": [
+    "128": [
       "httpclient"
     ],
-    "135": [
+    "129": [
       "immutable"
     ],
-    "136": [
+    "130": [
       "infrastructure_albums_album_data_build_gradle"
     ],
-    "137": [
+    "131": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_albumdatasource_kt_flow"
     ],
-    "138": [
+    "132": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_albumdatasource_kt_pagingdata"
     ],
-    "139": [
+    "133": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_local_albumlocaldatasource_kt_flow"
     ],
-    "140": [
+    "134": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_datasource_local_albumlocaldatasource_kt_pagingdata"
     ],
-    "141": [
+    "135": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadapter_kt_flow"
     ],
-    "142": [
+    "136": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadapter_kt_pagingdata"
     ],
-    "143": [
+    "137": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadapter_kt_resourcestate"
     ],
-    "144": [
+    "138": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadapter_kt_result"
     ],
-    "145": [
+    "139": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadapter_kt_single"
     ],
-    "146": [
+    "140": [
       "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_resourcestate"
     ],
-    "147": [
+    "141": [
+      "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_result"
+    ],
+    "142": [
+      "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_kt_single"
+    ],
+    "143": [
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadaptertest_kt_flow"
     ],
-    "148": [
+    "144": [
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadaptertest_kt_pagingdata"
     ],
-    "149": [
+    "145": [
       "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_albumrepositoryadaptertest_kt_test"
     ],
-    "150": [
+    "146": [
       "infrastructure_albums_album_local_datasource_build_gradle"
     ],
-    "151": [
+    "147": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_albumlocaldatasourceimpl_kt_flow"
     ],
-    "152": [
+    "148": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_albumlocaldatasourceimpl_kt_pagingdata"
     ],
-    "153": [
+    "149": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_datasource_albumlocaldatasourceimpl_kt_single"
     ],
-    "154": [
+    "150": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_albumdao_kt_dao"
     ],
-    "155": [
+    "151": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_albumdao_kt_flow"
     ],
-    "156": [
+    "152": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_albumdao_kt_query"
     ],
-    "157": [
+    "153": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_dao_albumdao_kt_upsert"
     ],
-    "158": [
+    "154": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_entity_albumentity_kt_entity"
     ],
-    "159": [
+    "155": [
       "infrastructure_albums_album_local_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_db_entity_albumentity_kt_primarykey"
     ],
-    "160": [
+    "156": [
       "infrastructure_albums_album_remote_datasource_build_gradle"
     ],
-    "161": [
+    "157": [
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpl_kt_flow"
     ],
-    "162": [
+    "158": [
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpl_kt_httpclient"
     ],
-    "163": [
+    "159": [
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpl_kt_pagingdata"
     ],
-    "164": [
+    "160": [
       "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpl_kt_single"
     ],
-    "165": [
+    "161": [
       "infrastructure_albums_album_remote_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpltest_kt_httpclient"
     ],
-    "166": [
+    "162": [
       "infrastructure_albums_album_remote_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_datasource_albumremotedatasourceimpltest_kt_test"
     ],
-    "167": [
+    "163": [
       "infrastructure_albums_album_remote_datasource_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_albumremotemappertest_kt_test"
     ],
-    "168": [
+    "164": [
       "infrastructure_albums_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_componentscan"
     ],
-    "169": [
+    "165": [
       "infrastructure_albums_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_configuration"
     ],
-    "170": [
+    "166": [
       "infrastructure_albums_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_albumsdatamodule_kt_module"
     ],
-    "171": [
+    "167": [
       "infrastructure_albums_local_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_albumslocalmodule_kt_componentscan"
     ],
-    "172": [
+    "168": [
       "infrastructure_albums_local_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_albumslocalmodule_kt_configuration"
     ],
-    "173": [
+    "169": [
       "infrastructure_albums_local_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_local_albumslocalmodule_kt_module"
     ],
-    "174": [
+    "170": [
       "infrastructure_albums_network_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_network_albumsnetworkmodule_kt_componentscan"
     ],
-    "175": [
+    "171": [
       "infrastructure_albums_network_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_network_albumsnetworkmodule_kt_configuration"
     ],
-    "176": [
+    "172": [
       "infrastructure_albums_network_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_network_albumsnetworkmodule_kt_module"
     ],
-    "177": [
+    "173": [
       "infrastructure_http_client_build_gradle"
     ],
-    "178": [
+    "174": [
       "module"
     ],
-    "179": [
+    "175": [
       "optin"
     ],
-    "180": [
+    "176": [
       "presentation_albums_presenter_build_gradle"
     ],
-    "181": [
+    "177": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailscreen_kt_composable"
     ],
-    "182": [
+    "178": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailscreen_kt_modifier"
     ],
-    "183": [
+    "179": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailscreen_kt_navkey"
     ],
-    "184": [
+    "180": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailscreen_kt_serializable"
     ],
-    "185": [
+    "181": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodel_kt_albumdetaileventhandler"
     ],
-    "186": [
+    "182": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodel_kt_koinviewmodel"
     ],
-    "187": [
+    "183": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodel_kt_stateflow"
     ],
-    "188": [
+    "184": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodel_kt_viewmodel"
     ],
-    "189": [
+    "185": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsscreen_kt_composable"
     ],
-    "190": [
+    "186": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsscreen_kt_modifier"
     ],
-    "191": [
+    "187": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsscreen_kt_navkey"
     ],
-    "192": [
+    "188": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsscreen_kt_serializable"
     ],
-    "193": [
+    "189": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsviewmodel_kt_albumlisteventhandler"
     ],
-    "194": [
+    "190": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsviewmodel_kt_koinviewmodel"
     ],
-    "195": [
+    "191": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsviewmodel_kt_stateflow"
     ],
-    "196": [
+    "192": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_favorites_favoritealbumsviewmodel_kt_viewmodel"
     ],
-    "197": [
+    "193": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistpresentermapper_kt_factory"
     ],
-    "198": [
+    "194": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistscreen_kt_composable"
     ],
-    "199": [
+    "195": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistscreen_kt_modifier"
     ],
-    "200": [
+    "196": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistscreen_kt_navkey"
     ],
-    "201": [
+    "197": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistscreen_kt_serializable"
     ],
-    "202": [
+    "198": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_albumlisteventhandler"
     ],
-    "203": [
+    "199": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_experimentalcoroutinesapi"
     ],
-    "204": [
+    "200": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_flow"
     ],
-    "205": [
+    "201": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_koinviewmodel"
     ],
-    "206": [
+    "202": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_optin"
     ],
-    "207": [
+    "203": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_savedstatehandle"
     ],
-    "208": [
+    "204": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_stateflow"
     ],
-    "209": [
+    "205": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodel_kt_viewmodel"
     ],
-    "210": [
+    "206": [
       "presentation_albums_presenter_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodel_kt_savedstatehandle"
     ],
-    "211": [
+    "207": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_after"
     ],
-    "212": [
+    "208": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_before"
     ],
-    "213": [
+    "209": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_experimentalcoroutinesapi"
     ],
-    "214": [
+    "210": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_fakealbumrepository"
     ],
-    "215": [
+    "211": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_faketrackingport"
     ],
-    "216": [
+    "212": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_flow"
     ],
-    "217": [
+    "213": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_optin"
     ],
-    "218": [
+    "214": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_pagingdata"
     ],
-    "219": [
+    "215": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_resourcestate"
     ],
-    "220": [
+    "216": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_result"
     ],
-    "221": [
+    "217": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_albumdetailviewmodeltest_kt_test"
     ],
-    "222": [
+    "218": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_fakealbumrepository"
     ],
-    "223": [
+    "219": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_faketrackingport"
     ],
-    "224": [
+    "220": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_detail_trackdetailviewmodeltest_kt_resourcestate"
     ],
-    "225": [
+    "221": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_after"
     ],
-    "226": [
+    "222": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_before"
     ],
-    "227": [
+    "223": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_experimentalcoroutinesapi"
     ],
-    "228": [
+    "224": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_fakealbumrepository"
     ],
-    "229": [
+    "225": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_faketrackingport"
     ],
-    "230": [
+    "226": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_flow"
     ],
-    "231": [
+    "227": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_navkey"
     ],
-    "232": [
+    "228": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_optin"
     ],
-    "233": [
+    "229": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_pagingdata"
     ],
-    "234": [
+    "230": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_resourcestate"
     ],
-    "235": [
+    "231": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_result"
     ],
-    "236": [
+    "232": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_savedstatehandle"
     ],
-    "237": [
+    "233": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_albumlistviewmodeltest_kt_test"
     ],
-    "238": [
+    "234": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_fakealbumrepository"
     ],
-    "239": [
+    "235": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_faketrackingport"
     ],
-    "240": [
+    "236": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_resourcestate"
     ],
-    "241": [
+    "237": [
       "presentation_albums_presenter_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_presenter_albums_list_tracklistviewmodeltest_kt_savedstatehandle"
     ],
-    "242": [
+    "238": [
       "presentation_albums_ui_build_gradle"
     ],
-    "243": [
+    "239": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumgroupingchip_kt_composable"
     ],
-    "244": [
+    "240": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumgroupingchip_kt_modifier"
     ],
-    "245": [
+    "241": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumgroupingchip_kt_preview"
     ],
-    "246": [
+    "242": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumidchip_kt_composable"
     ],
-    "247": [
+    "243": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumidchip_kt_modifier"
     ],
-    "248": [
+    "244": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumidchip_kt_preview"
     ],
-    "249": [
+    "245": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumthumbnail_kt_composable"
     ],
-    "250": [
+    "246": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumthumbnail_kt_immutable"
     ],
-    "251": [
+    "247": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumthumbnail_kt_modifier"
     ],
-    "252": [
+    "248": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_component_albumthumbnail_kt_preview"
     ],
-    "253": [
+    "249": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailcontent_kt_albumdetaileventhandler"
     ],
-    "254": [
+    "250": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailcontent_kt_composable"
     ],
-    "255": [
+    "251": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailcontent_kt_modifier"
     ],
-    "256": [
+    "252": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailcontent_kt_preview"
     ],
-    "257": [
+    "253": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailui_kt_immutable"
     ],
-    "258": [
+    "254": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_detail_albumdetailuistate_kt_immutable"
     ],
-    "259": [
+    "255": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistcontent_kt_albumlisteventhandler"
     ],
-    "260": [
+    "256": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistcontent_kt_composable"
     ],
-    "261": [
+    "257": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistcontent_kt_modifier"
     ],
-    "262": [
+    "258": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistcontent_kt_preview"
     ],
-    "263": [
+    "259": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistitemui_kt_immutable"
     ],
-    "264": [
+    "260": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistuistate_kt_flow"
     ],
-    "265": [
+    "261": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistuistate_kt_immutable"
     ],
-    "266": [
+    "262": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_view_list_albumlistuistate_kt_pagingdata"
     ],
-    "267": [
+    "263": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumdetailheader_kt_composable"
     ],
-    "268": [
+    "264": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumdetailheader_kt_modifier"
     ],
-    "269": [
+    "265": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumdetailheader_kt_preview"
     ],
-    "270": [
+    "266": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumlistrow_kt_composable"
     ],
-    "271": [
+    "267": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumlistrow_kt_modifier"
     ],
-    "272": [
+    "268": [
       "presentation_albums_ui_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_albums_widget_albumlistrow_kt_preview"
     ],
-    "273": [
+    "269": [
       "presentation_ui_kit_build_gradle"
     ],
-    "274": [
+    "270": [
       "preview"
     ],
-    "275": [
+    "271": [
       "primarykey"
     ],
-    "276": [
+    "272": [
       "query"
     ],
-    "277": [
-      "resourcestate"
-    ],
-    "278": [
+    "273": [
       "rule"
     ],
-    "279": [
+    "274": [
       "serializable"
     ],
-    "280": [
+    "275": [
       "settings_gradle"
     ],
-    "281": [
-      "single"
-    ],
-    "282": [
+    "276": [
       "snapshotstatelist"
     ],
-    "283": [
+    "277": [
       "stable"
     ],
-    "284": [
+    "278": [
       "stateflow"
     ],
-    "285": [
+    "279": [
       "stringres"
     ],
-    "286": [
-      "test"
-    ],
-    "287": [
+    "280": [
       "trackdetaileventhandler"
     ],
-    "288": [
+    "281": [
       "tracklisteventhandler"
     ],
-    "289": [
+    "282": [
       "upsert"
     ],
-    "290": [
+    "283": [
       "viewmodel"
     ]
   },
   "cohesion": {
     "0": 0.050957481337228175,
-    "1": 0.06164383561643835,
-    "2": 0.06848357791754019,
-    "3": 0.1282051282051282,
-    "4": 0.16,
-    "5": 0.12648221343873517,
-    "6": 0.15584415584415584,
-    "7": 0.1341991341991342,
-    "8": 0.19047619047619047,
-    "9": 0.1736842105263158,
-    "10": 0.21568627450980393,
-    "11": 0.1323529411764706,
-    "12": 0.19117647058823528,
-    "13": 0.3161764705882353,
-    "14": 0.23529411764705882,
-    "15": 0.1619047619047619,
-    "16": 0.24761904761904763,
-    "17": 0.2,
-    "18": 0.18095238095238095,
-    "19": 0.2087912087912088,
-    "20": 0.17582417582417584,
-    "21": 0.21978021978021978,
-    "22": 0.2564102564102564,
-    "23": 0.24358974358974358,
-    "24": 0.24358974358974358,
-    "25": 0.22727272727272727,
-    "26": 0.19696969696969696,
-    "27": 0.2727272727272727,
-    "28": 0.2545454545454545,
+    "1": 0.07667900581702802,
+    "2": 0.05423728813559322,
+    "3": 0.06848357791754019,
+    "4": 0.1282051282051282,
+    "5": 0.17028985507246377,
+    "6": 0.1541501976284585,
+    "7": 0.12648221343873517,
+    "8": 0.1341991341991342,
+    "9": 0.19047619047619047,
+    "10": 0.2631578947368421,
+    "11": 0.21052631578947367,
+    "12": 0.1111111111111111,
+    "13": 0.23529411764705882,
+    "14": 0.21323529411764705,
+    "15": 0.18333333333333332,
+    "16": 0.19166666666666668,
+    "17": 0.1619047619047619,
+    "18": 0.20952380952380953,
+    "19": 0.22857142857142856,
+    "20": 0.24761904761904763,
+    "21": 0.2,
+    "22": 0.2087912087912088,
+    "23": 0.17582417582417584,
+    "24": 0.21794871794871795,
+    "25": 0.24358974358974358,
+    "26": 0.24358974358974358,
+    "27": 0.22727272727272727,
+    "28": 0.22727272727272727,
     "29": 0.37777777777777777,
     "30": 0.3333333333333333,
-    "31": 0.28888888888888886,
-    "32": 0.2222222222222222,
-    "33": 0.3333333333333333,
-    "34": 0.3333333333333333,
-    "35": 0.3611111111111111,
-    "36": 0.42857142857142855,
-    "37": 0.42857142857142855,
-    "38": 0.2857142857142857,
-    "39": 0.2857142857142857,
-    "40": 0.5238095238095238,
-    "41": 0.47619047619047616,
-    "42": 0.5333333333333333,
-    "43": 0.4,
-    "44": 0.6666666666666666,
+    "31": 0.2222222222222222,
+    "32": 0.3333333333333333,
+    "33": 0.42857142857142855,
+    "34": 0.2857142857142857,
+    "35": 0.38095238095238093,
+    "36": 0.3333333333333333,
+    "37": 0.5238095238095238,
+    "38": 0.5238095238095238,
+    "39": 0.5238095238095238,
+    "40": 0.4,
+    "41": 0.7,
+    "42": 0.7,
+    "43": 0.7,
+    "44": 0.7,
     "45": 0.7,
     "46": 0.7,
     "47": 0.7,
-    "48": 0.7,
-    "49": 0.7,
-    "50": 0.7,
-    "51": 0.7,
-    "52": 0.5,
-    "53": 0.8333333333333334,
-    "54": 0.5,
-    "55": 0.6666666666666666,
-    "56": 0.6666666666666666,
+    "48": 0.8333333333333334,
+    "49": 0.6666666666666666,
+    "50": 0.6666666666666666,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0,
     "57": 1.0,
     "58": 1.0,
     "59": 1.0,
@@ -1926,14 +1913,7 @@
     "280": 1.0,
     "281": 1.0,
     "282": 1.0,
-    "283": 1.0,
-    "284": 1.0,
-    "285": 1.0,
-    "286": 1.0,
-    "287": 1.0,
-    "288": 1.0,
-    "289": 1.0,
-    "290": 1.0
+    "283": 1.0
   },
   "gods": [
     {
@@ -1947,13 +1927,13 @@
       "degree": 28
     },
     {
-      "id": "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_resourcestate",
-      "label": "ResourceState",
-      "degree": 27
-    },
-    {
       "id": "domain_tracking_model_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_model_analyticsevent_analyticsevent",
       "label": "AnalyticsEvent",
+      "degree": 26
+    },
+    {
+      "id": "domain_common_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_common_state_resourcestate_resourcestate",
+      "label": "ResourceState",
       "degree": 26
     },
     {
@@ -1967,77 +1947,77 @@
       "degree": 23
     },
     {
+      "id": "infrastructure_albums_album_data_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadapter_trackrepositoryadapter",
+      "label": "TrackRepositoryAdapter",
+      "degree": 18
+    },
+    {
       "id": "presentation_ui_kit_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_ui_kit_navigation_navigator_navigator",
       "label": "Navigator",
       "degree": 18
     },
     {
-      "id": "domain_albums_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_ports_spi_trackrepositoryport_trackrepositoryport",
-      "label": "TrackRepositoryPort",
-      "degree": 17
+      "id": "infrastructure_albums_album_data_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_data_repository_trackrepositoryadaptertest_faketracklocaldatasource",
+      "label": "FakeTrackLocalDataSource",
+      "degree": 18
     },
     {
       "id": "domain_albums_core_src_test_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_albums_core_trackserviceimpltest_faketrackrepository",
       "label": "FakeTrackRepository",
       "degree": 17
-    },
-    {
-      "id": "domain_tracking_core_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_domain_tracking_service_trackingserviceimpl_trackingserviceimpl",
-      "label": "TrackingServiceImpl",
-      "degree": 17
     }
   ],
   "surprises": [
     {
-      "source": "NavigationHost()",
-      "target": "TrackDetailScreen()",
+      "source": "TrackListViewModel",
+      "target": "RefreshTracksUseCase",
       "source_files": [
-        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigationHost.kt",
-        "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/detail/TrackDetailScreen.kt"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "NavigationHost()",
-      "target": "FavoriteTracksScreen()",
-      "source_files": [
-        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigationHost.kt",
-        "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/favorites/FavoriteTracksScreen.kt"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "NavigationHost()",
-      "target": "TrackListScreen()",
-      "source_files": [
-        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigationHost.kt",
-        "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListScreen.kt"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "connects across different repos/directories; bridges separate communities"
-    },
-    {
-      "source": "NavigationHost()",
-      "target": "Navigator",
-      "source_files": [
-        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigationHost.kt",
-        "presentation/ui-kit/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/kit/navigation/Navigator.kt"
+        "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListViewModel.kt",
+        "application/albums/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/application/albums/RefreshTracksUseCase.kt"
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
       "why": "connects across different repos/directories; bridges separate communities"
     },
     {
-      "source": "NavigationHost()",
-      "target": "EmptyContent()",
+      "source": "FakeTrackingPort",
+      "target": "TrackingPort",
       "source_files": [
-        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigationHost.kt",
-        "presentation/ui-kit/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/ui/kit/state/EmptyContent.kt"
+        "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/detail/TrackDetailViewModelTest.kt",
+        "domain/tracking/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/tracking/ports/spi/TrackingPort.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "FakeTrackingPort",
+      "target": "TrackingPort",
+      "source_files": [
+        "presentation/albums/presenter/src/test/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListViewModelTest.kt",
+        "domain/tracking/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/tracking/ports/spi/TrackingPort.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "TrackRepositoryAdapter",
+      "target": "TrackRepositoryPort",
+      "source_files": [
+        "infrastructure/albums/album-data/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/data/repository/TrackRepositoryAdapter.kt",
+        "domain/albums/core/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/domain/albums/ports/spi/TrackRepositoryPort.kt"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "NavigatorImpl",
+      "target": "TrackListDestination",
+      "source_files": [
+        "app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/navigation/NavigatorImpl.kt",
+        "presentation/albums/presenter/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/presenter/albums/list/TrackListScreen.kt"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",

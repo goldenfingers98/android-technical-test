@@ -43,7 +43,7 @@ class TrackLocalDataSourceImplTest {
     }
 
     @Test
-    fun `observePagedAlbums returns deterministic groupingId then id ordering`() = runTest {
+    fun `observePagedTracks returns deterministic groupingId then id ordering`() = runTest {
         val albums = listOf(
             album(id = 3L, groupingId = 2L, title = "B3"),
             album(id = 2L, groupingId = 1L, title = "A2"),
@@ -53,7 +53,7 @@ class TrackLocalDataSourceImplTest {
 
         dataSource.replaceCatalogPreservingFavorites(albums)
 
-        val snapshot = dataSource.observePagedAlbums(favoritesOnly = false).asSnapshot()
+        val snapshot = dataSource.observePagedTracks().asSnapshot()
         assertEquals(listOf(1L, 2L, 3L, 4L), snapshot.map { it.id })
     }
 
@@ -77,7 +77,7 @@ class TrackLocalDataSourceImplTest {
             )
         )
 
-        val snapshot = dataSource.observePagedAlbums(favoritesOnly = false).asSnapshot()
+        val snapshot = dataSource.observePagedTracks().asSnapshot()
         assertEquals(listOf(1L, 3L, 4L), snapshot.map { it.id })
         assertTrue(snapshot.first { it.id == 1L }.isFavorite)
         assertEquals("Keep Fav Updated", snapshot.first { it.id == 1L }.title)
@@ -103,7 +103,7 @@ class TrackLocalDataSourceImplTest {
 
             dataSource.replaceCatalogPreservingFavorites(emptyList())
 
-            val snapshot = dataSource.observePagedAlbums(favoritesOnly = false).asSnapshot()
+            val snapshot = dataSource.observePagedTracks().asSnapshot()
             assertTrue(snapshot.isEmpty())
         }
 
@@ -122,7 +122,7 @@ class TrackLocalDataSourceImplTest {
         database = openDatabase(dbFile)
         dataSource = createDataSource(database)
 
-        val favoritesSnapshot = dataSource.observePagedAlbums(favoritesOnly = true).asSnapshot()
+        val favoritesSnapshot = dataSource.observePagedFavoriteTracks().asSnapshot()
         assertEquals(listOf(20L), favoritesSnapshot.map { it.id })
         assertTrue(favoritesSnapshot.single().isFavorite)
         assertEquals(1_700_000_000_000L, dataSource.lastSuccessfulRefreshEpochMs())

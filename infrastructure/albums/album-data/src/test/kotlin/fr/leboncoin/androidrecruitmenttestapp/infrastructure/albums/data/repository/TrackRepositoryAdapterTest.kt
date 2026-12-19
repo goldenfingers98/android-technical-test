@@ -62,6 +62,40 @@ class TrackRepositoryAdapterTest {
     }
 
     @Test
+    fun `observeTracks returns the complete local catalog`() = runTest {
+        val repository = TrackRepositoryAdapter(
+            FakeTrackLocalDataSource(
+                initial = listOf(
+                    track(1L, 1L, "Favorite", isFavorite = true),
+                    track(2L, 1L, "Not Favorite")
+                )
+            ),
+            FakeTrackRemoteDataSource { emptyList() }
+        )
+
+        val snapshot = repository.observeTracks().asSnapshot()
+
+        assertEquals(listOf(1L, 2L), snapshot.map { it.id })
+    }
+
+    @Test
+    fun `observeFavoriteTracks returns only locally favorite tracks`() = runTest {
+        val repository = TrackRepositoryAdapter(
+            FakeTrackLocalDataSource(
+                initial = listOf(
+                    track(1L, 1L, "Favorite", isFavorite = true),
+                    track(2L, 1L, "Not Favorite")
+                )
+            ),
+            FakeTrackRemoteDataSource { emptyList() }
+        )
+
+        val snapshot = repository.observeFavoriteTracks().asSnapshot()
+
+        assertEquals(listOf(1L), snapshot.map { it.id })
+    }
+
+    @Test
     fun `refreshCatalog failure with stale cache preserves cached rows`() = runTest {
         val local = FakeTrackLocalDataSource(
             initial = listOf(track(1L, 1L, "Cached", isFavorite = true))
@@ -188,7 +222,7 @@ class TrackRepositoryAdapterTest {
     ) : TrackRemoteDataSource {
         override suspend fun fetchCatalog(): List<Track> = onFetch()
 
-        override fun fetchAlbums(): Flow<PagingData<Track>> = flow {
+        override fun observePagedTracks(): Flow<PagingData<Track>> = flow {
             emit(PagingData.from(fetchCatalog()))
         }
     }
@@ -200,12 +234,12 @@ class TrackRepositoryAdapterTest {
         private val albumsFlow = MutableStateFlow(initial)
         private var lastRefreshMs: Long? = null
 
-        override fun fetchAlbums(): Flow<PagingData<Track>> = observePagedAlbums()
+        override fun observePagedTracks(): Flow<PagingData<Track>> =
+            albumsFlow.take(1).map { PagingData.from(it) }
 
-        override fun observePagedAlbums(favoritesOnly: Boolean): Flow<PagingData<Track>> =
+        override fun observePagedFavoriteTracks(): Flow<PagingData<Track>> =
             albumsFlow.take(1).map { list ->
-                val filtered = if (favoritesOnly) list.filter { it.isFavorite } else list
-                PagingData.from(filtered)
+                PagingData.from(list.filter { it.isFavorite })
             }
 
         override fun observeAlbum(id: Long): Flow<Track?> {

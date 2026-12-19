@@ -149,7 +149,9 @@ class TrackDetailViewModelTest {
         var refreshCalls = 0
         var favoriteResult: Result<Unit> = Result.success(Unit)
 
-        override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> = emptyFlow()
+        override fun observeTracks(): Flow<PagingData<Track>> = emptyFlow()
+
+        override fun observeFavoriteTracks(): Flow<PagingData<Track>> = emptyFlow()
 
         override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> =
             tracks.map { list ->

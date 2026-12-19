@@ -52,13 +52,6 @@ interface TrackDao {
     suspend fun upsertAll(entities: List<TrackEntity>)
 
     /**
-     * Deletes catalog rows whose Track IDs are not retained by the new catalog.
-     * @param retainedIds Track IDs present in the authoritative response.
-     */
-    @Query("DELETE FROM tracks WHERE id NOT IN (:retainedIds)")
-    suspend fun deleteAbsent(retainedIds: List<Long>)
-
-    /**
      * Deletes every catalog row.
      */
     @Query("DELETE FROM tracks")

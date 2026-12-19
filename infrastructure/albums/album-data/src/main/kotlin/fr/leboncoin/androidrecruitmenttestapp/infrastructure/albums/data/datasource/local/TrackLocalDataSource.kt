@@ -15,10 +15,9 @@ import kotlinx.coroutines.flow.Flow
  */
 interface TrackLocalDataSource : TrackDataSource {
     /**
-     * Observes locally stored album items as pages, optionally filtered to favorites.
-     * @param favoritesOnly When true, includes only favorite items.
+     * Observes locally favorite tracks as pages.
      */
-    fun observePagedAlbums(favoritesOnly: Boolean = false): Flow<PagingData<Track>>
+    fun observePagedFavoriteTracks(): Flow<PagingData<Track>>
 
     /**
      * Observes one locally stored album item by Album ID.

@@ -10,11 +10,11 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Defines a paged source of album items for data-layer consumers.
+ * Defines a paged source of tracks for data-layer consumers.
  */
 interface TrackDataSource {
     /**
-     * Returns album items as a paging flow.
+     * Observes the complete catalog as a paging flow.
      */
-    fun fetchAlbums(): Flow<PagingData<Track>>
+    fun observePagedTracks(): Flow<PagingData<Track>>
 }

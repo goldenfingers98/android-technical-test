@@ -22,13 +22,21 @@ import kotlin.test.assertSame
 class TrackServiceImplTest {
 
     @Test
-    fun `observeTracks forwards favorites filter and returns repository flow`() = runTest {
+    fun `observeTracks forwards all tracks request and returns repository flow`() = runTest {
         val repository = FakeTrackRepository()
         val service = TrackServiceImpl(repository)
 
-        assertSame(repository.tracksFlow, service.observeTracks(favoritesOnly = true))
-        assertEquals(true, repository.observedTracksFavoritesOnly)
+        assertSame(repository.tracksFlow, service.observeTracks())
         assertEquals(1, repository.observeTracksCalls)
+    }
+
+    @Test
+    fun `observeFavoriteTracks forwards favorite request and returns repository flow`() = runTest {
+        val repository = FakeTrackRepository()
+        val service = TrackServiceImpl(repository)
+
+        assertSame(repository.favoriteTracksFlow, service.observeFavoriteTracks())
+        assertEquals(1, repository.observeFavoriteTracksCalls)
     }
 
     @Test
@@ -101,21 +109,26 @@ class TrackServiceImplTest {
 
     private class FakeTrackRepository : TrackRepositoryPort {
         val tracksFlow: Flow<PagingData<Track>> = flowOf(PagingData.empty())
+        val favoriteTracksFlow: Flow<PagingData<Track>> = flowOf(PagingData.empty())
         val trackFlow: Flow<ResourceState<Track>> = flowOf(ResourceState.NotFound)
-        var observedTracksFavoritesOnly: Boolean? = null
         var observedTrackId: Long? = null
         var setFavoriteRequest: Pair<Long, Boolean>? = null
         var observeTracksCalls = 0
+        var observeFavoriteTracksCalls = 0
         var observeTrackCalls = 0
         var refreshCatalogCalls = 0
         var setFavoriteCalls = 0
         var refreshResult: Result<Unit> = Result.success(Unit)
         var setFavoriteResult: Result<Unit> = Result.success(Unit)
 
-        override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> {
+        override fun observeTracks(): Flow<PagingData<Track>> {
             observeTracksCalls++
-            observedTracksFavoritesOnly = favoritesOnly
             return tracksFlow
+        }
+
+        override fun observeFavoriteTracks(): Flow<PagingData<Track>> {
+            observeFavoriteTracksCalls++
+            return favoriteTracksFlow
         }
 
         override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {

@@ -29,16 +29,32 @@ class TrackUseCasesTest {
 
     @Test
     fun `ObserveTracksUseCase delegates to service and tracks CatalogViewed`() = runTest {
+        val repository = FakeTrackRepository()
         val trackingPort = FakeTrackingPort()
-        val service = TrackServiceImpl(FakeTrackRepository())
+        val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(trackingPort)
         val useCase = ObserveTracksUseCase(service, trackingService)
 
-        useCase().test {
+        useCase(TracksFilter.All).test {
             awaitItem()
             awaitComplete()
         }
-        assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.CatalogViewed), trackingPort.events)
+        assertEquals(1, repository.observeTracksCalls)
+        assertEquals(0, repository.observeFavoriteTracksCalls)
+
+        useCase(TracksFilter.Favorites).test {
+            awaitItem()
+            awaitComplete()
+        }
+        assertEquals(1, repository.observeTracksCalls)
+        assertEquals(1, repository.observeFavoriteTracksCalls)
+        assertEquals(
+            listOf<AnalyticsEvent>(
+                AnalyticsEvent.CatalogViewed,
+                AnalyticsEvent.CatalogViewed
+            ),
+            trackingPort.events
+        )
     }
 
     @Test
@@ -132,9 +148,18 @@ class TrackUseCasesTest {
         val albums = MutableStateFlow(initial)
         var refreshResult: Result<Unit> = Result.success(Unit)
         var observeAlbumCalls = 0
+        var observeTracksCalls = 0
+        var observeFavoriteTracksCalls = 0
 
-        override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> =
-            flowOf(PagingData.from(if (favoritesOnly) albums.value.filter { it.isFavorite } else albums.value))
+        override fun observeTracks(): Flow<PagingData<Track>> {
+            observeTracksCalls++
+            return flowOf(PagingData.from(albums.value))
+        }
+
+        override fun observeFavoriteTracks(): Flow<PagingData<Track>> {
+            observeFavoriteTracksCalls++
+            return flowOf(PagingData.from(albums.value.filter { it.isFavorite }))
+        }
 
         override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {
             observeAlbumCalls++

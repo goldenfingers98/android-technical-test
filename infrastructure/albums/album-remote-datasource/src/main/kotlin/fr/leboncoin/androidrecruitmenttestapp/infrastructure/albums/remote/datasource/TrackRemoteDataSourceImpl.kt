@@ -26,15 +26,17 @@ class TrackRemoteDataSourceImpl(
     private val mapper: TrackRemoteMapper
 ) : TrackRemoteDataSource {
 
+
+    override fun observePagedTracks(): Flow<PagingData<Track>> = flow {
+        // Pagination is simulated for demonstration purposes since the static test API does not support paginated requests.
+        emit(PagingData.from(fetchCatalog()))
+    }
+
     override suspend fun fetchCatalog(): List<Track> {
         val tracks: List<TrackResponseDto> = httpClient
             .get(TRACKS_PATH)
             .body()
         return mapper.mapList(tracks)
-    }
-
-    override fun fetchAlbums(): Flow<PagingData<Track>> = flow {
-        emit(PagingData.from(fetchCatalog()))
     }
 
     companion object {

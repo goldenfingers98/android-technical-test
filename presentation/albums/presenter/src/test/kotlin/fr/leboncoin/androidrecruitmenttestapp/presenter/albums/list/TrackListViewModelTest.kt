@@ -52,7 +52,7 @@ class TrackListViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun `default filter is All and queries repository with favoritesOnly false`() = runTest {
+    fun `default filter is All and queries all tracks`() = runTest {
         val repository = FakeAlbumRepository()
         val viewModel = createViewModel(repository)
 
@@ -65,16 +65,21 @@ class TrackListViewModelTest {
             }
             cancelAndIgnoreRemainingEvents()
         }
-        assertEquals(listOf(false), repository.observedFavoritesOnlyArgs.take(1))
+        assertEquals(1, repository.observeTracksCalls)
+        assertEquals(0, repository.observeFavoriteTracksCalls)
     }
 
     @Test
-    fun `onFilterSelected Favorites re-queries with favoritesOnly true and updates uiState`() = runTest {
+    fun `onFilterSelected Favorites re-queries favorite tracks and updates uiState`() = runTest {
         val repository = FakeAlbumRepository()
         val viewModel = createViewModel(repository)
 
         viewModel.uiState.test {
-            awaitItem()
+            val initial = awaitItem()
+            initial.tracks.test {
+                awaitItem()
+                cancelAndIgnoreRemainingEvents()
+            }
             viewModel.onFilterSelected(AlbumFilter.Favorites)
             advanceUntilIdle()
 
@@ -86,7 +91,8 @@ class TrackListViewModelTest {
             }
             cancelAndIgnoreRemainingEvents()
         }
-        assertEquals(true, repository.observedFavoritesOnlyArgs.last())
+        assertEquals(1, repository.observeTracksCalls)
+        assertEquals(1, repository.observeFavoriteTracksCalls)
     }
 
     @Test
@@ -103,7 +109,8 @@ class TrackListViewModelTest {
             }
             cancelAndIgnoreRemainingEvents()
         }
-        assertEquals(listOf(true), repository.observedFavoritesOnlyArgs.take(1))
+        assertEquals(0, repository.observeTracksCalls)
+        assertEquals(1, repository.observeFavoriteTracksCalls)
     }
 
     @Test
@@ -221,15 +228,17 @@ class TrackListViewModelTest {
     ) : TrackRepositoryPort {
         val tracks = MutableStateFlow(initial)
         var refreshResult: Result<Unit> = Result.success(Unit)
-        val observedFavoritesOnlyArgs = mutableListOf<Boolean>()
+        var observeTracksCalls = 0
+        var observeFavoriteTracksCalls = 0
 
-        override fun observeTracks(favoritesOnly: Boolean): Flow<PagingData<Track>> {
-            observedFavoritesOnlyArgs.add(favoritesOnly)
-            return flowOf(
-                PagingData.from(
-                    if (favoritesOnly) tracks.value.filter { it.isFavorite } else tracks.value
-                )
-            )
+        override fun observeTracks(): Flow<PagingData<Track>> {
+            observeTracksCalls++
+            return flowOf(PagingData.from(tracks.value))
+        }
+
+        override fun observeFavoriteTracks(): Flow<PagingData<Track>> {
+            observeFavoriteTracksCalls++
+            return flowOf(PagingData.from(tracks.value.filter { it.isFavorite }))
         }
 
         override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> =

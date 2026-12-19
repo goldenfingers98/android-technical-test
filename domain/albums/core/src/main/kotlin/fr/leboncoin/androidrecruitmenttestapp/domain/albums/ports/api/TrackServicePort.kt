@@ -15,10 +15,14 @@ import kotlinx.coroutines.flow.Flow
  */
 interface TrackServicePort {
     /**
-     * Observes album items as pages, optionally restricted to favorites.
-     * @param favoritesOnly When true, includes only favorite items.
+     * Observes all album items as pages.
      */
-    fun observeTracks(favoritesOnly: Boolean = false): Flow<PagingData<Track>>
+    fun observeTracks(): Flow<PagingData<Track>>
+
+    /**
+     * Observes locally favorite album items as pages.
+     */
+    fun observeFavoriteTracks(): Flow<PagingData<Track>>
 
     /**
      * Observes the state of one album item by Album ID.

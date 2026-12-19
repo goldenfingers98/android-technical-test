@@ -26,7 +26,7 @@ import kotlin.test.assertFailsWith
 class TrackRemoteDataSourceImplTest {
 
     @Test
-    fun `fetchAlbums requests expected endpoint and maps paging items`() = runTest {
+    fun `fetchCatalog requests expected endpoint and maps tracks`() = runTest {
         var requestedUrl: String? = null
         val mockEngine = MockEngine { request ->
             requestedUrl = request.url.toString()
@@ -53,7 +53,7 @@ class TrackRemoteDataSourceImplTest {
             mapper = TrackRemoteMapper()
         )
 
-        val albums = dataSource.fetchAlbums().asSnapshot()
+        val albums = dataSource.observePagedTracks().asSnapshot()
 
         assertEquals(
             "https://leboncoin.github.io/android-technical-test/technical-test.json",
@@ -63,10 +63,11 @@ class TrackRemoteDataSourceImplTest {
         assertEquals(10L, albums.first().id)
         assertEquals(1L, albums.first().albumId)
         assertEquals("Album Ten", albums.first().title)
+
     }
 
     @Test
-    fun `fetchAlbums propagates HTTP error when response is not successful`() = runTest {
+    fun `fetchCatalog propagates HTTP error when response is not successful`() = runTest {
         val mockEngine = MockEngine {
             respond(
                 content = "Internal Server Error",
@@ -80,12 +81,12 @@ class TrackRemoteDataSourceImplTest {
         )
 
         assertFailsWith<ServerResponseException> {
-            dataSource.fetchAlbums().asSnapshot()
+            dataSource.fetchCatalog()
         }
     }
 
     @Test
-    fun `fetchAlbums fails when DTO contains blank required field`() = runTest {
+    fun `fetchCatalog fails when DTO contains blank required field`() = runTest {
         val mockEngine = MockEngine {
             respond(
                 content = """
@@ -110,7 +111,7 @@ class TrackRemoteDataSourceImplTest {
         )
 
         assertFailsWith<IllegalArgumentException> {
-            dataSource.fetchAlbums().asSnapshot()
+            dataSource.fetchCatalog()
         }
     }
 

@@ -8,12 +8,14 @@ package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.datas
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import androidx.paging.map
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.local.TrackLocalDataSource
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.dao.CatalogMetadataDao
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.dao.TrackDao
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.entity.CatalogMetadataEntity
+import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.entity.TrackEntity
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.mapper.TrackLocalMapper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -32,25 +34,24 @@ class TrackLocalDataSourceImpl(
     private val mapper: TrackLocalMapper
 ) : TrackLocalDataSource {
 
-    override fun fetchAlbums(): Flow<PagingData<Track>> = observePagedAlbums(favoritesOnly = false)
+    override fun observePagedTracks(): Flow<PagingData<Track>> =
+        observePagedTracks(trackDao::pagingSourceAll)
 
-    override fun observePagedAlbums(favoritesOnly: Boolean): Flow<PagingData<Track>> {
-        return Pager(
+    override fun observePagedFavoriteTracks(): Flow<PagingData<Track>> =
+        observePagedTracks(trackDao::pagingSourceFavorites)
+
+    private fun observePagedTracks(
+        pagingSourceFactory: () -> PagingSource<Int, TrackEntity>
+    ): Flow<PagingData<Track>> =
+        Pager(
             config = PagingConfig(
                 pageSize = PAGE_SIZE,
                 prefetchDistance = PREFETCH_DISTANCE
             ),
-            pagingSourceFactory = {
-                if (favoritesOnly) {
-                    trackDao.pagingSourceFavorites()
-                } else {
-                    trackDao.pagingSourceAll()
-                }
-            }
+            pagingSourceFactory = pagingSourceFactory
         ).flow.map { pagingData ->
             pagingData.map(mapper::toDomain)
         }
-    }
 
     override fun observeAlbum(id: Long): Flow<Track?> {
         return trackDao.observeById(id).map { entity ->

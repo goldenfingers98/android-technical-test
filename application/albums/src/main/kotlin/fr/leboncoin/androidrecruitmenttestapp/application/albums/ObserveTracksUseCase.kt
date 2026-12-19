@@ -27,6 +27,9 @@ class ObserveTracksUseCase(
      */
     operator fun invoke(filter: TracksFilter = TracksFilter.All): Flow<PagingData<Track>> {
         trackingService.track(AnalyticsEvent.CatalogViewed)
-        return service.observeTracks(favoritesOnly = filter == TracksFilter.Favorites)
+        return when (filter) {
+            TracksFilter.All -> service.observeTracks()
+            TracksFilter.Favorites -> service.observeFavoriteTracks()
+        }
     }
 }
