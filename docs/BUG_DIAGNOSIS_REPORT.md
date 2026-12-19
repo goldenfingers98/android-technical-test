@@ -18,7 +18,7 @@
 | B-14 | Missing `consumer-rules.pro`                  | Missing (`data/build.gradle.kts`)                                                                         | `consumer-rules.pro` in Android library modules                                                                                                               | `infrastructure/albums/*`                                  | `app:assembleDebug`                                               | Implemented |
 | B-15 | Unvalidated DTO fields                        | Present (`data/.../AlbumDto.kt`)                                                                          | `require(...)` validation in `AlbumRemoteMapper`                                                                                                              | `AlbumRemoteMapper.kt`                                     | `AlbumRemoteMapperTest`                                           | Verified    |
 | B-16 | Stale/absent catalog rows                     | Missing (`data/.../AlbumRepository.kt`)                                                                   | `AlbumDao.replaceCatalogPreservingFavorites` deletes absent rows                                                                                              | `AlbumDao.kt`, `AlbumRepositoryAdapter.kt`                 | `AlbumLocalDataSourceImplTest`, `AlbumRepositoryAdapterTest`      | Verified    |
-| B-17 | Domain modeling & naming (`Album` vs `Track`) | Present (`data/.../AlbumDto.kt`, `ui/AlbumItem.kt`)                                                       | Modeled catalog item as `Track` (`id`, `albumId`) and renamed UI/presenter types (`TrackList*`, `TrackDetail*`, `AlbumChip`, `TrackIdChip`, `TrackThumbnail`) | `domain/albums/model/Track.kt`, `presentation/albums/*`    | `TrackTest`, `TrackListViewModelTest`, `TrackDetailViewModelTest` | Verified    |
+| B-17 | Domain modeling & naming (`Album` vs `Track`) | Present (`data/.../AlbumDto.kt`, `ui/AlbumItem.kt`, `app/.../PhotoApp.kt`)                                | Modeled catalog item as `Track` (`id`, `albumId`) and renamed UI/presenter types (`TrackList*`, `TrackDetail*`, `AlbumChip`, `TrackIdChip`, `TrackThumbnail`) | `domain/albums/model/Track.kt`, `presentation/albums/*`    | `TrackTest`, `TrackListViewModelTest`, `TrackDetailViewModelTest` | Verified    |
 
 ## Detailed Cause & Solution
 
@@ -110,5 +110,7 @@
 
 ### B-17: Domain Modeling & Naming (`Album` vs `Track`)
 - **Original Location**: `data/src/main/java/fr/leboncoin/data/network/model/AlbumDto.kt`, `app/src/main/java/fr/leboncoin/androidrecruitmenttestapp/ui/AlbumItem.kt`
-- **Cause**: Each JSON item represents a `Track` belonging to an album (`albumId`), not an `Album` itself. Modeling it as `Album(id, albumGroupingId)` obscured the real domain relationship.
+- **Cause**: Each JSON item represents a `Track` belonging to an album (`albumId`), not an `Album`
+  itself. Modeling it as `Album(id, albumGroupingId)` obscured the real domain relationship.
+  Application name gives the intent of a photo gallery app which could be misleading.
 - **Solution**: Refactored the domain model to `Track(id, albumId, ...)` and aligned UI/presenter types (`TrackList*`, `TrackDetail*`, `AlbumChip`, `TrackIdChip`, `TrackThumbnail`).
