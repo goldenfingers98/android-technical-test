@@ -14,7 +14,8 @@
 - **Ktor & Koin for Future-Proof KMP**:
   - **Ktor Client** (`:infrastructure:http-client`) already abstracts the HTTP engine (`OkHttp` on Android, `Darwin` on iOS) while sharing `ContentNegotiation`, `HttpTimeout`, and `Logging` in `commonMain`.
   - **Koin + Koin Compiler Plugin** (`@Single`, `@Factory`, `@KoinViewModel`, `@Configuration`) works identically across KMP targets, allowing the entire DI graph to be reused on iOS without rewriting service locators.
-- **Room KMP & Paging**: Room 2.8+ with `BundledSQLiteDriver` and `androidx.paging:paging-common` are already KMP-ready, enabling `AlbumDao` and `AlbumLocalDataSourceImpl` to move to `commonMain`.
+- **Room KMP & Paging**: Room 2.8+ with `BundledSQLiteDriver` and `androidx.paging:paging-common`
+  are already KMP-ready, enabling `TrackDao` and `TrackLocalDataSourceImpl` to move to `commonMain`.
 
 ## Phase 3 - Offline Sync, Quality & Release Automation
 - **Background Refresh**: Periodic catalog sync via `WorkManager` with network constraints.

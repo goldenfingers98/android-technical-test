@@ -10,12 +10,12 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.model
 import org.koin.core.annotation.Factory
 
 /**
- * Converts remote album-item records into domain models.
+ * Converts remote track records into domain models.
  */
 @Factory
 class TrackRemoteMapper {
     /**
-     * Converts one remote record into a domain album item.
+     * Converts one remote record into a domain track.
      * @param track Remote response record to validate and convert.
      */
     fun map(track: TrackResponseDto): Track {

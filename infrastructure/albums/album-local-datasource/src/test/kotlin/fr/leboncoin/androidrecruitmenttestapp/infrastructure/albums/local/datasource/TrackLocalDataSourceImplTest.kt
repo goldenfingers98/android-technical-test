@@ -44,14 +44,14 @@ class TrackLocalDataSourceImplTest {
 
     @Test
     fun `observePagedTracks returns deterministic groupingId then id ordering`() = runTest {
-        val albums = listOf(
-            album(id = 3L, groupingId = 2L, title = "B3"),
-            album(id = 2L, groupingId = 1L, title = "A2"),
-            album(id = 1L, groupingId = 1L, title = "A1"),
-            album(id = 4L, groupingId = 2L, title = "B4")
+        val tracks = listOf(
+            track(id = 3L, groupingId = 2L, title = "B3"),
+            track(id = 2L, groupingId = 1L, title = "A2"),
+            track(id = 1L, groupingId = 1L, title = "A1"),
+            track(id = 4L, groupingId = 2L, title = "B4")
         )
 
-        dataSource.replaceCatalogPreservingFavorites(albums)
+        dataSource.replaceCatalogPreservingFavorites(tracks)
 
         val snapshot = dataSource.observePagedTracks().asSnapshot()
         assertEquals(listOf(1L, 2L, 3L, 4L), snapshot.map { it.id })
@@ -61,9 +61,9 @@ class TrackLocalDataSourceImplTest {
     fun `replaceCatalogPreservingFavorites preserves retained favorites and deletes absent rows`() = runTest {
         dataSource.replaceCatalogPreservingFavorites(
             listOf(
-                album(id = 1L, groupingId = 1L, title = "Keep Fav"),
-                album(id = 2L, groupingId = 1L, title = "Delete Fav"),
-                album(id = 3L, groupingId = 1L, title = "Keep NonFav")
+                track(id = 1L, groupingId = 1L, title = "Keep Fav"),
+                track(id = 2L, groupingId = 1L, title = "Delete Fav"),
+                track(id = 3L, groupingId = 1L, title = "Keep NonFav")
             )
         )
         dataSource.setFavorite(id = 1L, isFavorite = true)
@@ -71,9 +71,9 @@ class TrackLocalDataSourceImplTest {
 
         dataSource.replaceCatalogPreservingFavorites(
             listOf(
-                album(id = 1L, groupingId = 1L, title = "Keep Fav Updated"),
-                album(id = 3L, groupingId = 1L, title = "Keep NonFav"),
-                album(id = 4L, groupingId = 2L, title = "New Album")
+                track(id = 1L, groupingId = 1L, title = "Keep Fav Updated"),
+                track(id = 3L, groupingId = 1L, title = "Keep NonFav"),
+                track(id = 4L, groupingId = 2L, title = "New Album")
             )
         )
 
@@ -84,7 +84,7 @@ class TrackLocalDataSourceImplTest {
         assertFalse(snapshot.first { it.id == 3L }.isFavorite)
         assertFalse(snapshot.first { it.id == 4L }.isFavorite)
 
-        dataSource.observeAlbum(2L).test {
+        dataSource.observeTrack(2L).test {
             assertNull(awaitItem())
             cancelAndIgnoreRemainingEvents()
         }
@@ -95,8 +95,8 @@ class TrackLocalDataSourceImplTest {
         runTest {
             dataSource.replaceCatalogPreservingFavorites(
                 listOf(
-                    album(id = 1L, groupingId = 1L, title = "Favorite"),
-                    album(id = 2L, groupingId = 1L, title = "Not Favorite")
+                    track(id = 1L, groupingId = 1L, title = "Favorite"),
+                    track(id = 2L, groupingId = 1L, title = "Not Favorite")
                 )
             )
             dataSource.setFavorite(id = 1L, isFavorite = true)
@@ -111,8 +111,8 @@ class TrackLocalDataSourceImplTest {
     fun `favorites and refresh metadata survive database reopen`() = runTest {
         dataSource.replaceCatalogPreservingFavorites(
             listOf(
-                album(id = 10L, groupingId = 1L, title = "Ten"),
-                album(id = 20L, groupingId = 1L, title = "Twenty")
+                track(id = 10L, groupingId = 1L, title = "Ten"),
+                track(id = 20L, groupingId = 1L, title = "Twenty")
             )
         )
         dataSource.setFavorite(id = 20L, isFavorite = true)
@@ -129,17 +129,17 @@ class TrackLocalDataSourceImplTest {
     }
 
     @Test
-    fun `observeAlbum emits matching album and null for missing id`() = runTest {
+    fun `observeTrack emits matching track and null for missing id`() = runTest {
         dataSource.replaceCatalogPreservingFavorites(
-            listOf(album(id = 5L, groupingId = 1L, title = "Five"))
+            listOf(track(id = 5L, groupingId = 1L, title = "Five"))
         )
 
-        dataSource.observeAlbum(5L).test {
+        dataSource.observeTrack(5L).test {
             assertEquals("Five", awaitItem()?.title)
             cancelAndIgnoreRemainingEvents()
         }
 
-        dataSource.observeAlbum(999L).test {
+        dataSource.observeTrack(999L).test {
             assertNull(awaitItem())
             cancelAndIgnoreRemainingEvents()
         }
@@ -166,7 +166,7 @@ class TrackLocalDataSourceImplTest {
         )
     }
 
-    private fun album(id: Long, groupingId: Long, title: String) = Track(
+    private fun track(id: Long, groupingId: Long, title: String) = Track(
         id = id,
         albumId = groupingId,
         title = title,

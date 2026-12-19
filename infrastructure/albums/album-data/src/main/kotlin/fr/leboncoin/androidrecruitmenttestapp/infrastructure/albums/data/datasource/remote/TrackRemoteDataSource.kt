@@ -13,7 +13,7 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasou
  */
 interface TrackRemoteDataSource : TrackDataSource {
     /**
-     * Fetches and maps the complete remote catalog of album items.
+     * Fetches and maps the complete remote catalog of tracks.
      */
     suspend fun fetchCatalog(): List<Track>
 }

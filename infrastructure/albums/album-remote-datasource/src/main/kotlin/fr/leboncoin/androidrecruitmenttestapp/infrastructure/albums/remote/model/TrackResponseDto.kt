@@ -8,7 +8,7 @@ package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.mode
 import kotlinx.serialization.Serializable
 
 /**
- * Represents one album-item record decoded from the remote catalog JSON.
+ * Represents one track record decoded from the remote catalog JSON.
  */
 @Serializable
 data class TrackResponseDto(

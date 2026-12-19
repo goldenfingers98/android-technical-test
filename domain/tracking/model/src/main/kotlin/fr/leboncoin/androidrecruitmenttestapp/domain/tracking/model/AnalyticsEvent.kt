@@ -6,7 +6,7 @@
 package fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model
 
 /**
- * Describes the analytics events emitted by album catalog use cases.
+ * Describes analytics events emitted by track catalog use cases.
  */
 sealed interface AnalyticsEvent {
     /**
@@ -25,15 +25,15 @@ sealed interface AnalyticsEvent {
     data object CatalogRefreshed : AnalyticsEvent
 
     /**
-     * Records selection of an album item.
-     * @param trackId Album ID of the selected item.
+     * Records selection of a track.
+     * @param trackId Album ID of the selected track.
      */
     data class TrackSelected(val trackId: Long) : AnalyticsEvent
 
     /**
-     * Records an album item's favorite-state change.
-     * @param albumId Album ID of the updated item.
-     * @param isFavorite Whether the item is now favorite.
+     * Records a track's favorite-state change.
+     * @param trackId Album ID of the updated track.
+     * @param isFavorite Whether the track is now favorite.
      */
-    data class FavoriteToggled(val albumId: Long, val isFavorite: Boolean) : AnalyticsEvent
+    data class FavoriteToggled(val trackId: Long, val isFavorite: Boolean) : AnalyticsEvent
 }

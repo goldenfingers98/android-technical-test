@@ -111,7 +111,7 @@ and delegates it through an Infrastructure adapter. The Graphify report identifi
 TARGET will expose:
 
 ```kotlin
-fun observeAlbums(): Flow<PagingData<Album>>
+fun observeTracks(): Flow<PagingData<Track>>
 ```
 
 from the domain repository port and will source paging from Room.
@@ -848,8 +848,8 @@ C-04.
 2. Use "Album ID" for `id` and "Album Grouping ID" for `albumId`.
 3. Define `AlbumRepositoryPort`:
    ```kotlin
-   fun observeAlbums(): Flow<PagingData<Album>>
-   fun observeAlbum(albumId: Long): Flow<Album?>
+   fun observeTracks(): Flow<PagingData<Track>>
+   fun observeTrack(trackId: Long): Flow<Track?>
    suspend fun refreshCatalog(): CatalogRefreshResult
    suspend fun setFavorite(albumId: Long, isFavorite: Boolean): Result<Unit>
    ```
@@ -969,7 +969,7 @@ C-05.
    ```kotlin
    fun observePagedTracks(): Flow<PagingData<Track>>
    fun observePagedFavoriteTracks(): Flow<PagingData<Track>>
-   fun observeAlbum(id: Long): Flow<Album?>
+   fun observeTrack(trackId: Long): Flow<Track?>
    suspend fun setFavorite(id: Long, isFavorite: Boolean)
    suspend fun replaceCatalogPreservingFavorites(items: List<Album>)
    suspend fun lastSuccessfulRefresh(): Instant?
@@ -1083,18 +1083,20 @@ C-05, C-08.
 - REFERENCE Graphify nodes `ListAvailableTagsUseCase`, `GetTaskByIdUseCase`.
 
 **Files to create/modify**
-- `application/albums/.../ObserveAlbumsUseCase.kt`
-- `application/albums/.../RefreshAlbumsUseCase.kt`
-- `application/albums/.../ObserveAlbumUseCase.kt`
-- `application/albums/.../SetAlbumFavoriteUseCase.kt`
-- `application/albums/.../TrackAlbumAnalyticsEventUseCase.kt` (or equivalent event-forwarding use case)
-- `application/albums/.../AlbumsUseCaseModule.kt`
-- Unit tests plus `FakeAlbumRepository`.
+
+- `application/albums/.../ObserveTracksUseCase.kt`
+- `application/albums/.../ObserveFavoriteTracksUseCase.kt`
+- `application/albums/.../RefreshTracksUseCase.kt`
+- `application/albums/.../ObserveTrackUseCase.kt`
+- `application/albums/.../SetTrackFavoriteUseCase.kt`
+- `application/albums/.../TracksUseCaseModule.kt`
+- Unit tests plus `FakeTrackRepository`.
 
 **Step-by-step instructions**
 1. Keep use cases single-purpose and constructor-injected.
-2. Pass `Flow<PagingData<Album>>` through `ObserveAlbumsUseCase`.
-3. Inject the domain `AnalyticsPort` into the application-level event use case; analytics events must be emitted through this use case rather than directly from UI or infrastructure.
+2. Pass `Flow<PagingData<Track>>` through `ObserveTracksUseCase`; use `ObserveFavoriteTracksUseCase`
+   for favorite tracks.
+3. Emit analytics events from application use cases rather than directly from UI or infrastructure.
 4. Add validation for invalid Album IDs in detail/favorite use cases.
 5. Use fakes rather than mocks.
 6. Test delegation, invalid IDs, refresh success/failure, favorite propagation, and analytics event forwarding.
@@ -1142,7 +1144,7 @@ C-09.
 - `presentation/albums/ui/.../view/list/AlbumListEventHandler.kt`
 - `presentation/albums/ui/.../view/list/AlbumListItemUi.kt`
 - `.../AlbumsPresenterModule.kt`
-- Tests and `FakeAlbumRepository`.
+- Tests and `FakeTrackRepository`.
 
 **Step-by-step instructions**
 1. Expose exactly one public `StateFlow<AlbumListUiState>` from the ViewModel.
@@ -1203,7 +1205,7 @@ C-09, C-10.
 **Step-by-step instructions**
 1. Keep Navigation 3 destination keys and entry providers in `:app`; the presenter must not own navigation wiring.
 2. The app's detail entry provider resolves `AlbumDetailViewModel` through Koin and passes the key's `albumId` using `parametersOf(key.albumId)`.
-3. Observe `ObserveAlbumUseCase(albumId)` only; do not call catalog refresh.
+3. Observe `ObserveTrackUseCase(trackId)` only; do not call catalog refresh.
 4. Keep `AlbumDetailUiState` and its stable event-handler contract in `:presentation:albums:ui`; presenter maps domain data into that model.
 5. Render explicit Loading, Content, NotFound, and Error states through the presenter-owned stateful `AlbumDetailScreen`.
 6. Favorite toggles use the same application use case as list so Room invalidation updates both screens.

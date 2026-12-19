@@ -6,7 +6,7 @@
 package fr.leboncoin.androidrecruitmenttestapp.domain.albums.model
 
 /**
- * Represents one catalog album item, including its Album ID, Album Grouping ID, artwork, and favorite state.
+ * Represents one catalog track, including its Album ID, Album Grouping ID, artwork, and favorite state.
  */
 data class Track(
     val id: Long,

@@ -10,7 +10,7 @@ import org.koin.core.annotation.Configuration
 import org.koin.core.annotation.Module
 
 /**
- * Registers the album catalog use cases with Koin.
+ * Registers the track catalog use cases with Koin.
  */
 @Module
 @ComponentScan

@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.flow
 import org.koin.core.annotation.Single
 
 /**
- * Fetches the catalog JSON over Ktor and maps it into domain album items.
+ * Fetches the catalog JSON over Ktor and maps it into domain tracks.
  */
 @Single
 class TrackRemoteDataSourceImpl(

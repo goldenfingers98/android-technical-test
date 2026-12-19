@@ -20,21 +20,21 @@ interface TrackLocalDataSource : TrackDataSource {
     fun observePagedFavoriteTracks(): Flow<PagingData<Track>>
 
     /**
-     * Observes one locally stored album item by Album ID.
-     * @param id Album ID of the item to observe.
+     * Observes one locally stored track by Track ID.
+     * @param id Track ID of the item to observe.
      */
-    fun observeAlbum(id: Long): Flow<Track?>
+    fun observeTrack(id: Long): Flow<Track?>
 
     /**
-     * Persists favorite state for one locally stored album item.
-     * @param id Album ID of the item to update.
+     * Persists favorite state for one locally stored track.
+     * @param id Track ID of the item to update.
      * @param isFavorite Whether the item should be favorite.
      */
     suspend fun setFavorite(id: Long, isFavorite: Boolean)
 
     /**
-     * Replaces catalog rows while retaining favorites for items still present in the new catalog.
-     * @param items Items from the successful authoritative catalog response.
+     * Replaces catalog rows while retaining favorites for tracks still present in the new catalog.
+     * @param items Tracks from the successful authoritative catalog response.
      */
     suspend fun replaceCatalogPreservingFavorites(items: List<Track>)
 

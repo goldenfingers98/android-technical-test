@@ -10,12 +10,12 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail.TrackDetailU
 import org.koin.core.annotation.Factory
 
 /**
- * Maps domain album items into the detail screen display model.
+ * Maps domain tracks into the detail screen display model.
  */
 @Factory
 class TrackDetailPresenterMapper {
     /**
-     * Maps an album item into the detail UI model, formatting its identifiers for display.
+     * Maps a track into the detail UI model, formatting its identifiers for display.
      * @param track Domain item to present.
      */
     fun toUi(track: Track): TrackDetailUi = TrackDetailUi(

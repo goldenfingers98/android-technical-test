@@ -15,8 +15,8 @@ import org.koin.core.annotation.Factory
 @Factory
 class TrackListPresenterMapper {
     /**
-     * Maps an album item into the immutable list-row UI model.
-     * @param track Domain item to present.
+     * Maps a track into the immutable list-row UI model.
+     * @param track Domain track to present.
      */
     fun toUi(track: Track): TrackListItemUi = TrackListItemUi(
         id = track.id,

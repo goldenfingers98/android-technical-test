@@ -21,9 +21,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListFilter
 import kotlinx.serialization.Serializable
 
 /**
@@ -32,7 +32,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class TrackListDestination(
-    val initialFilter: AlbumFilter = AlbumFilter.All
+    val initialFilter: TrackListFilter = TrackListFilter.All
 ) : NavKey
 
 /**

@@ -16,7 +16,7 @@ class TrackRemoteMapperTest {
     private val mapper = TrackRemoteMapper()
 
     @Test
-    fun `map returns domain Album for valid DTO`() {
+    fun `map returns domain Track for valid DTO`() {
         val dto = TrackResponseDto(
             id = 1L,
             albumId = 2L,
@@ -25,14 +25,14 @@ class TrackRemoteMapperTest {
             thumbnailUrl = "https://via.placeholder.com/150/92c952"
         )
 
-        val album = mapper.map(dto)
+        val track = mapper.map(dto)
 
-        assertEquals(1L, album.id)
-        assertEquals(2L, album.albumId)
-        assertEquals("accusamus beatae ad facilis cum similique qui sunt", album.title)
-        assertEquals("https://via.placeholder.com/600/92c952", album.imageUrl)
-        assertEquals("https://via.placeholder.com/150/92c952", album.thumbnailUrl)
-        assertFalse(album.isFavorite)
+        assertEquals(1L, track.id)
+        assertEquals(2L, track.albumId)
+        assertEquals("accusamus beatae ad facilis cum similique qui sunt", track.title)
+        assertEquals("https://via.placeholder.com/600/92c952", track.imageUrl)
+        assertEquals("https://via.placeholder.com/150/92c952", track.thumbnailUrl)
+        assertFalse(track.isFavorite)
     }
 
     @Test

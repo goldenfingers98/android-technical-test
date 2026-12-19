@@ -60,7 +60,7 @@ fun TrackListContent(
     eventHandler: TrackListEventHandler
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        AlbumFilterChips(
+        TrackListFilterChips(
             selectedFilter = uiState.selectedFilter,
             onFilterSelected = eventHandler::onFilterSelected
         )
@@ -78,10 +78,10 @@ fun TrackListContent(
 }
 
 @Composable
-private fun AlbumFilterChips(
+private fun TrackListFilterChips(
     modifier: Modifier = Modifier,
-    selectedFilter: AlbumFilter,
-    onFilterSelected: (AlbumFilter) -> Unit
+    selectedFilter: TrackListFilter,
+    onFilterSelected: (TrackListFilter) -> Unit
 ) {
     SingleChoiceSegmentedButtonRow(
         modifier = modifier
@@ -89,14 +89,14 @@ private fun AlbumFilterChips(
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         SegmentedButton(
-            selected = selectedFilter == AlbumFilter.All,
-            onClick = { onFilterSelected(AlbumFilter.All) },
+            selected = selectedFilter == TrackListFilter.All,
+            onClick = { onFilterSelected(TrackListFilter.All) },
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             label = { Text(text = stringResource(R.string.tracks_filter_all)) }
         )
         SegmentedButton(
-            selected = selectedFilter == AlbumFilter.Favorites,
-            onClick = { onFilterSelected(AlbumFilter.Favorites) },
+            selected = selectedFilter == TrackListFilter.Favorites,
+            onClick = { onFilterSelected(TrackListFilter.Favorites) },
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             label = { Text(text = stringResource(R.string.tracks_filter_favorites)) }
         )
@@ -164,7 +164,7 @@ private fun TrackListBody(
             EmptyContent(
                 modifier = modifier,
                 message = stringResource(
-                    if (uiState.selectedFilter == AlbumFilter.Favorites) {
+                    if (uiState.selectedFilter == TrackListFilter.Favorites) {
                         R.string.tracks_empty_favorites
                     } else {
                         R.string.tracks_empty
@@ -263,13 +263,13 @@ private fun TrackListContentPreview() {
         TrackListContent(
             uiState = TrackListUiState(
                 tracks = flowOf(PagingData.from(sampleItems)),
-                selectedFilter = AlbumFilter.All,
+                selectedFilter = TrackListFilter.All,
                 syncState = TrackListSyncState.Idle
             ),
             eventHandler = object : TrackListEventHandler {
                 override fun onTrackClick(trackId: Long) = Unit
                 override fun onToggleFavorite(trackId: Long, isFavorite: Boolean) = Unit
-                override fun onFilterSelected(filter: AlbumFilter) = Unit
+                override fun onFilterSelected(filter: TrackListFilter) = Unit
                 override fun onRefresh() = Unit
                 override fun onRetry() = Unit
             }

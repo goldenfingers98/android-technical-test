@@ -14,26 +14,26 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.ent
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Provides Room queries and transactional catalog updates for album items.
+ * Provides Room queries and transactional catalog updates for tracks.
  */
 @Dao
 interface TrackDao {
 
     /**
-     * Creates a paging source for all items ordered by Album ID and Track ID.
+     * Creates a paging source for all tracks ordered by Album ID and Track ID.
      */
     @Query("SELECT * FROM tracks ORDER BY albumId ASC, id ASC")
     fun pagingSourceAll(): PagingSource<Int, TrackEntity>
 
     /**
-     * Creates a paging source for favorites ordered by Album ID and Track ID.
+     * Creates a paging source for favorite tracks ordered by Album ID and Track ID.
      */
     @Query("SELECT * FROM tracks WHERE isFavorite = 1 ORDER BY albumId ASC, id ASC")
     fun pagingSourceFavorites(): PagingSource<Int, TrackEntity>
 
     /**
      * Observes the local row for a given Track ID, or null when it is absent.
-     * @param id Album ID to observe.
+     * @param id Track ID to observe.
      */
     @Query("SELECT * FROM tracks WHERE id = :id")
     fun observeById(id: Long): Flow<TrackEntity?>

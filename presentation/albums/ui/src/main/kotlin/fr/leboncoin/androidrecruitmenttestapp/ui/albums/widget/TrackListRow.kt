@@ -36,12 +36,12 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListItemU
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
 /**
- * Defines click and favorite actions for one album-item row.
+ * Defines click and favorite actions for one track row.
  */
 @Stable
 interface TrackListRowEventHandler {
     /**
-     * Requests opening the album item represented by this row.
+     * Requests opening the track represented by this row.
      */
     fun onClick()
 
@@ -52,7 +52,7 @@ interface TrackListRowEventHandler {
 }
 
 /**
- * Displays one clickable album-item row with artwork, identifiers, and favorite control.
+ * Displays one clickable track row with artwork, identifiers, and favorite control.
  * @param uiState Display-ready item fields.
  * @param eventHandler Receives row click and favorite actions.
  */

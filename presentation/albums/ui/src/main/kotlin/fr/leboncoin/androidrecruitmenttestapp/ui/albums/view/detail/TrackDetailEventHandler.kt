@@ -8,7 +8,7 @@ package fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.detail
 import androidx.compose.runtime.Stable
 
 /**
- * Defines user actions available from the album-item detail content.
+ * Defines user actions available from the track detail content.
  */
 @Stable
 interface TrackDetailEventHandler {

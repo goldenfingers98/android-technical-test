@@ -61,7 +61,7 @@ class TrackDetailViewModelTest {
             thumbnailUrl = "https://example.com/thumb/10.png",
             isFavorite = false
         )
-        val repository = FakeAlbumRepository(initial = listOf(track))
+        val repository = FakeTrackRepository(initial = listOf(track))
         val viewModel = createViewModel(trackId = 10L, repository = repository)
 
         advanceUntilIdle()
@@ -78,7 +78,7 @@ class TrackDetailViewModelTest {
 
     @Test
     fun `missing trackId emits NotFound`() = runTest {
-        val repository = FakeAlbumRepository()
+        val repository = FakeTrackRepository()
         val viewModel = createViewModel(trackId = 999L, repository = repository)
 
         advanceUntilIdle()
@@ -99,7 +99,7 @@ class TrackDetailViewModelTest {
             thumbnailUrl = "https://example.com/thumb/5.png",
             isFavorite = false
         )
-        val repository = FakeAlbumRepository(initial = listOf(track))
+        val repository = FakeTrackRepository(initial = listOf(track))
         val tracking = FakeTrackingPort()
         val viewModel = createViewModel(trackId = 5L, repository = repository, tracking = tracking)
         advanceUntilIdle()
@@ -129,20 +129,20 @@ class TrackDetailViewModelTest {
 
     private fun createViewModel(
         trackId: Long,
-        repository: FakeAlbumRepository,
+        repository: FakeTrackRepository,
         tracking: FakeTrackingPort = FakeTrackingPort()
     ): TrackDetailViewModel {
         val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(tracking)
         return TrackDetailViewModel(
             trackId = trackId,
-            observeAlbumUseCase = ObserveTrackUseCase(service, trackingService),
-            setAlbumFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
+            observeTrackUseCase = ObserveTrackUseCase(service, trackingService),
+            setTrackFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
             mapper = TrackDetailPresenterMapper()
         )
     }
 
-    private class FakeAlbumRepository(
+    private class FakeTrackRepository(
         initial: List<Track> = emptyList()
     ) : TrackRepositoryPort {
         val tracks = MutableStateFlow(initial)

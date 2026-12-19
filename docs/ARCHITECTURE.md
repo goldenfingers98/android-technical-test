@@ -22,8 +22,9 @@ infrastructure:albums:album-remote-datasource -> infrastructure:albums:album-dat
   ports (`TrackRepositoryPort`, `TrackingPort`), and domain services (`TrackServiceImpl`,
   `TrackingServiceImpl`). No Android, Room, Ktor, or Compose imports.
 - **Application (`:application:albums`)**: Pure Kotlin/JVM module. Owns single-purpose use cases
-  (`ObserveTracksUseCase`, `RefreshTracksUseCase`, `ObserveTrackUseCase`, `SetTrackFavoriteUseCase`)
-  and `TracksFilter`, orchestrating `TrackServicePort` and `TrackingServicePort`.
+  (`ObserveTracksUseCase`, `ObserveFavoriteTracksUseCase`, `RefreshTracksUseCase`,
+  `ObserveTrackUseCase`, `SetTrackFavoriteUseCase`), orchestrating `TrackServicePort` and
+  `TrackingServicePort`.
 - **Infrastructure (`:infrastructure:http-client`, `:infrastructure:albums:album-data`,
   `:infrastructure:albums:album-local-datasource`,
   `:infrastructure:albums:album-remote-datasource`)**: Implements outbound ports. `album-data` owns
@@ -32,7 +33,9 @@ infrastructure:albums:album-remote-datasource -> infrastructure:albums:album-dat
 - **Presentation (`:presentation:ui-kit`, `:presentation:albums:ui`, `:presentation:albums:presenter`)**:
   - **Pattern (MVVM + Unidirectional Data Flow / UDF)**: Each screen is split into a stateful `*Screen` + `ViewModel` in `albums:presenter` and a stateless `*Content` in `albums:ui`. The `ViewModel` implements the `@Stable` `*EventHandler` contract, exposes a single `StateFlow<UiState>` (combined via `stateIn(WhileSubscribed(5_000))`), and emits one-off side effects (such as snackbar errors) through a `Channel`-backed `Flow<Effect>`. User actions flow up through `*EventHandler` methods, and immutable `@Immutable` UI state flows down to stateless composables.
   - `ui-kit`: Shared `AlbumsTheme` (dynamic color on Android 12+), `Navigator` interface, and `LoadingContent` / `ErrorContent` / `EmptyContent`.
-  - `albums:ui`: Stateless `@Composable` views, widgets, components, `@Immutable` UI states (`TrackListUiState`, `TrackDetailUiState`), and `@Stable` event-handler interfaces (`TrackListEventHandler`, `TrackDetailEventHandler`).
+  - `albums:ui`: Stateless `@Composable` views, widgets, components, `@Immutable` UI states
+    (`TrackListUiState`, `TrackDetailUiState`), `TrackListFilter`, and `@Stable` event-handler
+    interfaces (`TrackListEventHandler`, `TrackDetailEventHandler`).
   - `albums:presenter`: ViewModels (`TrackListViewModel`, `FavoriteTracksViewModel`, `TrackDetailViewModel`), `NavKey` destinations (`TrackListDestination`, `FavoriteTracksDestination`, `TrackDetailDestination`), and stateful `*Screen` composables.
 - **Composition Root (`:app`)**: `AlbumsApp` (`@KoinApplication`), `MainActivity` (single launcher activity), `NavigationHost` (Navigation 3 + Material 3 Adaptive `ListDetailSceneStrategy`), `NavigatorImpl`, `NavigationModule`, and `TrackingModule`.
 

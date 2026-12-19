@@ -11,7 +11,7 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.api.Tracking
 import org.koin.core.annotation.Factory
 
 /**
- * Changes an album item favorite and records the change after persistence succeeds.
+ * Changes a track's favorite state and records the change after persistence succeeds.
  */
 @Factory
 class SetTrackFavoriteUseCase(
@@ -20,12 +20,12 @@ class SetTrackFavoriteUseCase(
 ) {
     /**
      * Sets favorite state and emits an analytics event only after a successful update.
-     * @param albumId Album ID of the item to update.
-     * @param isFavorite Whether the item should be favorite.
+     * @param trackId Album ID of the track to update.
+     * @param isFavorite Whether the track should be favorite.
      */
-    suspend operator fun invoke(albumId: Long, isFavorite: Boolean): Result<Unit> {
-        return service.setFavorite(albumId, isFavorite).onSuccess {
-            trackingService.track(AnalyticsEvent.FavoriteToggled(albumId, isFavorite))
+    suspend operator fun invoke(trackId: Long, isFavorite: Boolean): Result<Unit> {
+        return service.setFavorite(trackId, isFavorite).onSuccess {
+            trackingService.track(AnalyticsEvent.FavoriteToggled(trackId, isFavorite))
         }
     }
 }

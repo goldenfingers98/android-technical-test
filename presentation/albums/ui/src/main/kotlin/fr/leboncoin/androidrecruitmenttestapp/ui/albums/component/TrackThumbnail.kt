@@ -32,7 +32,7 @@ data class TrackThumbnailUi(
 )
 
 /**
- * Loads and crops album-item artwork, showing a placeholder when loading fails.
+ * Loads and crops track artwork, showing a placeholder when loading fails.
  * @param uiState Artwork URL and accessibility description.
  */
 @Composable

@@ -49,7 +49,7 @@ class FavoriteTracksViewModelTest {
         val trackingService = TrackingServiceImpl(FakeTrackingPort())
         val viewModel = FavoriteTracksViewModel(
             observeFavoriteTracksUseCase = ObserveFavoriteTracksUseCase(service, trackingService),
-            setAlbumFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
+            setTrackFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
             mapper = TrackListPresenterMapper(),
             navigator = FakeNavigator()
         )

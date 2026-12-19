@@ -14,7 +14,7 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.kit.components.CustomChip
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
 /**
- * Displays an album item’s Album ID in a compact chip.
+ * Displays a track’s Album ID in a compact chip.
  * @param trackId Display-formatted Album ID.
  */
 @Composable

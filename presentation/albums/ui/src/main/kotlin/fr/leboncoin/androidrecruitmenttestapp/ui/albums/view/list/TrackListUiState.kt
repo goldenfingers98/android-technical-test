@@ -44,9 +44,9 @@ sealed interface TrackListSyncState {
 }
 
 /**
- * Selects all catalog items or only items marked as favorites.
+ * Selects all tracks or only tracks marked as favorites.
  */
-enum class AlbumFilter {
+enum class TrackListFilter {
     All,
     Favorites
 }
@@ -65,6 +65,6 @@ enum class TrackListError {
 @Immutable
 data class TrackListUiState(
     val tracks: Flow<PagingData<TrackListItemUi>> = emptyFlow(),
-    val selectedFilter: AlbumFilter = AlbumFilter.All,
+    val selectedFilter: TrackListFilter = TrackListFilter.All,
     val syncState: TrackListSyncState = TrackListSyncState.Idle
 )

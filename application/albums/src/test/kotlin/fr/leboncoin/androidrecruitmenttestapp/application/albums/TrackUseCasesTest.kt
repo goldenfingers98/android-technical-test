@@ -97,20 +97,20 @@ class TrackUseCasesTest {
             assertIs<IllegalArgumentException>(state.error)
             awaitComplete()
         }
-        assertEquals(0, repository.observeAlbumCalls)
+        assertEquals(0, repository.observeTrackCalls)
         assertEquals(emptyList<AnalyticsEvent>(), trackingPort.events)
     }
 
     @Test
     fun `ObserveTrackUseCase delegates for valid positive id`() = runTest {
-        val album = Track(
+        val track = Track(
             id = 42L,
             albumId = 1L,
             title = "Forty Two",
             imageUrl = "https://example.com/42.png",
             thumbnailUrl = "https://example.com/thumb/42.png"
         )
-        val repository = FakeTrackRepository(initial = listOf(album))
+        val repository = FakeTrackRepository(initial = listOf(track))
         val service = TrackServiceImpl(repository)
         val trackingPort = FakeTrackingPort()
         val useCase = ObserveTrackUseCase(service, TrackingServiceImpl(trackingPort))
@@ -118,16 +118,16 @@ class TrackUseCasesTest {
         useCase(42L).test {
             val state = awaitItem()
             assertIs<ResourceState.Success<Track>>(state)
-            assertEquals(album, state.data)
+            assertEquals(track, state.data)
             cancelAndIgnoreRemainingEvents()
         }
-        assertEquals(1, repository.observeAlbumCalls)
+        assertEquals(1, repository.observeTrackCalls)
         assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.TrackSelected(42L)), trackingPort.events)
     }
 
     @Test
     fun `SetTrackFavoriteUseCase validates id, updates favorite, and tracks FavoriteToggled`() = runTest {
-        val album = Track(
+        val track = Track(
             id = 7L,
             albumId = 1L,
             title = "Seven",
@@ -135,7 +135,7 @@ class TrackUseCasesTest {
             thumbnailUrl = "https://example.com/thumb/7.png",
             isFavorite = false
         )
-        val repository = FakeTrackRepository(initial = listOf(album))
+        val repository = FakeTrackRepository(initial = listOf(track))
         val trackingPort = FakeTrackingPort()
         val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(trackingPort)
@@ -147,32 +147,32 @@ class TrackUseCasesTest {
 
         val valid = useCase(7L, true)
         assertTrue(valid.isSuccess)
-        assertEquals(true, repository.albums.value.single().isFavorite)
+        assertEquals(true, repository.tracks.value.single().isFavorite)
         assertEquals(listOf<AnalyticsEvent>(AnalyticsEvent.FavoriteToggled(7L, true)), trackingPort.events)
     }
 
     private class FakeTrackRepository(
         initial: List<Track> = emptyList()
     ) : TrackRepositoryPort {
-        val albums = MutableStateFlow(initial)
+        val tracks = MutableStateFlow(initial)
         var refreshResult: Result<Unit> = Result.success(Unit)
-        var observeAlbumCalls = 0
+        var observeTrackCalls = 0
         var observeTracksCalls = 0
         var observeFavoriteTracksCalls = 0
 
         override fun observeTracks(): Flow<PagingData<Track>> {
             observeTracksCalls++
-            return flowOf(PagingData.from(albums.value))
+            return flowOf(PagingData.from(tracks.value))
         }
 
         override fun observeFavoriteTracks(): Flow<PagingData<Track>> {
             observeFavoriteTracksCalls++
-            return flowOf(PagingData.from(albums.value.filter { it.isFavorite }))
+            return flowOf(PagingData.from(tracks.value.filter { it.isFavorite }))
         }
 
         override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {
-            observeAlbumCalls++
-            return albums.map { list ->
+            observeTrackCalls++
+            return tracks.map { list ->
                 val found = list.find { it.id == trackId }
                 if (found != null) ResourceState.Success(found)
                 else ResourceState.Error(NoSuchElementException("Not found"))
@@ -182,7 +182,7 @@ class TrackUseCasesTest {
         override suspend fun refreshCatalog(): Result<Unit> = refreshResult
 
         override suspend fun setFavorite(trackId: Long, isFavorite: Boolean): Result<Unit> {
-            albums.value = albums.value.map {
+            tracks.value = tracks.value.map {
                 if (it.id == trackId) it.copy(isFavorite = isFavorite) else it
             }
             return Result.success(Unit)

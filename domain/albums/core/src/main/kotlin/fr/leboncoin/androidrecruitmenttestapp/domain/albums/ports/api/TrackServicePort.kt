@@ -11,21 +11,21 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Defines the domain operations available to application use cases for album items.
+ * Defines the domain operations available to application use cases for tracks.
  */
 interface TrackServicePort {
     /**
-     * Observes all album items as pages.
+     * Observes all tracks as pages.
      */
     fun observeTracks(): Flow<PagingData<Track>>
 
     /**
-     * Observes locally favorite album items as pages.
+     * Observes locally favorite tracks as pages.
      */
     fun observeFavoriteTracks(): Flow<PagingData<Track>>
 
     /**
-     * Observes the state of one album item by Album ID.
+     * Observes the state of one track by Album ID.
      * @param trackId Album ID of the item to observe.
      */
     fun observeTrack(trackId: Long): Flow<ResourceState<Track>>
@@ -36,7 +36,7 @@ interface TrackServicePort {
     suspend fun refreshCatalog(): Result<Unit>
 
     /**
-     * Sets the favorite state for one album item.
+     * Sets the favorite state for one track.
      * @param trackId Album ID of the item to update.
      * @param isFavorite Whether the item should be favorite.
      */

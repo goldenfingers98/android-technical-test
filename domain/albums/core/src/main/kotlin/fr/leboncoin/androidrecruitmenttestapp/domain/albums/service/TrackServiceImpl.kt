@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.koin.core.annotation.Single
 
 /**
- * Validates album-item identifiers and delegates domain operations to the repository port.
+ * Validates track identifiers and delegates domain operations to the repository port.
  */
 @Single(binds = [TrackServicePort::class])
 class TrackServiceImpl(

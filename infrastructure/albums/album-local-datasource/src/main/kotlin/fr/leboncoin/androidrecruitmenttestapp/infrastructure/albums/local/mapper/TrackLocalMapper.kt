@@ -10,12 +10,12 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.local.db.ent
 import org.koin.core.annotation.Factory
 
 /**
- * Converts album items between domain models and Room entities.
+ * Converts tracks between domain models and Room entities.
  */
 @Factory
 class TrackLocalMapper {
     /**
-     * Converts a Room row into the domain album-item model.
+     * Converts a Room row into a domain track.
      * @param entity Persisted row to convert.
      */
     fun toDomain(entity: TrackEntity): Track = Track(
@@ -28,8 +28,8 @@ class TrackLocalMapper {
     )
 
     /**
-     * Converts a domain album item into a Room row.
-     * @param track Domain item to convert.
+     * Converts a domain track into a Room row.
+     * @param track Domain track to convert.
      */
     fun toEntity(track: Track): TrackEntity = TrackEntity(
         id = track.id,
@@ -41,8 +41,8 @@ class TrackLocalMapper {
     )
 
     /**
-     * Converts a collection of domain items into Room rows.
-     * @param tracks Items to convert.
+     * Converts a collection of domain tracks into Room rows.
+     * @param tracks Tracks to convert.
      */
     fun toEntities(tracks: List<Track>): List<TrackEntity> = tracks.map(::toEntity)
 }

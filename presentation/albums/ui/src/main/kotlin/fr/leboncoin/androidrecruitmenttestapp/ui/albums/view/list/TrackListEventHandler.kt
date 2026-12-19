@@ -13,14 +13,14 @@ import androidx.compose.runtime.Stable
 @Stable
 interface TrackListEventHandler {
     /**
-     * Requests navigation to the selected album item.
-     * @param trackId Album ID of the selected item.
+     * Requests navigation to the selected track.
+     * @param trackId Track ID of the selected item.
      */
     fun onTrackClick(trackId: Long)
 
     /**
      * Requests a favorite-state change for an item.
-     * @param trackId Album ID of the item to update.
+     * @param trackId Track ID of the item to update.
      * @param isFavorite The desired favorite state.
      */
     fun onToggleFavorite(trackId: Long, isFavorite: Boolean)
@@ -29,7 +29,7 @@ interface TrackListEventHandler {
      * Requests a change to the catalog filter.
      * @param filter Filter selected by the user.
      */
-    fun onFilterSelected(filter: AlbumFilter)
+    fun onFilterSelected(filter: TrackListFilter)
 
     /**
      * Requests a catalog refresh.

@@ -231,33 +231,33 @@ class TrackRepositoryAdapterTest {
         initial: List<Track> = emptyList(),
         private val observeTrackFailure: Throwable? = null
     ) : TrackLocalDataSource {
-        private val albumsFlow = MutableStateFlow(initial)
+        private val tracksFlow = MutableStateFlow(initial)
         private var lastRefreshMs: Long? = null
 
         override fun observePagedTracks(): Flow<PagingData<Track>> =
-            albumsFlow.take(1).map { PagingData.from(it) }
+            tracksFlow.take(1).map { PagingData.from(it) }
 
         override fun observePagedFavoriteTracks(): Flow<PagingData<Track>> =
-            albumsFlow.take(1).map { list ->
+            tracksFlow.take(1).map { list ->
                 PagingData.from(list.filter { it.isFavorite })
             }
 
-        override fun observeAlbum(id: Long): Flow<Track?> {
+        override fun observeTrack(id: Long): Flow<Track?> {
             observeTrackFailure?.let { failure ->
                 return flow { throw failure }
             }
-            return albumsFlow.map { list -> list.find { it.id == id } }
+            return tracksFlow.map { list -> list.find { it.id == id } }
         }
 
         override suspend fun setFavorite(id: Long, isFavorite: Boolean) {
-            albumsFlow.value = albumsFlow.value.map {
+            tracksFlow.value = tracksFlow.value.map {
                 if (it.id == id) it.copy(isFavorite = isFavorite) else it
             }
         }
 
         override suspend fun replaceCatalogPreservingFavorites(items: List<Track>) {
-            val favoriteIds = albumsFlow.value.filter { it.isFavorite }.map { it.id }.toSet()
-            albumsFlow.value = items.map { it.copy(isFavorite = it.id in favoriteIds) }
+            val favoriteIds = tracksFlow.value.filter { it.isFavorite }.map { it.id }.toSet()
+            tracksFlow.value = items.map { it.copy(isFavorite = it.id in favoriteIds) }
         }
 
         override suspend fun lastSuccessfulRefreshEpochMs(): Long? = lastRefreshMs

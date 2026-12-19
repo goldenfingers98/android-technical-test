@@ -13,9 +13,9 @@ import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveFavorite
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.list.TrackListPresenterMapper
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEventHandler
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListSyncState
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListUiState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
@@ -33,7 +33,7 @@ import org.koin.core.annotation.KoinViewModel
 @KoinViewModel
 class FavoriteTracksViewModel(
     observeFavoriteTracksUseCase: ObserveFavoriteTracksUseCase,
-    private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
+    private val setTrackFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackListPresenterMapper,
     private val navigator: Navigator
 ) : ViewModel(), TrackListEventHandler {
@@ -45,7 +45,7 @@ class FavoriteTracksViewModel(
     private val _uiState = MutableStateFlow(
         TrackListUiState(
             tracks = pagingFlow,
-            selectedFilter = AlbumFilter.Favorites,
+            selectedFilter = TrackListFilter.Favorites,
             syncState = TrackListSyncState.Idle
         )
     )
@@ -55,15 +55,15 @@ class FavoriteTracksViewModel(
         navigator.navigateTo(TrackDetailDestination(trackId))
     }
 
-    override fun onFilterSelected(filter: AlbumFilter) {
-        if (filter == AlbumFilter.All) {
+    override fun onFilterSelected(filter: TrackListFilter) {
+        if (filter == TrackListFilter.All) {
             navigator.goBack()
         }
     }
 
     override fun onToggleFavorite(trackId: Long, isFavorite: Boolean) {
         viewModelScope.launch {
-            if (setAlbumFavoriteUseCase(trackId, isFavorite).isFailure) {
+            if (setTrackFavoriteUseCase(trackId, isFavorite).isFailure) {
                 _uiState.update { it.copy(syncState = TrackListSyncState.Error(TrackListError.FavoriteUpdateFailed)) }
             }
         }

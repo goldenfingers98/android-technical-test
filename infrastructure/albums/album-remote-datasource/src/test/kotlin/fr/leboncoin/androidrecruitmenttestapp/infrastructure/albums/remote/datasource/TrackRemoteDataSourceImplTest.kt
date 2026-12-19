@@ -53,16 +53,16 @@ class TrackRemoteDataSourceImplTest {
             mapper = TrackRemoteMapper()
         )
 
-        val albums = dataSource.observePagedTracks().asSnapshot()
+        val tracks = dataSource.observePagedTracks().asSnapshot()
 
         assertEquals(
             "https://leboncoin.github.io/android-technical-test/technical-test.json",
             requestedUrl
         )
-        assertEquals(1, albums.size)
-        assertEquals(10L, albums.first().id)
-        assertEquals(1L, albums.first().albumId)
-        assertEquals("Album Ten", albums.first().title)
+        assertEquals(1, tracks.size)
+        assertEquals(10L, tracks.first().id)
+        assertEquals(1L, tracks.first().albumId)
+        assertEquals("Album Ten", tracks.first().title)
 
     }
 

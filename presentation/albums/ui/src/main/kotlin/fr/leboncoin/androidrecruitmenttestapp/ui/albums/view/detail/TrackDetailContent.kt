@@ -25,7 +25,7 @@ import fr.leboncoin.androidrecruitmenttestapp.ui.kit.state.LoadingContent
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.theme.AlbumsTheme
 
 /**
- * Renders loading, missing, error, or album-item detail content without owning screen state.
+ * Renders loading, missing, error, or track detail content without owning screen state.
  * @param uiState Current detail state.
  * @param eventHandler Receives user actions from the detail view.
  */

@@ -36,7 +36,7 @@ sealed interface TrackDetailUiState {
     ) : TrackDetailUiState
 
     /**
-     * Indicates that no local item exists for the requested Album ID.
+     * Indicates that no local track exists for the requested Album ID.
      */
     data object NotFound : TrackDetailUiState
 

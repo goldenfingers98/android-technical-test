@@ -34,7 +34,7 @@ class TrackRepositoryAdapter(
         localDataSource.observePagedFavoriteTracks()
 
     override fun observeTrack(trackId: Long): Flow<ResourceState<Track>> {
-        return localDataSource.observeAlbum(trackId)
+        return localDataSource.observeTrack(trackId)
             .map { track ->
                 if (track != null) {
                     ResourceState.Success(track)

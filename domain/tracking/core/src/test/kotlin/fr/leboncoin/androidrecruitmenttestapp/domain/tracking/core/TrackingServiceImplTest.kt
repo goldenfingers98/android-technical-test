@@ -20,7 +20,7 @@ class TrackingServiceImplTest {
         val events = listOf(
             AnalyticsEvent.CatalogViewed,
             AnalyticsEvent.TrackSelected(trackId = 42L),
-            AnalyticsEvent.FavoriteToggled(albumId = 42L, isFavorite = true)
+            AnalyticsEvent.FavoriteToggled(trackId = 42L, isFavorite = true)
         )
 
         events.forEach(service::track)

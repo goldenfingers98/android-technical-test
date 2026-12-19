@@ -24,13 +24,13 @@ import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
 /**
- * Observes one album item and handles favorite changes for the detail screen.
+ * Observes one track and handles favorite changes for the detail screen.
  */
 @KoinViewModel
 class TrackDetailViewModel(
     @InjectedParam private val trackId: Long,
-    observeAlbumUseCase: ObserveTrackUseCase,
-    private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
+    observeTrackUseCase: ObserveTrackUseCase,
+    private val setTrackFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackDetailPresenterMapper
 ) : ViewModel(), TrackDetailEventHandler {
 
@@ -38,7 +38,7 @@ class TrackDetailViewModel(
     val uiState: StateFlow<TrackDetailUiState> = _uiState.asStateFlow()
 
     init {
-        observeAlbumUseCase(trackId)
+        observeTrackUseCase(trackId)
             .onEach { state ->
                 _uiState.value = when (state) {
                     ResourceState.Loading -> TrackDetailUiState.Loading
@@ -52,7 +52,7 @@ class TrackDetailViewModel(
 
     override fun onToggleFavorite(isFavorite: Boolean) {
         viewModelScope.launch {
-            if (setAlbumFavoriteUseCase(trackId, isFavorite).isFailure) {
+            if (setTrackFavoriteUseCase(trackId, isFavorite).isFailure) {
                 _uiState.update { current ->
                     if (current is TrackDetailUiState.Content) {
                         current.copy(actionError = TrackDetailError.FavoriteUpdateFailed)

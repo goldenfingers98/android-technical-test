@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Factory
 
 /**
- * Observes one album item by Album ID and records valid item selections.
+ * Observes one track by Album ID and records valid track selections.
  */
 @Factory
 class ObserveTrackUseCase(
@@ -22,7 +22,7 @@ class ObserveTrackUseCase(
     private val trackingService: TrackingServicePort
 ) {
     /**
-     * Observes the item state and records a selection when the Album ID is positive.
+     * Observes the track state and records a selection when the Album ID is positive.
      * @param trackId Album ID of the item to observe.
      */
     operator fun invoke(trackId: Long): Flow<ResourceState<Track>> {

@@ -21,9 +21,9 @@ import fr.leboncoin.androidrecruitmenttestapp.domain.common.state.ResourceState
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.model.AnalyticsEvent
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.ports.spi.TrackingPort
 import fr.leboncoin.androidrecruitmenttestapp.domain.tracking.service.TrackingServiceImpl
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListError
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListSyncState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
 import kotlinx.coroutines.CompletableDeferred
@@ -54,12 +54,12 @@ class TrackListViewModelTest {
 
     @Test
     fun `default filter is All and queries all tracks`() = runTest {
-        val repository = FakeAlbumRepository()
+        val repository = FakeTrackRepository()
         val viewModel = createViewModel(repository)
 
         viewModel.uiState.test {
             val state = awaitItem()
-            assertEquals(AlbumFilter.All, state.selectedFilter)
+            assertEquals(TrackListFilter.All, state.selectedFilter)
             state.tracks.test {
                 awaitItem()
                 cancelAndIgnoreRemainingEvents()
@@ -72,7 +72,7 @@ class TrackListViewModelTest {
 
     @Test
     fun `onFilterSelected Favorites re-queries favorite tracks and updates uiState`() = runTest {
-        val repository = FakeAlbumRepository()
+        val repository = FakeTrackRepository()
         val viewModel = createViewModel(repository)
 
         viewModel.uiState.test {
@@ -81,11 +81,11 @@ class TrackListViewModelTest {
                 awaitItem()
                 cancelAndIgnoreRemainingEvents()
             }
-            viewModel.onFilterSelected(AlbumFilter.Favorites)
+            viewModel.onFilterSelected(TrackListFilter.Favorites)
             advanceUntilIdle()
 
             val updated = expectMostRecentItem()
-            assertEquals(AlbumFilter.Favorites, updated.selectedFilter)
+            assertEquals(TrackListFilter.Favorites, updated.selectedFilter)
             updated.tracks.test {
                 awaitItem()
                 cancelAndIgnoreRemainingEvents()
@@ -98,12 +98,12 @@ class TrackListViewModelTest {
 
     @Test
     fun `initialFilter is applied when injected`() = runTest {
-        val repository = FakeAlbumRepository()
-        val viewModel = createViewModel(repository, initialFilter = AlbumFilter.Favorites)
+        val repository = FakeTrackRepository()
+        val viewModel = createViewModel(repository, initialFilter = TrackListFilter.Favorites)
 
         viewModel.uiState.test {
             val state = awaitItem()
-            assertEquals(AlbumFilter.Favorites, state.selectedFilter)
+            assertEquals(TrackListFilter.Favorites, state.selectedFilter)
             state.tracks.test {
                 awaitItem()
                 cancelAndIgnoreRemainingEvents()
@@ -116,7 +116,7 @@ class TrackListViewModelTest {
 
     @Test
     fun `refresh success emits Idle and refresh failure emits Stale`() = runTest {
-        val repository = FakeAlbumRepository()
+        val repository = FakeTrackRepository()
         val viewModel = createViewModel(repository)
 
         viewModel.uiState.test {
@@ -136,7 +136,7 @@ class TrackListViewModelTest {
 
     @Test
     fun `favorite update failure emits FavoriteUpdateFailed effect and leaves syncState unchanged`() = runTest {
-        val repository = FakeAlbumRepository()
+        val repository = FakeTrackRepository()
         val viewModel = createViewModel(repository)
         advanceUntilIdle()
 
@@ -161,7 +161,7 @@ class TrackListViewModelTest {
         val firstGate = CompletableDeferred<Result<Unit>>()
         val secondGate = CompletableDeferred<Result<Unit>>()
         var callCount = 0
-        val repository = FakeAlbumRepository(
+        val repository = FakeTrackRepository(
             onRefresh = {
                 callCount++
                 if (callCount == 1) firstGate.await() else secondGate.await()
@@ -184,9 +184,9 @@ class TrackListViewModelTest {
     }
 
     private fun createViewModel(
-        repository: FakeAlbumRepository,
+        repository: FakeTrackRepository,
         tracking: FakeTrackingPort = FakeTrackingPort(),
-        initialFilter: AlbumFilter = AlbumFilter.All
+        initialFilter: TrackListFilter = TrackListFilter.All
     ): TrackListViewModel {
         val service = TrackServiceImpl(repository)
         val trackingService = TrackingServiceImpl(tracking)
@@ -194,8 +194,8 @@ class TrackListViewModelTest {
             initialFilter = initialFilter,
             observeTracksUseCase = ObserveTracksUseCase(service, trackingService),
             observeFavoriteTracksUseCase = ObserveFavoriteTracksUseCase(service, trackingService),
-            refreshAlbumsUseCase = RefreshTracksUseCase(service, trackingService),
-            setAlbumFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
+            refreshTracksUseCase = RefreshTracksUseCase(service, trackingService),
+            setTrackFavoriteUseCase = SetTrackFavoriteUseCase(service, trackingService),
             mapper = TrackListPresenterMapper(),
             navigator = FakeNavigator()
         )
@@ -224,7 +224,7 @@ class TrackListViewModelTest {
         }
     }
 
-    private class FakeAlbumRepository(
+    private class FakeTrackRepository(
         initial: List<Track> = emptyList(),
         private val onRefresh: (suspend () -> Result<Unit>)? = null
     ) : TrackRepositoryPort {

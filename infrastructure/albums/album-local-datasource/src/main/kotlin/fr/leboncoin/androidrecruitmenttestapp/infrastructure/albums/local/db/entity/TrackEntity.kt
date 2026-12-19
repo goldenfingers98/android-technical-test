@@ -9,7 +9,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * Room representation of an album item and its locally owned favorite state.
+ * Room representation of a track and its locally owned favorite state.
  */
 @Entity(tableName = "tracks")
 data class TrackEntity(

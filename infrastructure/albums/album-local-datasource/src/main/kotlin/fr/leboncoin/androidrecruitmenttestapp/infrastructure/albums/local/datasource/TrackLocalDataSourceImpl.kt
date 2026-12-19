@@ -25,7 +25,7 @@ private const val PAGE_SIZE = 30
 private const val PREFETCH_DISTANCE = 10
 
 /**
- * Implements local catalog paging, item observation, favorites, and refresh metadata using Room.
+ * Implements local track paging, observation, favorites, and refresh metadata using Room.
  */
 @Single
 class TrackLocalDataSourceImpl(
@@ -53,7 +53,7 @@ class TrackLocalDataSourceImpl(
             pagingData.map(mapper::toDomain)
         }
 
-    override fun observeAlbum(id: Long): Flow<Track?> {
+    override fun observeTrack(id: Long): Flow<Track?> {
         return trackDao.observeById(id).map { entity ->
             entity?.let(mapper::toDomain)
         }

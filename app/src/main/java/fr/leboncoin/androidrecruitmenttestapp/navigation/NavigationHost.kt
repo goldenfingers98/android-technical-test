@@ -33,7 +33,7 @@ import org.koin.core.parameter.parametersOf
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.R as AlbumsUiR
 
 /**
- * Builds the typed Navigation 3 destinations and adaptive list-detail scene for album browsing.
+ * Builds typed Navigation 3 destinations and the adaptive list-detail scene for track browsing.
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable

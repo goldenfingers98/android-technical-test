@@ -14,10 +14,10 @@ import fr.leboncoin.androidrecruitmenttestapp.application.albums.ObserveTracksUs
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.RefreshTracksUseCase
 import fr.leboncoin.androidrecruitmenttestapp.application.albums.SetTrackFavoriteUseCase
 import fr.leboncoin.androidrecruitmenttestapp.presenter.albums.detail.TrackDetailDestination
-import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.AlbumFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEffect
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListError
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListEventHandler
+import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListFilter
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListSyncState
 import fr.leboncoin.androidrecruitmenttestapp.ui.albums.view.list.TrackListUiState
 import fr.leboncoin.androidrecruitmenttestapp.ui.kit.navigation.Navigator
@@ -44,11 +44,11 @@ private const val STOP_TIMEOUT_MS = 5_000L
  */
 @KoinViewModel
 class TrackListViewModel(
-    @InjectedParam initialFilter: AlbumFilter = AlbumFilter.All,
+    @InjectedParam initialFilter: TrackListFilter = TrackListFilter.All,
     observeTracksUseCase: ObserveTracksUseCase,
     observeFavoriteTracksUseCase: ObserveFavoriteTracksUseCase,
-    private val refreshAlbumsUseCase: RefreshTracksUseCase,
-    private val setAlbumFavoriteUseCase: SetTrackFavoriteUseCase,
+    private val refreshTracksUseCase: RefreshTracksUseCase,
+    private val setTrackFavoriteUseCase: SetTrackFavoriteUseCase,
     private val mapper: TrackListPresenterMapper,
     private val navigator: Navigator
 ) : ViewModel(), TrackListEventHandler {
@@ -65,8 +65,8 @@ class TrackListViewModel(
     private val pagingFlow = selectedFilter
         .flatMapLatest { filter ->
             when (filter) {
-                AlbumFilter.All -> observeTracksUseCase()
-                AlbumFilter.Favorites -> observeFavoriteTracksUseCase()
+                TrackListFilter.All -> observeTracksUseCase()
+                TrackListFilter.Favorites -> observeFavoriteTracksUseCase()
             }
         }
         .map { pagingData -> pagingData.map(mapper::toUi) }
@@ -109,13 +109,13 @@ class TrackListViewModel(
         navigator.navigateTo(TrackDetailDestination(trackId))
     }
 
-    override fun onFilterSelected(filter: AlbumFilter) {
+    override fun onFilterSelected(filter: TrackListFilter) {
         selectedFilter.value = filter
     }
 
     override fun onToggleFavorite(trackId: Long, isFavorite: Boolean) {
         viewModelScope.launch {
-            if (setAlbumFavoriteUseCase(trackId, isFavorite).isFailure) {
+            if (setTrackFavoriteUseCase(trackId, isFavorite).isFailure) {
                 _effects.send(TrackListEffect.FavoriteUpdateFailed)
             }
         }
@@ -124,7 +124,7 @@ class TrackListViewModel(
     private fun launchRefresh() {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
-            if (refreshAlbumsUseCase().isSuccess) {
+            if (refreshTracksUseCase().isSuccess) {
                 syncState.value = TrackListSyncState.Idle
             } else {
                 syncState.value = TrackListSyncState.Stale(TrackListError.CatalogRefreshFailed)
