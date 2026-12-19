@@ -5,7 +5,6 @@
  */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.datasource
 
-import androidx.paging.PagingData
 import fr.leboncoin.androidrecruitmenttestapp.domain.albums.model.Track
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.data.datasource.remote.TrackRemoteDataSource
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.mapper.TrackRemoteMapper
@@ -13,8 +12,6 @@ import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.model
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import org.koin.core.annotation.Single
 
 /**
@@ -25,12 +22,6 @@ class TrackRemoteDataSourceImpl(
     private val httpClient: HttpClient,
     private val mapper: TrackRemoteMapper
 ) : TrackRemoteDataSource {
-
-
-    override fun observePagedTracks(): Flow<PagingData<Track>> = flow {
-        // Pagination is simulated for demonstration purposes since the static test API does not support paginated requests.
-        emit(PagingData.from(fetchCatalog()))
-    }
 
     override suspend fun fetchCatalog(): List<Track> {
         val tracks: List<TrackResponseDto> = httpClient

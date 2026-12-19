@@ -221,10 +221,6 @@ class TrackRepositoryAdapterTest {
         private val onFetch: suspend () -> List<Track>
     ) : TrackRemoteDataSource {
         override suspend fun fetchCatalog(): List<Track> = onFetch()
-
-        override fun observePagedTracks(): Flow<PagingData<Track>> = flow {
-            emit(PagingData.from(fetchCatalog()))
-        }
     }
 
     private class FakeTrackLocalDataSource(

@@ -15,6 +15,11 @@ import kotlinx.coroutines.flow.Flow
  */
 interface TrackLocalDataSource : TrackDataSource {
     /**
+     * Observes the locally stored catalog as pages.
+     */
+    fun observePagedTracks(): Flow<PagingData<Track>>
+
+    /**
      * Observes locally favorite tracks as pages.
      */
     fun observePagedFavoriteTracks(): Flow<PagingData<Track>>

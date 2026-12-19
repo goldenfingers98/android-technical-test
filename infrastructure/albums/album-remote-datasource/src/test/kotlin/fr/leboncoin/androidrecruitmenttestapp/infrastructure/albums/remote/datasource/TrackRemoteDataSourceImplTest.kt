@@ -5,7 +5,6 @@
  */
 package fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.datasource
 
-import androidx.paging.testing.asSnapshot
 import fr.leboncoin.androidrecruitmenttestapp.infrastructure.albums.remote.mapper.TrackRemoteMapper
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -53,7 +52,7 @@ class TrackRemoteDataSourceImplTest {
             mapper = TrackRemoteMapper()
         )
 
-        val tracks = dataSource.observePagedTracks().asSnapshot()
+        val tracks = dataSource.fetchCatalog()
 
         assertEquals(
             "https://leboncoin.github.io/android-technical-test/technical-test.json",
