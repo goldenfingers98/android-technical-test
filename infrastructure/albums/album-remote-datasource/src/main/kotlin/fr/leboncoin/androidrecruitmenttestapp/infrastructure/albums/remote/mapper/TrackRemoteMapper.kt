@@ -19,7 +19,7 @@ class TrackRemoteMapper {
      * @param track Remote response record to validate and convert.
      */
     fun map(track: TrackResponseDto): Track {
-        validateTack(track)
+        validateTrack(track)
 
         return Track(
             id = track.id,
@@ -39,7 +39,7 @@ class TrackRemoteMapper {
         return tracks.map { map(it) }
     }
 
-    private fun validateTack(track: TrackResponseDto) {
+    private fun validateTrack(track: TrackResponseDto) {
         require(track.id > 0L) { "Track id must be positive, was ${track.id}" }
         require(track.albumId > 0L) { "Album id must be positive, was ${track.albumId}" }
         require(track.title.isNotBlank()) { "Track title must not be blank for id=${track.id}" }

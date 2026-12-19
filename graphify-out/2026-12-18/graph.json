@@ -2289,14 +2289,14 @@
       "source_location": "L38"
     },
     {
-      "id": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validatetack",
-      "label": ".validateTack()",
+      "id": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validateTrack",
+      "label": ".validateTrack()",
       "_callable": true,
       "_origin": "ast",
       "community": 16,
       "community_name": "TrackRemoteDataSourceImplTest.kt",
       "file_type": "code",
-      "norm_label": ".validatetack()",
+      "norm_label": ".validateTrack()",
       "source_file": "infrastructure/albums/album-remote-datasource/src/main/kotlin/fr/leboncoin/androidrecruitmenttestapp/infrastructure/albums/remote/mapper/TrackRemoteMapper.kt",
       "source_location": "L42"
     },
@@ -16602,7 +16602,7 @@
     },
     {
       "source": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_map",
-      "target": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validatetack",
+      "target": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validateTrack",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -30328,7 +30328,7 @@
       "weight": 1.0
     },
     {
-      "source": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validatetack",
+      "source": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validateTrack",
       "target": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_model_trackresponsedto_trackresponsedto",
       "relation": "references",
       "_origin": "ast",
@@ -35444,7 +35444,7 @@
     },
     {
       "source": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper",
-      "target": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validatetack",
+      "target": "infrastructure_albums_album_remote_datasource_src_main_kotlin_fr_leboncoin_androidrecruitmenttestapp_infrastructure_albums_remote_mapper_trackremotemapper_trackremotemapper_validateTrack",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
