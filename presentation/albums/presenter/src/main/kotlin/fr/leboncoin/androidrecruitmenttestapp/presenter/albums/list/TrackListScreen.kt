@@ -47,6 +47,7 @@ fun TrackListScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val favoriteErrorMessage = stringResource(R.string.tracks_error_favorite)
 
+    // TODO centralize snackbar logic
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
             when (effect) {
